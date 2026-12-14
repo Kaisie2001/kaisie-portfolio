@@ -77,7 +77,7 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     year: "2026",
     domain: {
       en: "Smart Mobility · Beijing Velobotics Internship",
-      zh: "智能出行 · 北京智驾观光车产品实习",
+      zh: "智能出行 · 智行者科技产品实习",
     },
     title: {
       en: "BUDI Cockpit HMI, Voice Director & AI Companion Design",

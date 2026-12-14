@@ -21,7 +21,7 @@ const EXPERIENCE = [
   {
     company: {
       en: "Beijing Velobotics Technology",
-      zh: "北京酷哇/大熊智驾项目",
+      zh: "智行者科技有限公司",
     },
     role: {
       en: "Product Management Intern · Smart Mobility",

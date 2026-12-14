@@ -105,7 +105,7 @@ export function VeloboticsShowcase() {
           </Link>
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#f23838]">
             {zh
-              ? "智能出行 · 北京智驾观光车实习"
+              ? "智能出行 · 智行者科技有限公司实习"
               : "Smart Mobility · Beijing Velobotics"}
           </span>
         </div>
