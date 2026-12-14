@@ -10,6 +10,7 @@ import styles from "./HangingGallery.module.css";
 const LIGHT_MAT_IDS = new Set([
   "heat-equity",
   "fresh-retail-ml",
+  "urban-renewal-design",
   "hk-gba-spatial-analytics",
 ]);
 
