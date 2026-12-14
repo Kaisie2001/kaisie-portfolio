@@ -107,6 +107,10 @@
   padding: 36px clamp(20px, 4.5vw, 56px) 84px;
 }
 
+.wallContainerEmbedded {
+  padding-top: 56px;
+}
+
 .introBar {
   display: flex;
   flex-wrap: wrap;

@@ -36,22 +36,23 @@ export function WorkGallerySection({
       id={embedded ? "gallery" : "work"}
       className={`${styles.wallSection} ${embedded ? styles.wallSectionEmbedded : ""}`}
       data-gallery-active={active}
-      aria-labelledby="work-gallery-title"
+      aria-labelledby={embedded ? undefined : "work-gallery-title"}
+      aria-label={embedded ? heading ?? (zh ? "精选作品" : "Selected Works") : undefined}
       lang={zh ? "zh-CN" : "en"}
     >
-      <header className={`${styles.wallHeader} ${embedded ? styles.wallHeaderEmbedded : ""}`}>
-        <div className={styles.headerLeft}>
-          <h2 id="work-gallery-title" className={styles.title}>
-            {heading ?? (zh ? "精选作品" : "Selected Works")}
-            <span className={styles.dot}>.</span>
-          </h2>
-          <span className={styles.count}>
-            {String(PORTFOLIO_PROJECTS.length).padStart(2, "0")}{" "}
-            {zh ? "个核心项目" : "Curated Works"}
-          </span>
-        </div>
+      {!embedded ? (
+        <header className={styles.wallHeader}>
+          <div className={styles.headerLeft}>
+            <h2 id="work-gallery-title" className={styles.title}>
+              {heading ?? (zh ? "精选作品" : "Selected Works")}
+              <span className={styles.dot}>.</span>
+            </h2>
+            <span className={styles.count}>
+              {String(PORTFOLIO_PROJECTS.length).padStart(2, "0")}{" "}
+              {zh ? "个核心项目" : "Curated Works"}
+            </span>
+          </div>
 
-        {!embedded ? (
           <nav className={styles.headerNav} aria-label="Gallery navigation">
             {onBackToAbout ? (
               <button type="button" onClick={onBackToAbout} className={styles.navBtn}>
@@ -69,10 +70,14 @@ export function WorkGallerySection({
               {zh ? "联系" : "Contact"}
             </Link>
           </nav>
-        ) : null}
-      </header>
+        </header>
+      ) : null}
 
-      <div className={styles.wallContainer}>
+      <div
+        className={`${styles.wallContainer} ${
+          embedded ? styles.wallContainerEmbedded : ""
+        }`}
+      >
         <div className={styles.introBar}>
           <p className={styles.introText}>
             {zh
