@@ -84,9 +84,6 @@ export function WorkGallerySection({
               ? "围绕空间智能、智慧城市与 ESG、智能出行与 AI 工作流的精选项目。点击挂画或简介即可进入完整案例拆解、交互原型或论文 PDF。"
               : "Selected works across spatial intelligence, smart city & ESG, autonomous mobility, and AI prototyping. Click any framed piece or summary to explore the full case study, live demo, or paper."}
           </p>
-          <span className={styles.scrollHint}>
-            {zh ? "↓ 向下浏览全部挂画" : "↓ Scroll to browse gallery"}
-          </span>
         </div>
 
         <div className={styles.rows}>
