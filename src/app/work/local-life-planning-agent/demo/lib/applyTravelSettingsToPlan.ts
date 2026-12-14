@@ -4,7 +4,7 @@ import {
   TRANSPORT_MODE_LABELS,
   type TravelSettings,
 } from "./preferenceSummary";
-import { generateExecutionActions } from "./planRoute";
+import { generateExecutionActions, resolveItineraryNeeds } from "./planRoute";
 import type {
   Intent,
   ItineraryPlan,
@@ -442,49 +442,90 @@ function rebuildRoutePlan(
   const durationMinutes = intent.durationMinutes ?? 180;
   const partySize = settings.partySize ?? intent.partySize ?? 2;
   const queueLimit = settings.routePriority === "queue" ? 10 : 15;
+  const needs = resolveItineraryNeeds(intent);
 
-  const activity = pickFromCategory(rankedPois, ["activity", "mall"], settings, period, intent, new Set());
-  const restaurant = pickFromCategory(rankedPois, "restaurant", settings, period, intent, new Set(), activity);
+  const nonFoodCategoryList: ScoredPoi["category"][] = needs.preferCafeFirst
+    ? ["cafe", "activity", "mall"]
+    : ["activity", "mall", "cafe"];
+  const activity = needs.wantsNonFood
+    ? (needs.preferCafeFirst
+        ? pickFromCategory(rankedPois, "cafe", settings, period, intent, new Set()) ??
+          pickFromCategory(rankedPois, nonFoodCategoryList, settings, period, intent, new Set())
+        : pickFromCategory(rankedPois, nonFoodCategoryList, settings, period, intent, new Set()))
+    : undefined;
+  const restaurant = needs.wantsFood
+    ? pickFromCategory(rankedPois, "restaurant", settings, period, intent, new Set(), activity)
+    : undefined;
   const exclude = new Set([activity?.id, restaurant?.id].filter(Boolean) as string[]);
-  const fallbackActivity = pickFromCategory(rankedPois, ["activity", "mall"], settings, period, intent, exclude, activity);
-  exclude.add(fallbackActivity?.id ?? "");
-  const fallbackRestaurant = pickFromCategory(rankedPois, "restaurant", settings, period, intent, exclude, activity);
+  const fallbackActivity = activity
+    ? (needs.preferCafeFirst
+        ? pickFromCategory(rankedPois, "cafe", settings, period, intent, exclude, activity) ??
+          pickFromCategory(rankedPois, nonFoodCategoryList, settings, period, intent, exclude, activity)
+        : pickFromCategory(rankedPois, nonFoodCategoryList, settings, period, intent, exclude, activity))
+    : undefined;
+  if (fallbackActivity?.id) exclude.add(fallbackActivity.id);
+  const fallbackRestaurant = restaurant
+    ? pickFromCategory(rankedPois, "restaurant", settings, period, intent, exclude, activity)
+    : undefined;
+  const extraPoi =
+    needs.wantsExtra && needs.wantsNonFood && needs.wantsFood
+      ? (needs.preferredExtraCategories.length
+          ? pickFromCategory(
+              rankedPois,
+              needs.preferredExtraCategories,
+              settings,
+              period,
+              intent,
+              new Set([activity?.id, restaurant?.id].filter(Boolean) as string[]),
+              restaurant ?? activity,
+            )
+          : undefined) ?? fallbackActivity
+      : undefined;
 
-  const activityDuration = Math.min(150, Math.max(90, Math.round(durationMinutes * 0.4)));
+  const activityDuration = needs.wantsFood
+    ? Math.min(150, Math.max(90, Math.round(durationMinutes * 0.4)))
+    : Math.min(150, Math.max(60, durationMinutes));
   const foodDuration = 75;
-  const extraDuration = Math.max(0, durationMinutes - activityDuration - foodDuration);
+  const extraDuration =
+    needs.wantsExtra && extraPoi ? Math.max(0, durationMinutes - activityDuration - foodDuration) : 0;
 
-  const slotA = buildSlot({
-    slotType: "activity",
-    poi: activity,
-    transportMode: settings.transportMode,
-    startTime,
-    durationMinutes: activityDuration,
-    rationaleNotes: activity ? buildRationale(activity, settings, period) : [],
-    riskNotes: activity && poiQueueMinutes(activity) > queueLimit ? [`排队可能超过 ${queueLimit} 分钟`] : [],
-  });
-  const slotB = buildSlot({
-    slotType: "food",
-    poi: restaurant,
-    transportMode: settings.transportMode,
-    startTime: slotA.endTime,
-    durationMinutes: foodDuration,
-    rationaleNotes: restaurant ? buildRationale(restaurant, settings, period) : [],
-    riskNotes:
-      restaurant && !restaurant.reservationAvailable && period === "evening_rush"
-        ? ["晚高峰建议提前订座"]
-        : [],
-  });
+  const slotA = activity
+    ? buildSlot({
+        slotType: "activity",
+        poi: activity,
+        transportMode: settings.transportMode,
+        startTime,
+        durationMinutes: activityDuration,
+        rationaleNotes: buildRationale(activity, settings, period),
+        riskNotes: poiQueueMinutes(activity) > queueLimit ? [`排队可能超过 ${queueLimit} 分钟`] : [],
+      })
+    : null;
+  const slotB = restaurant
+    ? buildSlot({
+        slotType: "food",
+        poi: restaurant,
+        transportMode: settings.transportMode,
+        startTime: slotA ? slotA.endTime : startTime,
+        durationMinutes: foodDuration,
+        rationaleNotes: buildRationale(restaurant, settings, period),
+        riskNotes:
+          !restaurant.reservationAvailable && period === "evening_rush"
+            ? ["晚高峰建议提前订座"]
+            : [],
+      })
+    : null;
 
-  const slots: RouteSlot[] = [slotA.slot, slotB.slot];
-  if (extraDuration >= 45 && fallbackActivity) {
+  const slots: RouteSlot[] = [];
+  if (slotA) slots.push(slotA.slot);
+  if (slotB) slots.push(slotB.slot);
+  if (extraDuration >= 45 && extraPoi && slotB) {
     const extra = buildSlot({
       slotType: "extra",
-      poi: fallbackActivity,
+      poi: extraPoi,
       transportMode: settings.transportMode,
       startTime: slotB.endTime,
       durationMinutes: Math.min(90, extraDuration),
-      rationaleNotes: buildRationale(fallbackActivity, settings, period),
+      rationaleNotes: buildRationale(extraPoi, settings, period),
     });
     slots.push(extra.slot);
   }
@@ -529,7 +570,7 @@ function rebuildRoutePlan(
     });
   };
 
-  if (fallbackRestaurant && restaurant && fallbackRestaurant.id !== restaurant.id) {
+  if (slotB && fallbackRestaurant && restaurant && fallbackRestaurant.id !== restaurant.id) {
     const fbRestaurant =
       settings.routePriority === "queue" || period === "evening_rush"
         ? sortCandidates(
@@ -552,7 +593,7 @@ function rebuildRoutePlan(
       slotType: "food",
       poi: fbRestaurant,
       transportMode: settings.transportMode,
-      startTime: slotA.endTime,
+      startTime: slotA ? slotA.endTime : startTime,
       durationMinutes: foodDuration,
       rationaleNotes: fbRestaurant ? buildRationale(fbRestaurant, settings, period) : [],
       riskNotes:
@@ -560,16 +601,16 @@ function rebuildRoutePlan(
           ? ["已替换等待更短的节点，减少晚高峰排队风险"]
           : ["主餐厅不可订/排队过长时切换"],
     });
-    const fbSlots = [slotA.slot, fbB.slot];
-    if (extraDuration >= 45 && fallbackActivity) {
+    const fbSlots = slotA ? [slotA.slot, fbB.slot] : [fbB.slot];
+    if (extraDuration >= 45 && extraPoi) {
       fbSlots.push(
         buildSlot({
           slotType: "extra",
-          poi: fallbackActivity,
+          poi: extraPoi,
           transportMode: settings.transportMode,
           startTime: fbB.endTime,
           durationMinutes: Math.min(90, extraDuration),
-          rationaleNotes: buildRationale(fallbackActivity, settings, period),
+          rationaleNotes: buildRationale(extraPoi, settings, period),
         }).slot,
       );
     }
@@ -582,13 +623,13 @@ function rebuildRoutePlan(
     );
   }
 
-  if (fallbackActivity && activity && fallbackActivity.id !== activity.id) {
+  if (slotA && fallbackActivity && activity && fallbackActivity.id !== activity.id) {
     const fbActivity =
       settings.routePriority === "distance" || settings.transportMode === "walking"
         ? sortCandidates(
             rankedPois.filter(
               (poi) =>
-                (poi.category === "activity" || poi.category === "mall") &&
+                (poi.category === "activity" || poi.category === "mall" || poi.category === "cafe") &&
                 poi.openNow &&
                 poi.id !== activity.id,
             ),
@@ -605,22 +646,29 @@ function rebuildRoutePlan(
       startTime,
       durationMinutes: activityDuration,
       rationaleNotes: fbActivity ? buildRationale(fbActivity, settings, period) : [],
-      riskNotes: settings.routePriority === "detour" ? ["减少折返，顺路衔接"] : ["主活动不可用/排队过长时切换"],
+      riskNotes: settings.routePriority === "detour" ? ["减少折返，顺路衔接"] : ["主去处排队或满座时切换"],
     });
-    const fbSlots = [fbA.slot, slotB.slot];
-    if (extraDuration >= 45 && activity) {
+    const fbSlots = slotB ? [fbA.slot, slotB.slot] : [fbA.slot];
+    if (extraDuration >= 45 && extraPoi && slotB) {
+      const altExtra = extraPoi.id === fbActivity.id ? activity : extraPoi;
       fbSlots.push(
         buildSlot({
           slotType: "extra",
-          poi: activity,
+          poi: altExtra,
           transportMode: settings.transportMode,
           startTime: slotB.endTime,
           durationMinutes: Math.min(90, extraDuration),
-          rationaleNotes: buildRationale(activity, settings, period),
+          rationaleNotes: buildRationale(altExtra, settings, period),
         }).slot,
       );
     }
-    buildFallback("fallback-activity", "备选：替换活动", "活动关闭 / 排队超阈值 / 不适合人群", fbSlots, totals);
+    buildFallback(
+      "fallback-activity",
+      needs.preferCafeFirst && activity.category === "cafe" ? "备选：替换咖啡店" : "备选：替换去处",
+      "主选关闭 / 排队超阈值 / 换个同区去处",
+      fbSlots,
+      totals,
+    );
   }
 
   return {

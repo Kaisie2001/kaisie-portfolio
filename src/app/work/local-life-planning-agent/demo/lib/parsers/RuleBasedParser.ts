@@ -231,11 +231,19 @@ function buildIntent(draft: IntentDraft, text: string): Intent {
     draft.partySize ??
     (semantic.dims.activityFirst > 0.78 ? 4 : semantic.dims.activityFirst < 0.25 ? 2 : 3);
 
-  const categoryMix: Intent["desiredCategories"] = explicitSpicy
-    ? ["restaurant", "activity", "mall"]
-    : semantic.dims.activityFirst > 0.55
-      ? ["activity", "restaurant", "mall"]
-      : ["restaurant", "activity", "mall"];
+  const explicitCategories: Intent["desiredCategories"] = [];
+  if (/咖啡|cafe|coffee|下午茶|拿铁|美式|甜品|奶茶|茶饮/i.test(text)) explicitCategories.push("cafe");
+  if (/吃饭|晚饭|午饭|早饭|晚餐|午餐|餐|美食|火锅|日料|烧烤|轻食|川菜|湘菜|面/.test(text)) explicitCategories.push("restaurant");
+  if (/逛街|商场|买东西|购物|mall|百货/i.test(text)) explicitCategories.push("mall");
+  if (/展|博物馆|公园|散步|看电影|演出|书店|游玩|转转|citywalk/i.test(text)) explicitCategories.push("activity");
+
+  const categoryMix: Intent["desiredCategories"] = explicitCategories.length
+    ? explicitCategories
+    : explicitSpicy
+      ? ["restaurant", "activity", "mall"]
+      : semantic.dims.activityFirst > 0.55
+        ? ["activity", "restaurant", "mall"]
+        : ["restaurant", "activity", "mall"];
 
   return {
     rawGoal: draft.rawGoal,

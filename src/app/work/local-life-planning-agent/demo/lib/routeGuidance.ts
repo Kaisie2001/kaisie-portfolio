@@ -196,9 +196,19 @@ function buildTransitLegSteps(leg: LegInput) {
   const walkToStop = clampMinutes(eta * 0.35, 5, 10);
   const rideStops = clampMinutes(eta * 0.12 + 2, 2, 4);
   const walkToDest = clampMinutes(eta * 0.28, 4, 9);
+  const isOsmLeg = Boolean(leg.fromPoi?.id?.startsWith("osm-") || leg.toPoi?.id?.startsWith("osm-"));
+  const lineType = leg.toPoi?.nearMetro || leg.fromPoi?.nearMetro ? "地铁" : "公交";
+
+  if (isOsmLeg) {
+    return sanitizeSteps([
+      `从「${leg.fromName}」出发步行约 ${walkToStop} 分钟至周边接驳点`,
+      `乘${lineType}或短途步行前往「${leg.toName}」方向（约 ${eta} 分钟）`,
+      `抵达后步行约 ${walkToDest} 分钟到 ${leg.toName}`,
+    ]);
+  }
+
   const stationFrom = mockStationName(leg.fromPoi, leg.fromName, 0);
   const stationTo = mockStationName(leg.toPoi, leg.toName, 1);
-  const lineType = leg.toPoi?.nearMetro || leg.fromPoi?.nearMetro ? "地铁" : "公交";
 
   return sanitizeSteps([
     `步行约 ${walkToStop} 分钟到「${stationFrom}」`,

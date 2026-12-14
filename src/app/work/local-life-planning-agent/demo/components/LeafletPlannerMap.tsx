@@ -145,9 +145,10 @@ export function LeafletPlannerMap({
     if (!hostRef.current || mapRef.current) return;
 
     const map = L.map(hostRef.current, {
-      zoomControl: true,
+      zoomControl: false,
       attributionControl: true,
     });
+    L.control.zoom({ position: "topright" }).addTo(map);
 
     const createLayer = (index: number) => {
       const provider = tileProviders[index] ?? tileProviders[0];
@@ -272,8 +273,23 @@ export function LeafletPlannerMap({
 
     if (boundsPoints.length >= 2) {
       mapRef.current.fitBounds(L.latLngBounds(boundsPoints).pad(0.18));
+      return;
     }
-  }, [segmentGeometries, isFallbackPlan]);
+
+    const fallbackPoints = (
+      activeRoutePoiIds.length
+        ? activeRoutePoiIds
+            .map((id) => poiById.get(id))
+            .filter((poi): poi is ScoredPoi => Boolean(poi))
+            .concat(pois.slice(0, 6))
+        : pois.slice(0, 8)
+    ).map(toLatLng);
+    if (fallbackPoints.length >= 2) {
+      mapRef.current.fitBounds(L.latLngBounds(fallbackPoints).pad(0.22));
+    } else if (fallbackPoints.length === 1) {
+      mapRef.current.setView(fallbackPoints[0], 15);
+    }
+  }, [segmentGeometries, isFallbackPlan, activeRoutePoiIds, poiById, pois]);
 
   useEffect(() => {
     if (!mapRef.current) return;
@@ -289,15 +305,15 @@ export function LeafletPlannerMap({
     <div className={`flex flex-wrap gap-x-3 gap-y-1 text-black/50 ${isHero ? "text-[10px]" : "text-xs"}`}>
       <span className="inline-flex items-center gap-1">
         <i className="inline-block h-0.5 w-4 rounded-full" style={{ background: ROUTE_COLOR }} />
-        推荐路线
+        行程连线
       </span>
       <span className="inline-flex items-center gap-1">
         <i className="inline-block h-2 w-2 rounded-full border border-white shadow-sm" style={{ background: MARKER_ROUTE }} />
-        途经点
+        行程站点
       </span>
       <span className="inline-flex items-center gap-1">
         <i className="inline-block h-2 w-2 rounded-full border border-white/90" style={{ background: MARKER_ALTERNATE }} />
-        可替换
+        独立备选
       </span>
     </div>
   );

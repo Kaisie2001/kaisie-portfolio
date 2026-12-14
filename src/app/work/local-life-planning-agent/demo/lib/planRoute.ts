@@ -110,6 +110,29 @@ function sumSlots(slots: RouteSlot[]) {
   );
 }
 
+export function resolveItineraryNeeds(intent: Intent) {
+  const cats: Intent["desiredCategories"] = intent.desiredCategories?.length
+    ? intent.desiredCategories
+    : ["activity", "restaurant"];
+  const nonFoodCats: Intent["desiredCategories"] = cats.filter(
+    (cat) => cat === "cafe" || cat === "activity" || cat === "mall",
+  );
+  const wantsFood = cats.includes("restaurant");
+  const wantsNonFood = nonFoodCats.length > 0 || !wantsFood;
+  const wantsExtra =
+    wantsNonFood &&
+    wantsFood &&
+    (nonFoodCats.length >= 2 || cats.length >= 3 || /散步|续摊|顺便逛|再去|然后逛/.test(intent.rawGoal ?? ""));
+
+  return {
+    wantsNonFood,
+    wantsFood,
+    wantsExtra,
+    preferCafeFirst: intent.preferQuiet || cats.includes("cafe"),
+    preferredExtraCategories: nonFoodCats.slice(1),
+  };
+}
+
 export function planRoute(rankedPois: ScoredPoi[], intent: Intent): RoutePlan {
   const startTime = intent.startTime ?? intent.timeWindow.start;
   const durationMinutes = intent.durationMinutes ?? 300;
@@ -137,24 +160,47 @@ export function planRoute(rankedPois: ScoredPoi[], intent: Intent): RoutePlan {
     return poi.routeEtaMinutes * 3 + poi.queueMinutes * 2;
   };
 
+  const needs = resolveItineraryNeeds(intent);
   const activityCandidates = eligible
-    .filter((poi) => poi.category === "activity" || poi.category === "mall")
-    .sort((a, b) => objectiveScore(a) - objectiveScore(b));
+    .filter((poi) => poi.category === "activity" || poi.category === "mall" || poi.category === "cafe")
+    .sort((a, b) => {
+      if (needs.preferCafeFirst) {
+        const aIsCafe = a.category === "cafe" ? 0 : 1;
+        const bIsCafe = b.category === "cafe" ? 0 : 1;
+        if (aIsCafe !== bIsCafe) return aIsCafe - bIsCafe;
+      }
+      return objectiveScore(a) - objectiveScore(b);
+    });
   const restaurantCandidates = eligible
     .filter((poi) => poi.category === "restaurant")
     .sort((a, b) => objectiveScore(a) - objectiveScore(b));
 
-  const activity = activityCandidates[0];
+  const activity = needs.wantsNonFood ? activityCandidates[0] : undefined;
   const fallbackActivity = activityCandidates.find((poi) => poi.id !== activity?.id);
 
-  const restaurant = restaurantCandidates.find((poi) => {
-    if (partySize >= 4) return poi.reservationAvailable;
-    if (poi.queueMinutes > queueLimit) return false;
-    if (intent.preferLightDinner) return poi.sceneTags.includes("清淡") || poi.sceneTags.includes("轻食") || poi.name.toLowerCase().includes("green");
-    return true;
-  }) ?? restaurantCandidates[0];
+  const restaurant = needs.wantsFood
+    ? restaurantCandidates.find((poi) => {
+        if (partySize >= 4) return poi.reservationAvailable;
+        if (poi.queueMinutes > queueLimit) return false;
+        if (intent.preferLightDinner) {
+          return poi.sceneTags.includes("清淡") || poi.sceneTags.includes("轻食") || poi.name.toLowerCase().includes("green");
+        }
+        return true;
+      }) ?? restaurantCandidates[0]
+    : undefined;
 
-  const fallbackRestaurant = restaurantCandidates.find((poi) => poi.id !== restaurant?.id);
+  const fallbackRestaurant = needs.wantsFood
+    ? restaurantCandidates.find((poi) => poi.id !== restaurant?.id)
+    : undefined;
+
+  const extraPoi = needs.wantsExtra
+    ? activityCandidates.find(
+        (poi) =>
+          poi.id !== activity?.id &&
+          (needs.preferredExtraCategories.length === 0 ||
+            needs.preferredExtraCategories.includes(poi.category)),
+      ) ?? fallbackActivity
+    : undefined;
 
   const activityRisk: string[] = [];
   if (activity && activity.queueMinutes > queueLimit) activityRisk.push(`排队可能超过 ${queueLimit} 分钟`);
@@ -165,38 +211,46 @@ export function planRoute(rankedPois: ScoredPoi[], intent: Intent): RoutePlan {
   if (partySize >= 4 && restaurant && !restaurant.reservationAvailable) restaurantRisk.push("多人位不支持订位");
   if (intent.preferLightDinner && restaurant && !restaurant.sceneTags.includes("清淡") && !restaurant.sceneTags.includes("轻食")) restaurantRisk.push("未发现明显清淡/轻食信号");
 
-  const activityDuration = Math.min(150, Math.max(90, Math.round(durationMinutes * 0.4)));
+  const activityDuration = needs.wantsFood
+    ? Math.min(150, Math.max(90, Math.round(durationMinutes * 0.4)))
+    : Math.min(150, Math.max(60, durationMinutes));
   const foodDuration = 75;
-  const extraDuration = Math.max(0, durationMinutes - activityDuration - foodDuration);
+  const extraDuration = needs.wantsExtra && extraPoi ? Math.max(0, durationMinutes - activityDuration - foodDuration) : 0;
 
-  const slotA = buildSlot({
-    slotType: "activity",
-    poi: activity,
-    intent,
-    startTime,
-    durationMinutes: activityDuration,
-    rationaleNotes: buildRationaleNotes({ slotType: "activity", poi: activity, intent, queueLimit }),
-    riskNotes: activityRisk,
-  });
-  const slotB = buildSlot({
-    slotType: "food",
-    poi: restaurant,
-    intent,
-    startTime: slotA.endTime,
-    durationMinutes: foodDuration,
-    rationaleNotes: buildRationaleNotes({ slotType: "food", poi: restaurant, intent, queueLimit }),
-    riskNotes: restaurantRisk,
-  });
+  const slotA = activity
+    ? buildSlot({
+        slotType: "activity",
+        poi: activity,
+        intent,
+        startTime,
+        durationMinutes: activityDuration,
+        rationaleNotes: buildRationaleNotes({ slotType: "activity", poi: activity, intent, queueLimit }),
+        riskNotes: activityRisk,
+      })
+    : null;
+  const slotB = restaurant
+    ? buildSlot({
+        slotType: "food",
+        poi: restaurant,
+        intent,
+        startTime: slotA ? slotA.endTime : startTime,
+        durationMinutes: foodDuration,
+        rationaleNotes: buildRationaleNotes({ slotType: "food", poi: restaurant, intent, queueLimit }),
+        riskNotes: restaurantRisk,
+      })
+    : null;
 
-  const slots: RouteSlot[] = [slotA.slot, slotB.slot];
-  if (extraDuration >= 45) {
+  const slots: RouteSlot[] = [];
+  if (slotA) slots.push(slotA.slot);
+  if (slotB) slots.push(slotB.slot);
+  if (extraPoi && extraDuration >= 45 && slotB) {
     const extra = buildSlot({
       slotType: "extra",
-      poi: fallbackActivity,
+      poi: extraPoi,
       intent,
       startTime: slotB.endTime,
       durationMinutes: Math.min(90, extraDuration),
-      rationaleNotes: buildRationaleNotes({ slotType: "extra", poi: fallbackActivity, intent, queueLimit }),
+      rationaleNotes: buildRationaleNotes({ slotType: "extra", poi: extraPoi, intent, queueLimit }),
     });
     slots.push(extra.slot);
   }
@@ -206,7 +260,7 @@ export function planRoute(rankedPois: ScoredPoi[], intent: Intent): RoutePlan {
   const totalWaitMinutes = totals.totalWaitMinutes;
   const totalCommuteMinutes = totals.totalCommuteMinutes;
 
-  const fitsTimeWindow = totalWaitMinutes <= queueLimit + 10 && totalCommuteMinutes <= maxCommuteMinutes * slots.length;
+  const fitsTimeWindow = totalWaitMinutes <= queueLimit + 10 && totalCommuteMinutes <= maxCommuteMinutes * Math.max(1, slots.length);
   const steps = buildStepsFromSlots(slots);
 
   const mainPlan: ItineraryPlan = {
@@ -221,25 +275,25 @@ export function planRoute(rankedPois: ScoredPoi[], intent: Intent): RoutePlan {
   };
 
   const fallbackPlans: ItineraryPlan[] = [];
-  if (fallbackRestaurant && restaurant && fallbackRestaurant.id !== restaurant.id) {
+  if (slotB && fallbackRestaurant && restaurant && fallbackRestaurant.id !== restaurant.id) {
     const fbB = buildSlot({
       slotType: "food",
       poi: fallbackRestaurant,
       intent,
-      startTime: slotA.endTime,
+      startTime: slotA ? slotA.endTime : startTime,
       durationMinutes: foodDuration,
       rationaleNotes: buildRationaleNotes({ slotType: "food", poi: fallbackRestaurant, intent, queueLimit }),
       riskNotes: ["主餐厅不可订/排队过长时切换"],
     });
-    const fbSlots: RouteSlot[] = [slotA.slot, fbB.slot];
-    if (extraDuration >= 45) {
+    const fbSlots: RouteSlot[] = slotA ? [slotA.slot, fbB.slot] : [fbB.slot];
+    if (extraPoi && extraDuration >= 45) {
       const extra = buildSlot({
         slotType: "extra",
-        poi: fallbackActivity,
+        poi: extraPoi,
         intent,
         startTime: fbB.endTime,
         durationMinutes: Math.min(90, extraDuration),
-        rationaleNotes: buildRationaleNotes({ slotType: "extra", poi: fallbackActivity, intent, queueLimit }),
+        rationaleNotes: buildRationaleNotes({ slotType: "extra", poi: extraPoi, intent, queueLimit }),
       });
       fbSlots.push(extra.slot);
     }
@@ -262,7 +316,7 @@ export function planRoute(rankedPois: ScoredPoi[], intent: Intent): RoutePlan {
     });
   }
 
-  if (fallbackActivity && activity && fallbackActivity.id !== activity.id) {
+  if (slotA && fallbackActivity && activity && fallbackActivity.id !== activity.id) {
     const fbA = buildSlot({
       slotType: "activity",
       poi: fallbackActivity,
@@ -270,25 +324,26 @@ export function planRoute(rankedPois: ScoredPoi[], intent: Intent): RoutePlan {
       startTime,
       durationMinutes: activityDuration,
       rationaleNotes: buildRationaleNotes({ slotType: "activity", poi: fallbackActivity, intent, queueLimit }),
-      riskNotes: ["主活动不可用/排队过长时切换"],
+      riskNotes: ["主选点位排队或满座时可替换"],
     });
-    const fbSlots: RouteSlot[] = [fbA.slot, slotB.slot];
-    if (extraDuration >= 45) {
+    const fbSlots: RouteSlot[] = slotB ? [fbA.slot, slotB.slot] : [fbA.slot];
+    if (extraPoi && extraDuration >= 45 && slotB) {
+      const altExtra = extraPoi.id === fallbackActivity.id ? activity : extraPoi;
       const extra = buildSlot({
         slotType: "extra",
-        poi: activity,
+        poi: altExtra,
         intent,
         startTime: slotB.endTime,
         durationMinutes: Math.min(90, extraDuration),
-        rationaleNotes: buildRationaleNotes({ slotType: "extra", poi: activity, intent, queueLimit }),
+        rationaleNotes: buildRationaleNotes({ slotType: "extra", poi: altExtra, intent, queueLimit }),
       });
       fbSlots.push(extra.slot);
     }
     const fbTotals = sumSlots(fbSlots);
     fallbackPlans.push({
       id: "fallback-activity",
-      title: "备选：替换活动",
-      trigger: "活动关闭 / 排队超阈值 / 不适合人群",
+      title: needs.preferCafeFirst && activity.category === "cafe" ? "备选：替换咖啡店" : "备选：替换去处",
+      trigger: "主选关闭 / 排队超阈值 / 换个同区去处",
       diffFromMain: {
         deltaBudget: fbTotals.totalBudget * partySize - mainPlan.totalBudget,
         deltaWaitMinutes: fbTotals.totalWaitMinutes - mainPlan.totalWaitMinutes,

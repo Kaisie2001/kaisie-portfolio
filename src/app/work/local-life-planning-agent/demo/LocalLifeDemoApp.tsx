@@ -31,7 +31,7 @@ import {
   type AppFlowState,
 } from "./lib/appFlowMachine";
 import { applyTravelSettingsToAgentResult } from "./lib/applyTravelSettingsToPlan";
-import type { AgentResult, ParseResult, ScoredPoi } from "./lib/types";
+import type { AgentResult, ParseResult, Poi, ScoredPoi } from "./lib/types";
 import "./demo.css";
 
 export type LocalLifeDemoMode = "full" | "preview";
@@ -110,6 +110,9 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
   const [latestParse, setLatestParse] = useState<ParseResult | null>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [activePois, setActivePois] = useState<Poi[] | undefined>(undefined);
+  const [poiSource, setPoiSource] = useState<"osm" | "mock">("mock");
+  const [parserSource, setParserSource] = useState<"llm" | "rule" | "llm_stub">("rule");
   const [agentResult, setAgentResult] = useState<AgentResult>(() =>
     runAgent(defaultInputs.goal, defaultInputs.wechat, defaultInputs.seed),
   );
@@ -160,6 +163,9 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
     setSeed("");
     setAiPromptText(null);
     setLatestParse(null);
+    setActivePois(undefined);
+    setPoiSource("mock");
+    setParserSource("rule");
     setTravelSettings(DEMO_DEFAULT_STATE.travelSettings);
     setActiveStep(0);
     setLoading(false);
@@ -181,11 +187,15 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
     dispatchFlow({ type: "RESTORE_MAIN_PLAN" });
   }
 
-  function applyTravelSettingsToResult(parseResult: ParseResult, settings: TravelSettings) {
+  function applyTravelSettingsToResult(
+    parseResult: ParseResult,
+    settings: TravelSettings,
+    customPois?: Poi[],
+  ) {
     const payload = travelSettingsToPreferencePayload(settings);
     const withTime = applyParseOverrides(parseResult, payload.intentPatch);
     const withPrefs = applyRoutePrefs(withTime, payload.routePrefs);
-    return runAgentFromParseResult(withPrefs);
+    return runAgentFromParseResult(withPrefs, customPois ?? activePois);
   }
 
   function openTravelSettings() {
@@ -260,7 +270,7 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
         excludedPoiIds: [...excluded],
       },
     };
-    const nextResult = runAgentFromParseResult(patchedParse);
+    const nextResult = runAgentFromParseResult(patchedParse, activePois);
     setAgentResult(nextResult);
     setActiveStep(STEP_COUNT);
     dispatchFlow({ type: "CLEAR_SELECTED_POI" });
@@ -293,18 +303,61 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
     window.setTimeout(tick, PLANNING_STEP_MS);
   }
 
-  function handleVoiceSubmit(transcript: string, mergeWithPrevious: boolean) {
+  async function handleVoiceSubmit(transcript: string, mergeWithPrevious: boolean) {
     const combinedGoal =
       mergeWithPrevious && goal.trim() ? `${goal.trim()}，${transcript.trim()}` : transcript.trim();
     setGoal(combinedGoal);
+    setLoading(true);
+    setActiveStep(1);
 
-    const parsed = runAgent(combinedGoal, wechat, seed).parseResult;
+    let parsed: ParseResult = runAgent(combinedGoal, wechat, seed).parseResult;
+    let customClarify: string | null = null;
+    let resolvedPois: Poi[] | undefined = undefined;
+    let resolvedPoiSource: "osm" | "mock" = "mock";
+    let resolvedParserSource: "llm" | "rule" | "llm_stub" = parsed.source;
+
+    try {
+      const res = await fetch("/api/local-life-plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ transcript: combinedGoal }),
+      });
+
+      if (res.ok) {
+        const data = (await res.json()) as {
+          parseResult?: ParseResult;
+          clarifyQuestion?: string | null;
+          pois?: Poi[] | null;
+          poiSource?: "osm" | "mock" | "none";
+          parserSource?: "llm" | "rule" | "llm_stub";
+        };
+        if (data.parseResult) parsed = data.parseResult;
+        if (data.clarifyQuestion) customClarify = data.clarifyQuestion;
+        if (Array.isArray(data.pois) && data.pois.length >= 3) {
+          resolvedPois = data.pois;
+        }
+        if (data.poiSource === "osm" && resolvedPois) {
+          resolvedPoiSource = "osm";
+        }
+        if (data.parserSource) {
+          resolvedParserSource = data.parserSource;
+        }
+      }
+    } catch {
+      /* seamless local rule fallback */
+    }
+
     setLatestParse(parsed);
+    setParserSource(resolvedParserSource);
 
     if (parsed.missingFields.length > 0) {
-      setAiPromptText(buildClarifyQuestion(parsed.missingFields, parsed));
+      setLoading(false);
+      setAiPromptText(customClarify || buildClarifyQuestion(parsed.missingFields, parsed));
       return;
     }
+
+    setActivePois(resolvedPois);
+    setPoiSource(resolvedPoiSource);
 
     const syncedSettings: TravelSettings = {
       ...travelSettings,
@@ -316,12 +369,10 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
     setTravelSettings(syncedSettings);
     setAiPromptText(null);
 
-    setLoading(true);
-    setActiveStep(1);
     dispatchFlow({ type: "CLEAR_SELECTED_POI" });
     dispatchFlow({ type: "RESTORE_MAIN_PLAN" });
 
-    const nextResult = applyTravelSettingsToResult(parsed, syncedSettings);
+    const nextResult = applyTravelSettingsToResult(parsed, syncedSettings, resolvedPois);
     startPlanningAnimation(nextResult);
   }
 
@@ -344,50 +395,7 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
         ) : null}
 
         {screen === "result" || screen === "execute" ? (
-          <div data-testid="result-screen" className="relative h-full overflow-hidden bg-white">
-            <div className="absolute inset-0 z-0 pb-16 [&_.leaflet-bottom]:!z-[1] [&_.leaflet-control-attribution]:!z-[1] [&_.leaflet-pane]:!z-[1] [&_.leaflet-top]:!z-[1]">
-              <LeafletPlannerMap
-                variant="hero"
-                className="h-full w-full"
-                pois={mapPois}
-                selectedPoiId={selectedPoiId}
-                onSelectPoi={handleSelectPoi}
-                mapPresentation={mapPresentation}
-                selectedPlanType={selectedPlanType}
-              />
-            </div>
-
-            <div
-              style={{ height: `${resultSheetPct}%` }}
-              className={`pointer-events-auto absolute inset-x-0 bottom-0 z-[9999] flex min-h-0 flex-col overflow-hidden ${
-                resultSheetDragging ? "" : "transition-[height] duration-300 ease-out"
-              }`}
-            >
-              <BottomPlanSheet
-                routePlan={result.routePlan}
-                rankedPois={result.rankedPois}
-                parseResult={result.parseResult}
-                selectedPoi={selectedPoi}
-                activeTab={activeSheetTab}
-                onTabChange={(tab) => dispatchFlow({ type: "SET_SHEET_TAB", tab })}
-                selectedPlanType={selectedPlanType}
-                selectedFallbackIndex={selectedFallbackIndex}
-                onSelectMainPlan={handleSelectMainPlan}
-                onSelectFallbackPlan={handleSelectFallbackPlan}
-                onConfirmExecute={() => {
-                  setExecutionPanelKey((key) => key + 1);
-                  dispatchFlow({ type: "OPEN_EXECUTE" });
-                }}
-                travelSettings={travelSettings}
-                travelSettingsSummary={travelSettingsSummary}
-                settingImpactSummary={settingImpactSummary}
-                onOpenTravelSettings={openTravelSettings}
-                sheetHeightPct={resultSheetPct}
-                onSheetHeightChange={setResultSheetPct}
-                onSheetDraggingChange={setResultSheetDragging}
-              />
-            </div>
-
+          <div data-testid="result-screen" className="relative flex h-full flex-col overflow-hidden bg-white">
             <header className="relative z-30 flex shrink-0 items-center gap-2 border-b border-black/5 bg-white/95 px-3 py-2.5 backdrop-blur-sm">
               <button
                 type="button"
@@ -397,7 +405,57 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
                 ← 返回
               </button>
               <h1 className="min-w-0 flex-1 truncate text-sm font-extrabold text-meituan-ink">你的路线已就绪</h1>
+              {parserSource === "llm" || poiSource === "osm" ? (
+                <span className="shrink-0 rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] font-semibold text-black/55">
+                  {parserSource === "llm" ? "GLM-4" : "Rule"} · {poiSource === "osm" ? "OSM 实景点位" : "示范点位"}
+                </span>
+              ) : null}
             </header>
+
+            <div className="relative min-h-0 flex-1">
+              <div className="absolute inset-0 z-0 pb-16 [&_.leaflet-bottom]:!z-[1] [&_.leaflet-control-attribution]:!z-[1] [&_.leaflet-pane]:!z-[1] [&_.leaflet-top]:!z-[1]">
+                <LeafletPlannerMap
+                  variant="hero"
+                  className="h-full w-full"
+                  pois={mapPois}
+                  selectedPoiId={selectedPoiId}
+                  onSelectPoi={handleSelectPoi}
+                  mapPresentation={mapPresentation}
+                  selectedPlanType={selectedPlanType}
+                />
+              </div>
+
+              <div
+                style={{ height: `${resultSheetPct}%` }}
+                className={`pointer-events-auto absolute inset-x-0 bottom-0 z-[9999] flex min-h-0 flex-col overflow-hidden ${
+                  resultSheetDragging ? "" : "transition-[height] duration-300 ease-out"
+                }`}
+              >
+                <BottomPlanSheet
+                  routePlan={result.routePlan}
+                  rankedPois={result.rankedPois}
+                  parseResult={result.parseResult}
+                  selectedPoi={selectedPoi}
+                  activeTab={activeSheetTab}
+                  onTabChange={(tab) => dispatchFlow({ type: "SET_SHEET_TAB", tab })}
+                  selectedPlanType={selectedPlanType}
+                  selectedFallbackIndex={selectedFallbackIndex}
+                  onSelectMainPlan={handleSelectMainPlan}
+                  onSelectFallbackPlan={handleSelectFallbackPlan}
+                  onConfirmExecute={() => {
+                    setExecutionPanelKey((key) => key + 1);
+                    dispatchFlow({ type: "OPEN_EXECUTE" });
+                  }}
+                  travelSettings={travelSettings}
+                  travelSettingsSummary={travelSettingsSummary}
+                  settingImpactSummary={settingImpactSummary}
+                  onOpenTravelSettings={openTravelSettings}
+                  sheetHeightPct={resultSheetPct}
+                  onSheetHeightChange={setResultSheetPct}
+                  onSheetDraggingChange={setResultSheetDragging}
+                />
+              </div>
+            </div>
 
             <ExecutionSheet
               key={executionPanelKey}

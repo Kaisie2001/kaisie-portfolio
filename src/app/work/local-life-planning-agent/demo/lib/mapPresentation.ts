@@ -112,48 +112,6 @@ function extractSlotPois(plan?: ItineraryPlan) {
   return plan.slots.map((slot) => slot.poi).filter((poi): poi is ScoredPoi => Boolean(poi?.id));
 }
 
-function pickStartPoi(
-  rankedPois: ScoredPoi[],
-  persona: PersonaType,
-  excludeIds: Set<string>,
-  travelSettings?: TravelSettings,
-) {
-  const candidates = rankByPersona(
-    rankedPois.filter((poi) => hasMapCoords(poi) && !excludeIds.has(poi.id)),
-    persona,
-    travelSettings,
-  );
-  const nearMetro = candidates.find((poi) => poi.nearMetro);
-  return nearMetro ?? candidates[0];
-}
-
-function supplementRoutePois(
-  rankedPois: ScoredPoi[],
-  persona: PersonaType,
-  existing: ScoredPoi[],
-  targetCount: number,
-  travelSettings?: TravelSettings,
-) {
-  const existingIds = new Set(existing.map((poi) => poi.id));
-  const extras = rankByPersona(
-    rankedPois.filter((poi) => hasMapCoords(poi) && !existingIds.has(poi.id)),
-    persona,
-    travelSettings,
-  );
-  return uniquePois([...existing, ...extras]).slice(0, targetCount);
-}
-
-function samePoiSet(a: ScoredPoi[], b: ScoredPoi[]) {
-  if (!a.length || !b.length) return false;
-  const idsA = new Set(a.map((poi) => poi.id));
-  const idsB = new Set(b.map((poi) => poi.id));
-  if (idsA.size !== idsB.size) return false;
-  for (const id of idsA) {
-    if (!idsB.has(id)) return false;
-  }
-  return true;
-}
-
 function buildActiveRoutePois(params: {
   routePlan: RoutePlan;
   rankedPois: ScoredPoi[];
@@ -170,44 +128,21 @@ function buildActiveRoutePois(params: {
       : undefined;
   const fallbackSlotPois = extractSlotPois(fallbackPlan);
 
-  let corePois =
+  const slotPois =
     selectedPlanType === "fallback" && fallbackSlotPois.length
       ? fallbackSlotPois
-      : mainSlotPois.length
-        ? mainSlotPois
-        : rankByPersona(
-            rankedPois.filter((poi) => hasMapCoords(poi)),
-            persona,
-            travelSettings,
-          ).slice(0, 3);
+      : mainSlotPois;
 
-  if (selectedPlanType === "fallback" && fallbackSlotPois.length) {
-    corePois = fallbackSlotPois;
-    if (uniquePois(corePois).length < 2 || samePoiSet(corePois, mainSlotPois)) {
-      const mainIds = new Set(mainSlotPois.map((poi) => poi.id));
-      const replacement =
-        rankByPersona(
-          rankedPois.filter((poi) => hasMapCoords(poi) && !mainIds.has(poi.id)),
-          persona,
-          travelSettings,
-        )[0] ?? routePlan.fallbackRestaurant ?? routePlan.fallbackActivity;
-      if (replacement) {
-        corePois = uniquePois([...corePois.slice(0, 1), replacement, ...corePois.slice(1)]);
-      }
-    }
+  // Keep only actual stops in the planned itinerary; never string standalone alternatives into the route line
+  if (slotPois.length) {
+    return uniquePois(slotPois);
   }
 
-  corePois = supplementRoutePois(rankedPois, persona, uniquePois(corePois), 3, travelSettings);
-
-  const excludeForStart = new Set(corePois.map((poi) => poi.id));
-  const startPoi = pickStartPoi(rankedPois, persona, excludeForStart, travelSettings);
-  const routePois = uniquePois(startPoi ? [startPoi, ...corePois] : corePois).slice(0, 4);
-
-  if (routePois.length < 3) {
-    return supplementRoutePois(rankedPois, persona, routePois, 3, travelSettings);
-  }
-
-  return routePois;
+  return rankByPersona(
+    rankedPois.filter((poi) => hasMapCoords(poi)),
+    persona,
+    travelSettings,
+  ).slice(0, 1);
 }
 
 function buildRouteSegments(poiIds: string[]): MapRouteSegment[] {
@@ -255,13 +190,20 @@ function collectAlternatePoiIds(params: {
   return [...alternates];
 }
 
-function buildMapHint(selectedPlanType: SelectedPlanType, fallbackTitle?: string) {
+function buildMapHint(
+  selectedPlanType: SelectedPlanType,
+  routeCount: number,
+  fallbackTitle?: string,
+) {
   if (selectedPlanType === "fallback") {
     return fallbackTitle
-      ? `当前查看：${fallbackTitle} · 高亮为建议路线`
-      : "当前查看备选路线 · 高亮为建议动线";
+      ? `当前查看：${fallbackTitle} · 其余浅色点为独立备选`
+      : "当前查看备选方案 · 其余浅色点为独立备选";
   }
-  return "高亮路线为推荐动线，点击点位可查看详情";
+  if (routeCount <= 1) {
+    return "高亮为主选目的地，周边浅色点为同商圈独立备选（不连线）";
+  }
+  return "仅串联当前行程节点（1→2…），浅色点为独立备选";
 }
 
 export function buildMapPresentation(params: {
@@ -310,21 +252,37 @@ export function buildMapPresentation(params: {
     selectedPlanType: params.selectedPlanType,
   });
 
+  const desiredCats = new Set(params.parseResult.intent.desiredCategories ?? []);
   const personaRanked = rankByPersona(rankedWithCoords, persona, travelSettings);
+  const matchingAlternates = desiredCats.size
+    ? personaRanked.filter(
+        (poi) => desiredCats.has(poi.category) && !activeRoutePoiIds.includes(poi.id),
+      )
+    : [];
+
+  const mergedAlternates = Array.from(
+    new Set([
+      ...alternatePoiIds,
+      ...matchingAlternates.slice(0, 4).map((poi) => poi.id),
+    ]),
+  ).filter((id) => !activeRoutePoiIds.includes(id));
+
   const highlightedPoiIds = uniquePois([
     ...activeRoutePois,
+    ...matchingAlternates.slice(0, 4),
     ...personaRanked.slice(0, 4),
     ...(params.selectedPoiId ? rankedWithCoords.filter((poi) => poi.id === params.selectedPoiId) : []),
   ]).map((poi) => poi.id);
 
   const highlightedSet = new Set(highlightedPoiIds);
   const routeSet = new Set(activeRoutePoiIds);
-  const alternateSet = new Set(alternatePoiIds);
+  const alternateSet = new Set(mergedAlternates);
 
   let visiblePois = uniquePois([
     ...activeRoutePois,
-    ...personaRanked.slice(0, 8),
+    ...matchingAlternates.slice(0, 6),
     ...rankedWithCoords.filter((poi) => alternateSet.has(poi.id)),
+    ...personaRanked.slice(0, 8),
     ...(params.selectedPoiId ? rankedWithCoords.filter((poi) => poi.id === params.selectedPoiId) : []),
   ]).slice(0, 14);
 
@@ -351,7 +309,7 @@ export function buildMapPresentation(params: {
     routeSegments,
     highlightedPoiIds: [...new Set(highlightedPoiIds)],
     dimmedPoiIds,
-    alternatePoiIds,
-    mapHint: buildMapHint(params.selectedPlanType, fallbackTitle),
+    alternatePoiIds: mergedAlternates,
+    mapHint: buildMapHint(params.selectedPlanType, activeRoutePoiIds.length, fallbackTitle),
   };
 }

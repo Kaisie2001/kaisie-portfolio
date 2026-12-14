@@ -180,7 +180,7 @@ function buildRouteThreeSteps(slots: RouteSlot[], parseResult: ParseResult): Rou
 
   const steps: RouteStepPreview[] = [
     {
-      label: "先去哪里",
+      label: slots.length === 1 ? "推荐去处" : "先去哪里",
       name: activitySlot.poi?.name ?? "待定地点",
       timeRange: `${activitySlot.startTime}-${activitySlot.endTime}`,
     },
