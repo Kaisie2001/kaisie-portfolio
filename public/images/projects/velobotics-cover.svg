@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#0d0f11"/>
+  <g opacity="0.18" stroke="#64748b" stroke-width="1">
+    <path d="M0 120H800M0 240H800M0 360H800M0 480H800"/>
+    <path d="M160 0V600M320 0V600M480 0V600M640 0V600"/>
+  </g>
+  <path d="M135 420 C220 390, 290 250, 395 255 C485 260, 520 365, 655 210" stroke="#f23838" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle cx="135" cy="420" r="10" fill="#f5f3ef"/>
+  <circle cx="292" cy="294" r="12" fill="#0d0f11" stroke="#f23838" stroke-width="3"/>
+  <circle cx="482" cy="312" r="12" fill="#0d0f11" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="655" cy="210" r="10" fill="#22c55e"/>
+  <rect x="90" y="72" width="235" height="64" rx="10" fill="#15181c" stroke="#2c313a"/>
+  <text x="112" y="100" fill="#94a3b8" font-family="monospace" font-size="11" letter-spacing="2">STATE MACHINE · HMI + TTS</text>
+  <text x="112" y="122" fill="#f5f3ef" font-family="sans-serif" font-size="15" font-weight="600">Onboarding → Trigger → Fallback</text>
+  <rect x="440" y="426" width="275" height="106" rx="12" fill="#15181c" stroke="#2c313a"/>
+  <text x="464" y="454" fill="#f23838" font-family="monospace" font-size="11" letter-spacing="1.5">THREE.JS / WEBGL · YUANMINGYUAN</text>
+  <text x="464" y="482" fill="#f5f3ef" font-family="sans-serif" font-size="16" font-weight="600">Autonomous Sightseeing AI Guide</text>
+  <text x="464" y="508" fill="#94a3b8" font-family="monospace" font-size="11">Vehicle Telemetry ↔ Voice Director</text>
+  <g transform="translate(362, 165)" stroke="#f5f3ef" stroke-width="1.5" opacity="0.8">
+    <rect x="0" y="0" width="76" height="44" rx="8" fill="#181c20"/>
+    <path d="M16 44L10 56M60 44L66 56"/>
+    <circle cx="22" cy="22" r="6" fill="#38bdf8" stroke="none"/>
+    <circle cx="54" cy="22" r="6" fill="#38bdf8" stroke="none"/>
+  </g>
+</svg>

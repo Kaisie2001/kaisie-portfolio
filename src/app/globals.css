@@ -141,14 +141,50 @@ body::before {
 }
 
 
-/* Cassy Phase 6 unified dark homepage — legacy project routes stay unchanged. */
+/* Cassy Phase 6 unified dark homepage & dark project detail pages. */
 html:has(#cassy-unified-experience),
-body:has(#cassy-unified-experience) {
+body:has(#cassy-unified-experience),
+html:has([data-dark-work-page]),
+body:has([data-dark-work-page]) {
   --background: #050505;
   --foreground: #f5f3ef;
   background-color: #050505 !important;
+  color: #f5f3ef !important;
   color-scheme: dark;
 }
-body:has(#cassy-unified-experience)::before { opacity: 0; }
+body:has(#cassy-unified-experience)::before,
+body:has([data-dark-work-page])::before { opacity: 0; }
 body:has(#cassy-unified-experience) > header,
 body:has(#cassy-unified-experience) > footer { display: none !important; }
+
+[data-dark-work-page] .robotaxi-case-board {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(18, 18, 17, 0.88);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+[data-dark-work-page] .robotaxi-demo-stage-pill {
+  color: #b5b2ab;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-dark-work-page] .robotaxi-demo-stage-pill:hover {
+  color: #f5f3ef;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+[data-dark-work-page] .robotaxi-demo-stage-pill[data-selected="true"] {
+  color: #ffffff;
+  background: transparent;
+}
+
+[data-dark-work-page] .robotaxi-demo-stage-pill__bg {
+  background: #f23838;
+  box-shadow: 0 8px 20px rgba(242, 56, 56, 0.28);
+}
+
+[data-dark-work-page] .robotaxi-prototype-disclaimer {
+  color: #8b8882;
+}

@@ -12,7 +12,10 @@ export const metadata: Metadata = {
 
 export default function RobotaxiRainModePage() {
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto">
+    <div
+      data-dark-work-page="true"
+      className="min-h-0 flex-1 overflow-y-auto bg-[#050505] text-[#f5f3ef]"
+    >
       <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
         <RobotaxiRainModePageHero />
 
@@ -21,10 +24,10 @@ export default function RobotaxiRainModePage() {
         <RobotaxiRainModePageClient />
 
         <Link
-          href="/#work"
-          className="mt-12 inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-stone-600 underline decoration-stone-300 underline-offset-4 transition hover:text-stone-900 hover:decoration-stone-500"
+          href="/#gallery"
+          className="mt-12 inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400 underline decoration-white/25 underline-offset-4 transition hover:text-[#f5f3ef] hover:decoration-[#f23838]"
         >
-          ← Work index · 返回作品索引
+          ← Back to Selected Works · 返回精选作品墙
         </Link>
       </div>
     </div>

@@ -52,8 +52,8 @@ export function GuidedDemoCompareCarousel({ lang }: Props) {
               className={[
                 "rounded-full border px-3 py-1.5 font-mono text-[10px] transition-colors",
                 active
-                  ? "border-cyan-600/30 bg-cyan-50/50 font-medium text-stone-900"
-                  : "border-stone-200/80 bg-white text-stone-500 hover:border-stone-300 hover:text-stone-700",
+                  ? "border-cyan-400/50 bg-cyan-500/15 font-medium text-[#f5f3ef]"
+                  : "border-white/15 bg-white/[0.04] text-stone-400 hover:border-white/30 hover:text-[#f5f3ef]",
               ]
                 .filter(Boolean)
                 .join(" ")}

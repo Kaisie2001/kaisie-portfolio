@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>11.18 Expression Smoke Test</title>
+ <style>
+  :root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#14171c;color:#edf0f4}
+  body{max-width:900px;margin:36px auto;padding:0 20px}h1{font-size:24px}p{color:#b6c0cd;line-height:1.6}
+  .stage{position:relative;width:100%;aspect-ratio:5;background:#000;margin:24px 0}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+  button{padding:10px 16px;border:1px solid #5a6676;border-radius:6px;background:#252d38;color:inherit;font:inherit;cursor:pointer}
+  button:hover{background:#354252}button:disabled{opacity:.45;cursor:default}
+  dl{display:grid;grid-template-columns:140px 1fr;gap:10px;margin-top:24px}dt{color:#aab7c8}dd{margin:0;overflow-wrap:anywhere}
+  #status{min-height:28px;color:#e5cba2}#sequence{white-space:pre-wrap;font-size:14px;color:#aab7c8}
+ </style>
+</head>
+<body>
+ <h1>11.18 Expression Smoke Test</h1>
+ <p>每类两条已保存 MP3。播放时先完成 Entry，再持续 Loop；音频结束后完成当前 Loop 和 Exit。当前只显示完整 Base Expression，不叠加嘴型。请保持页面在前台观察。</p>
+ <p id="source">正在读取当前资源与 V1 Pool…</p>
+ <div class="stage" aria-label="Expression 实播预览"><img id="eyes" alt="新版眼睛" hidden><img id="mouth" alt="Speaking Overlay" hidden></div>
+ <div class="controls"><button id="previous" disabled>上一条</button><button id="play" disabled>播放</button><button id="stop" disabled>停止</button><button id="next" disabled>下一条</button></div>
+ <div class="controls"><button id="idle" disabled>测试 Idle Ambient</button><button id="rest" disabled>测试 Rest</button><button id="idle-blink" disabled>测试 Idle Blink</button><button id="rest-blink" disabled>测试 Rest Blink</button></div>
+ <p id="position"></p><p id="status" role="status" aria-live="polite">正在加载…</p><div id="sequence"></div>
+ <dl><dt>Asset ID</dt><dd id="asset-id">—</dd><dt>Candidate ID</dt><dd id="candidate-id">—</dd><dt>Scene</dt><dd id="scene">—</dd><dt>Text</dt><dd id="text">—</dd><dt>Expression</dt><dd id="expression">—</dd><dt>Audio Duration</dt><dd id="duration">—</dd></dl>
+ <audio id="audio" preload="auto" hidden></audio>
+ <script type="module" src="/expression-smoke-test.mjs"></script>
+</body>
+</html>

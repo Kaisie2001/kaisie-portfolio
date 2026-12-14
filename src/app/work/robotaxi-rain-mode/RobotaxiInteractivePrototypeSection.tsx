@@ -76,11 +76,11 @@ export function RobotaxiInteractivePrototypeSection() {
     >
       <h2
         id="robotaxi-interactive-prototype"
-        className="font-display text-2xl font-normal tracking-tight text-stone-900 sm:text-[1.65rem]"
+        className="font-display text-2xl font-normal tracking-tight text-[#f5f3ef] sm:text-[1.65rem]"
       >
         {PROTOTYPE_SECTION_TITLE[lang]}
       </h2>
-      <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-stone-600">
+      <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[#bcb9b2]">
         {PROTOTYPE_SECTION_COPY[lang]}
       </p>
       <div className="mt-10">

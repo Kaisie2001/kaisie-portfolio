@@ -117,10 +117,10 @@ export function UnifiedExperience({ introPending = false, deferHeroIntro = false
 
   return <div ref={root} id="cassy-unified-experience" className={styles.experience} data-experience-screen={current ? 'gallery' : 'hero'} data-transitioning={switching}>
     <div className={styles.panel} data-screen="hero" data-active={current === 0} aria-hidden={current !== 0} inert={current !== 0 || switching}>
-      <HeroSection active={current === 0 && !switching && !deferHeroIntro} deferIntro={deferHeroIntro} onLanguageChange={onLanguageChange} />
+      <HeroSection active={current === 0 && !switching && !deferHeroIntro} deferIntro={deferHeroIntro} onLanguageChange={onLanguageChange} onExploreWorks={() => navigate(1)} />
     </div>
     <div className={styles.panel} data-screen="gallery" data-active={current === 1} aria-hidden={current !== 1} inert={current !== 1 || switching}>
-      {galleryMounted && <WorkGallerySection lang={lang} active={current === 1 && !switching} dark projects={projects} heading={lang === 'zh' ? '精选作品' : 'Selected Works'} />}
+      {galleryMounted && <WorkGallerySection lang={lang} active={current === 1 && !switching} dark projects={projects} heading={lang === 'zh' ? '精选作品' : 'Selected Works'} onBackToAbout={() => navigate(0)} />}
     </div>
     <span className={styles.srOnly} aria-live="polite">{current ? lang === 'zh' ? '第二屏：精选作品' : 'Screen 2: Selected Works' : lang === 'zh' ? '第一屏：个人介绍' : 'Screen 1: Introduction'}</span>
   </div>;

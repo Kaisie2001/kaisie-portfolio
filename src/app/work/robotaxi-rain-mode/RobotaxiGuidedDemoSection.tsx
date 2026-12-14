@@ -15,11 +15,11 @@ export function RobotaxiGuidedDemoSection() {
     <section className="mt-14" aria-labelledby="robotaxi-guided-demo">
       <h2
         id="robotaxi-guided-demo"
-        className="font-display text-2xl font-normal tracking-tight text-stone-900 sm:text-[1.65rem]"
+        className="font-display text-2xl font-normal tracking-tight text-[#f5f3ef] sm:text-[1.65rem]"
       >
         {GUIDED_DEMO_SECTION_TITLE[lang]}
       </h2>
-      <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-stone-600">
+      <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-[#bcb9b2]">
         {GUIDED_DEMO_SECTION_SUBTITLE[lang]}
       </p>
       <div className="mt-10">

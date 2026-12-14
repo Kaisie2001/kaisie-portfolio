@@ -1,0 +1,14 @@
+<svg width="160" height="32" viewBox="0 0 160 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect opacity="0.2" x="32" y="11" width="40" height="12" rx="6" fill="#F8640E"/>
+<rect opacity="0.4" x="36" y="12.2" width="32" height="9.6" rx="4.8" fill="#F8640E"/>
+<rect opacity="0.6" x="40" y="13.3999" width="24" height="7.2" rx="3.6" fill="#F8640E"/>
+<rect opacity="0.8" x="44" y="14.6001" width="16" height="4.8" rx="2.4" fill="#F8640E"/>
+<rect x="48" y="15.8" width="8" height="2.4" rx="1.2" fill="white"/>
+<rect opacity="0.2" x="81" y="2" width="45" height="28" rx="10" fill="#F8640E"/>
+<rect opacity="0.4" x="85.5" y="4.7998" width="36" height="22.4" rx="10" fill="#F8640E"/>
+<rect opacity="0.6" x="90" y="7.6001" width="27" height="16.8" rx="8.4" fill="#F8640E"/>
+<rect opacity="0.8" x="94.5" y="10.3999" width="18" height="11.2" rx="5.6" fill="#F8640E"/>
+<rect x="99" y="13.2002" width="9" height="5.6" rx="2.8" fill="white"/>
+<path d="M133.263 11.3424C135.971 8.96191 139.222 10.3512 139.541 13.0246C139.924 16.2331 136.445 16.8536 135.349 17.0782C135.004 18.3661 134.754 19.2994 134.443 20.4585" stroke-width="3" stroke="#F8640E"/>
+<rect x="132.883" y="20.4888" width="3" height="2" transform="rotate(15 132.883 20.4888)" fill="#F8640E"/>
+</svg>

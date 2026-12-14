@@ -1,0 +1,12 @@
+<svg width="160" height="32" viewBox="0 0 160 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect opacity="0.2" x="26.0935" y="10.3528" width="40" height="20" rx="10" transform="rotate(-15 26.0935 10.3528)" fill="#F8640E"/>
+<rect opacity="0.4" x="30.4749" y="11.2493" width="32" height="16" rx="8" transform="rotate(-15 30.4749 11.2493)" fill="#F8640E"/>
+<rect opacity="0.6" x="34.8562" y="12.146" width="24" height="12" rx="6" transform="rotate(-15 34.8562 12.146)" fill="#F8640E"/>
+<rect opacity="0.8" x="39.2375" y="13.0425" width="16" height="8" rx="4" transform="rotate(-15 39.2375 13.0425)" fill="#F8640E"/>
+<rect x="43.6189" y="13.939" width="8" height="4" rx="2" transform="rotate(-15 43.6189 13.939)" fill="white"/>
+<rect opacity="0.2" x="97.2698" y="0.000244141" width="40" height="20" rx="10" transform="rotate(15 97.2698 0.000244141)" fill="#F8640E"/>
+<rect opacity="0.4" x="100.616" y="2.96729" width="32" height="16" rx="8" transform="rotate(15 100.616 2.96729)" fill="#F8640E"/>
+<rect opacity="0.6" x="103.962" y="5.93457" width="24" height="12" rx="6" transform="rotate(15 103.962 5.93457)" fill="#F8640E"/>
+<rect opacity="0.8" x="107.308" y="8.90161" width="16" height="8" rx="4" transform="rotate(15 107.308 8.90161)" fill="#F8640E"/>
+<rect x="110.654" y="11.8687" width="8" height="4" rx="2" transform="rotate(15 110.654 11.8687)" fill="white"/>
+</svg>

@@ -3,12 +3,12 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-/** Legacy `/about` → one-page site anchor */
+/** Redirect `/about` to the structured Profile & Resume view */
 export default function AboutRedirectPage() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace("/#about");
+    router.replace("/resume");
   }, [router]);
 
   return (

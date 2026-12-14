@@ -1,53 +1,204 @@
 "use client";
 
-import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
-import { portfolioCopy, type Lang } from '@/lib/portfolioCopy';
-import { useGalleryMotion } from './useGalleryMotion';
-import { GalleryStage } from './GalleryStage';
-import { ProjectCard } from './ProjectCard';
-import { workGalleryProjects } from './workGalleryProjects';
-import styles from './gallery.module.css';
-import type { GalleryFixture } from './galleryFixtures';
+import Link from "next/link";
+import type { GalleryFixture } from "./galleryFixtures";
+import { PORTFOLIO_PROJECTS, type Lang } from "@/lib/projectsCatalog";
+import { SocialIcons } from "@/components/SocialIcons";
+import styles from "./HangingGallery.module.css";
 
-const fallbackQuery='(max-width: 760px), (pointer: coarse), (prefers-reduced-motion: reduce)';
-const subscribe=(notify:()=>void)=>{
-  const query=window.matchMedia(fallbackQuery);query.addEventListener('change',notify);
-  return()=>query.removeEventListener('change',notify);
-};
-const readFallback=()=>window.matchMedia(fallbackQuery).matches;
-const serverFallback=()=>true;
+const LIGHT_MAT_IDS = new Set([
+  "heat-equity",
+  "robotaxi-rain-mode",
+  "fresh-retail-ml",
+  "hk-gba-spatial-analytics",
+]);
 
-/** Portfolio shell only: the lab's controller, framing and perspective tree are reused. */
-export function WorkGallerySection({lang, active=true, dark=false, projects: suppliedProjects, heading}:{lang:Lang; active?:boolean; dark?:boolean; projects?:readonly GalleryFixture[]; heading?:string}) {
-  const root=useRef<HTMLElement>(null);
-  const [ambientIndex,setAmbientIndex]=useState<number|null>(null);
-  const fallback=useSyncExternalStore(subscribe,readFallback,serverFallback);
-  const onAmbientChange=useCallback((index:number|null)=>setAmbientIndex(index),[]);
-  const work=portfolioCopy[lang].work,c=work.gallery,projects=suppliedProjects??workGalleryProjects(lang);
-  const selected=ambientIndex===null?null:projects[ambientIndex];
-  useGalleryMotion(root,{orbitEnabled:true,flipEnabled:true,paused:fallback||!active,reducedMotion:fallback,
-    debugEnabled:false,onAmbientChange});
-  return <section ref={root} id="work" className={`${styles.lab} ${styles.workRoot} ${dark?styles.darkGallery:''}`} data-dark-gallery={dark||undefined} data-gallery-active={active}
-    data-ambient-theme={fallback?undefined:selected?.theme} aria-labelledby="work-gallery-title">
-    <div className={styles.focusBackdrop} aria-hidden="true" />
-    <div className={styles.ambientVeil} aria-hidden="true" />
-    <header className={styles.workHeader}><h2 id="work-gallery-title">{heading??work.featuredTitle}</h2></header>
-    <div className={styles.workSpatial}>
-      <GalleryStage projects={projects} ambientIndex={ambientIndex} label={c.accessibleLabel}
-        hintId="work-gallery-hint" linkCards cardLabels={{front:c.cardFront,back:c.cardBack}}>
-        {projects.map((project,index)=><aside key={project.id} data-gallery-preview
-          className={`${styles.projectPreview} ${styles.workPreview}`} data-active={ambientIndex===index}
-          aria-hidden={ambientIndex!==index} inert={ambientIndex!==index}>
-          <h3>{project.name}</h3><p>{project.preview.caption[0]}</p><p>{project.preview.caption[1]}</p>
-        </aside>)}
-      </GalleryStage>
-      <p id="work-gallery-hint" className={styles.dragHint}>{c.hint}</p>
-    </div>
-    <nav className={styles.workList} aria-label={c.listLabel} onTouchStart={e=>e.stopPropagation()} onTouchEnd={e=>e.stopPropagation()}>
-      {projects.map(project=><article key={project.id} className={styles.workListItem}>
-        <div className={styles.listMaterial}><ProjectCard project={project} labels={{front:c.cardFront,back:c.cardBack}} href={project.preview.href} /></div>
-        <h3>{project.name}</h3><p>{project.preview.caption[0]}</p><p>{project.preview.caption[1]}</p>
-      </article>)}
-    </nav>
-  </section>;
+export function WorkGallerySection({
+  lang,
+  active = true,
+  heading,
+  onBackToAbout,
+}: {
+  lang: Lang;
+  active?: boolean;
+  dark?: boolean;
+  projects?: readonly GalleryFixture[];
+  heading?: string;
+  onBackToAbout?: () => void;
+}) {
+  const zh = lang === "zh";
+
+  return (
+    <section
+      id="work"
+      className={styles.wallSection}
+      data-gallery-active={active}
+      aria-labelledby="work-gallery-title"
+      lang={zh ? "zh-CN" : "en"}
+    >
+      <header className={styles.wallHeader}>
+        <div className={styles.headerLeft}>
+          <h2 id="work-gallery-title" className={styles.title}>
+            {heading ?? (zh ? "精选作品" : "Selected Works")}
+            <span className={styles.dot}>.</span>
+          </h2>
+          <span className={styles.count}>
+            {String(PORTFOLIO_PROJECTS.length).padStart(2, "0")}{" "}
+            {zh ? "个核心项目" : "Curated Works"}
+          </span>
+        </div>
+
+        <nav className={styles.headerNav} aria-label="Gallery navigation">
+          {onBackToAbout ? (
+            <button type="button" onClick={onBackToAbout} className={styles.navBtn}>
+              ← {zh ? "关于我" : "About"}
+            </button>
+          ) : (
+            <Link href="/" className={styles.navBtn}>
+              ← {zh ? "关于我" : "About"}
+            </Link>
+          )}
+          <Link href="/resume" className={styles.navBtn}>
+            {zh ? "履历" : "Resume"}
+          </Link>
+          <Link href="/contact" className={styles.navBtn}>
+            {zh ? "联系" : "Contact"}
+          </Link>
+        </nav>
+      </header>
+
+      <div className={styles.wallContainer}>
+        <div className={styles.introBar}>
+          <p className={styles.introText}>
+            {zh
+              ? "围绕空间智能、智慧城市与 ESG、智能出行与 AI 工作流的精选项目。点击挂画或简介即可进入完整案例拆解、交互原型或论文 PDF。"
+              : "Selected works across spatial intelligence, smart city & ESG, autonomous mobility, and AI prototyping. Click any framed piece or summary to explore the full case study, live demo, or paper."}
+          </p>
+          <span className={styles.scrollHint}>
+            {zh ? "↓ 向下浏览全部挂画" : "↓ Scroll to browse gallery"}
+          </span>
+        </div>
+
+        <div className={styles.rows}>
+          {PORTFOLIO_PROJECTS.map((project, index) => {
+            const reversed = index % 2 === 1;
+            const lightMat = LIGHT_MAT_IDS.has(project.id);
+            const coverFitClass =
+              project.coverFit === "contain" ? styles.coverContain : styles.coverCover;
+
+            return (
+              <article
+                key={project.id}
+                className={`${styles.row} ${reversed ? styles.rowReversed : ""}`}
+              >
+                <div className={styles.frameCol}>
+                  <Link
+                    href={project.href}
+                    className={styles.hangingAssembly}
+                    aria-label={`${project.number} ${project.title[lang]}`}
+                  >
+                    <div className={styles.hangerRig} aria-hidden="true">
+                      <span className={styles.wallPin} />
+                      <svg viewBox="0 0 112 23" className={styles.wireSvg} fill="none">
+                        <path
+                          d="M56 1 L8 22 M56 1 L104 22"
+                          stroke="rgba(245, 243, 239, 0.34)"
+                          strokeWidth="1.2"
+                        />
+                      </svg>
+                    </div>
+
+                    <div className={styles.frameOuter}>
+                      <div
+                        className={`${styles.frameMat} ${lightMat ? styles.frameMatLight : ""}`}
+                      >
+                        <img
+                          src={project.coverImage}
+                          alt={project.coverAlt[lang]}
+                          className={`${styles.coverImg} ${coverFitClass}`}
+                          loading={index < 2 ? "eager" : "lazy"}
+                        />
+                        <span className={styles.frameIndexBadge}>
+                          {project.number} / {project.year}
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+
+                <div className={styles.infoCol}>
+                  <div className={styles.metaLine}>
+                    <span className={styles.metaNumber}>PROJECT {project.number}</span>
+                    <span>·</span>
+                    <span>{project.year}</span>
+                    <span>·</span>
+                    <span>{project.domain[lang]}</span>
+                  </div>
+
+                  <h3 className={styles.projectTitle}>
+                    <Link href={project.href} className={styles.projectTitleLink}>
+                      {project.title[lang]}
+                    </Link>
+                  </h3>
+
+                  <p className={styles.objective}>{project.objective[lang]}</p>
+
+                  <p className={styles.methods}>{project.methods}</p>
+
+                  <div className={styles.actions}>
+                    <Link href={project.href} className={styles.primaryAction}>
+                      {zh ? "查看案例" : "Learn More"} <span aria-hidden="true">→</span>
+                    </Link>
+
+                    {project.liveDemoHref ? (
+                      <Link href={project.liveDemoHref} className={styles.secondaryAction}>
+                        {project.liveDemoLabel?.[lang] ?? (zh ? "在线原型" : "Live Demo")}{" "}
+                        <span aria-hidden="true">↗</span>
+                      </Link>
+                    ) : null}
+
+                    {project.pdfHref ? (
+                      <a
+                        href={project.pdfHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.secondaryAction}
+                      >
+                        {project.pdfLabel?.[lang] ?? "PDF"} <span aria-hidden="true">↓</span>
+                      </a>
+                    ) : null}
+
+                    {project.githubHref ? (
+                      <a
+                        href={project.githubHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.secondaryAction}
+                      >
+                        GitHub <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <footer className={styles.bottomResumeBar}>
+          <p className={styles.bottomLabel}>
+            {zh
+              ? "想了解更多经历、论文与简历详情？"
+              : "Want to see full education, internships, and downloadable CVs?"}
+          </p>
+          <div className={styles.actions} style={{ marginTop: 0 }}>
+            <Link href="/resume" className={styles.primaryAction}>
+              {zh ? "查看履历与个人简介" : "Resume & About Me"} <span aria-hidden="true">→</span>
+            </Link>
+            <SocialIcons variant="dark" />
+          </div>
+        </footer>
+      </div>
+    </section>
+  );
 }

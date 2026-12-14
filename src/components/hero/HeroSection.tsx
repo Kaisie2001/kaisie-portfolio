@@ -1,23 +1,34 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import styles from './HeroSection.module.css';
 import { LineArtPortrait } from './LineArtPortrait';
 import { TranslationLens } from './TranslationLens';
 import { KineticText } from './KineticText';
 import { HeroActivity } from './HeroActivity';
+import { SocialIcons } from '@/components/SocialIcons';
 
 const lines = ['CURIOUS', 'ACROSS DISCIPLINES.', 'FOCUSED ON', 'REAL PROBLEMS.'];
 const seenKey = 'cassy-hero-v1-read';
 const languageKey = 'portfolio-lang';
 const letterCount = lines.reduce((sum, text) => sum + text.length, 0);
-// Standalone lab page: no dependency on the host project's optional components/providers.
-// Retain the site's language preference key for later integration.
-export function HeroSection({ active = true, deferIntro = false, onLanguageChange }: { active?: boolean; deferIntro?: boolean; onLanguageChange?: (lang: 'en' | 'zh') => void } = {}) {
+
+export function HeroSection({
+  active = true,
+  deferIntro = false,
+  onLanguageChange,
+  onExploreWorks,
+}: {
+  active?: boolean;
+  deferIntro?: boolean;
+  onLanguageChange?: (lang: 'en' | 'zh') => void;
+  onExploreWorks?: () => void;
+} = {}) {
   const [lang, setLanguage] = useState<'en' | 'zh'>('en');
   const [revealed, setRevealed] = useState(letterCount);
   const complete = revealed >= letterCount;
+
   useEffect(() => {
-    // An opaque experimental intro holds the existing animation without marking it read.
     if (deferIntro) return;
     try {
       const saved = localStorage.getItem(languageKey);
@@ -56,48 +67,133 @@ export function HeroSection({ active = true, deferIntro = false, onLanguageChang
       media.removeEventListener('change', change);
     };
   }, [active, deferIntro]);
+
   useEffect(() => { onLanguageChange?.(lang); }, [lang, onLanguageChange]);
+
   const setLang = (next: 'en' | 'zh') => {
     setLanguage(next);
     try { localStorage.setItem(languageKey, next); } catch {}
   };
+
   const zh = lang === 'zh';
-  const links = [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kaixin-wu-19988137b/' },
-    { label: 'Email', href: 'mailto:wkx786873449@gmail.com' },
-    { label: 'Resume', href: zh ? '/resume-ai-product-zh.pdf' : '/resume-ai-product-en.pdf' },
-  ];
-  return <HeroActivity.Provider value={active}><link rel="stylesheet" href="/fonts/hero/misans.css" precedence="default" /><section className={styles.hero} aria-label="Cassy Wu — About" data-hero-version="3-phase1" data-animation-complete={complete} lang={zh ? 'zh-CN' : 'en'}>
-    <header className={styles.header}>
-      <span className={styles.name}>Cassy Wu</span>
-      <span className={styles.discipline}>PRODUCT / UX / INTERACTION</span>
-      <div className={styles.languages} aria-label="Language">
-        <button aria-pressed={!zh} onClick={() => setLang('en')}>EN</button><span>/</span>
-        <button aria-pressed={zh} onClick={() => setLang('zh')}>中文</button>
-      </div>
-    </header>
-    <div className={styles.composition}>
-      <div className={styles.portraitArea}>
-        <div className={`${styles.portraitStage} ${styles.lineStage}`}>
-          <LineArtPortrait language={zh ? 'zh' : 'en'} label={zh ? 'Cassy Wu 的短发侧脸线稿，持续绘制' : 'Cassy Wu — continuously drawn short-bob side profile'} />
+
+  return (
+    <HeroActivity.Provider value={active}>
+      <link rel="stylesheet" href="/fonts/hero/misans.css" precedence="default" />
+      <section
+        className={styles.hero}
+        aria-label="Cassy Wu — About"
+        data-hero-version="3-phase2"
+        data-animation-complete={complete}
+        lang={zh ? 'zh-CN' : 'en'}
+      >
+        <header className={styles.header}>
+          <span className={styles.name}>Cassy Wu</span>
+          <span className={styles.discipline}>
+            {zh
+              ? 'AI 解决方案 · 空间智能 · 智慧城市与出行'
+              : 'AI SOLUTIONS · SPATIAL INTELLIGENCE · SMART CITY & MOBILITY'}
+          </span>
+          <nav className={styles.topNav} aria-label="Primary">
+            {onExploreWorks ? (
+              <button type="button" onClick={onExploreWorks} className={styles.navAction}>
+                {zh ? '项目' : 'Projects'}
+              </button>
+            ) : (
+              <Link href="/#gallery" className={styles.navAction}>
+                {zh ? '项目' : 'Projects'}
+              </Link>
+            )}
+            <Link href="/resume" className={styles.navAction}>
+              {zh ? '履历' : 'Resume'}
+            </Link>
+            <Link href="/contact" className={styles.navAction}>
+              {zh ? '联系' : 'Contact'}
+            </Link>
+          </nav>
+          <div className={styles.languages} aria-label="Language">
+            <button type="button" aria-pressed={!zh} onClick={() => setLang('en')}>EN</button>
+            <span>/</span>
+            <button type="button" aria-pressed={zh} onClick={() => setLang('zh')}>中文</button>
+          </div>
+        </header>
+
+        <div className={styles.composition}>
+          <div className={styles.portraitArea}>
+            <div className={`${styles.portraitStage} ${styles.lineStage}`}>
+              <LineArtPortrait
+                language={zh ? 'zh' : 'en'}
+                label={zh ? 'Cassy Wu 的短发侧脸线稿，持续绘制' : 'Cassy Wu — continuously drawn short-bob side profile'}
+              />
+            </div>
+          </div>
+
+          <div className={styles.editorial}>
+            <TranslationLens className={styles.title}>
+              {lines.map((text, index) => (
+                <span
+                  key={text}
+                  data-lens-phrase={index}
+                  className={`${styles.line} ${index > 1 ? styles.red : ''}`}
+                  aria-hidden="true"
+                >
+                  <KineticText
+                    text={text}
+                    shown={Math.max(
+                      0,
+                      revealed - lines.slice(0, index).reduce((sum, value) => sum + value.length, 0),
+                    )}
+                  />
+                </span>
+              ))}
+            </TranslationLens>
+
+            <div className={`${styles.intro} ${complete ? styles.visible : ''}`}>
+              <p className={styles.tagline}>
+                {zh
+                  ? '受过物理城市设计的系统训练，同时具备构建数字与 AI 原型的工程实现能力。'
+                  : 'Trained to design physical cities, wired to build digital solutions.'}
+              </p>
+              <p>
+                {zh
+                  ? '香港大学数字城市管理硕士（Distinction）× 华南理工城乡规划工学士。立足香港（IANG），把空间智能、智慧出行与 AI 工作流转化为清晰逻辑与可验证原型。'
+                  : 'HKU MSc in Digital Urban Management (Distinction) & SCUT BEng in Urban Planning. Based in Hong Kong (IANG), turning spatial analytics, smart mobility, and AI workflows into clear logic and testable prototypes.'}
+              </p>
+            </div>
+
+            <div className={`${styles.information} ${complete ? styles.visible : ''}`}>
+              <div>
+                <h2>{zh ? '核心方向' : 'FOCUS'}</h2>
+                <ul>
+                  {(zh
+                    ? ['AI 解决方案与原型', '空间智能', '智慧城市与智能出行']
+                    : ['AI Solutions & Prototyping', 'Spatial Intelligence', 'Smart City & Mobility']
+                  ).map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2>{zh ? '教育背景' : 'BACKGROUND'}</h2>
+                <ul>
+                  {(zh
+                    ? ['香港大学 · 数字城市管理 (Distinction)', '华南理工大学 · 城乡规划工学士', 'English / 粤语 / 普通话 / 日语 N2']
+                    : ['HKU · MSc Digital Urban Mgmt', 'SCUT · BEng Urban Planning', 'EN / Cantonese / Mandarin / JP N2']
+                  ).map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2>{zh ? '社交与联系' : 'CONNECT'}</h2>
+                <div className={styles.iconRow}>
+                  <SocialIcons variant="dark" />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className={styles.editorial}>
-        <TranslationLens className={styles.title}>
-          {lines.map((text, index) => <span key={text} data-lens-phrase={index} className={`${styles.line} ${index > 1 ? styles.red : ''}`} aria-hidden="true">
-            <KineticText text={text} shown={Math.max(0, revealed - lines.slice(0, index).reduce((sum, value) => sum + value.length, 0))} />
-          </span>)}
-        </TranslationLens>
-        <div className={`${styles.intro} ${complete ? styles.visible : ''}`}>
-          <p>{zh ? '我关注人们如何体验身边的系统，从日常生活，到 AI 驱动的产品。' : "I'm interested in how people experience the systems around them — from everyday life to AI-powered products."}</p>
-          <p>{zh ? '我结合研究、产品思考与原型实践，将真实世界中的观察转化为更清晰、更直观的交互。' : 'I combine research, product thinking and prototyping to turn real-world observations into clearer, more intuitive interactions.'}</p>
-        </div>
-        <div className={`${styles.information} ${complete ? styles.visible : ''}`}>
-          <div><h2>FOCUS</h2><ul>{(zh ? ['产品设计', '用户体验设计', '交互设计'] : ['Product Design', 'UX Design', 'Interaction Design']).map(x => <li key={x}>{x}</li>)}</ul></div>
-          <div><h2>INTERESTS</h2><ul>{(zh ? ['人机交互', '人与 AI 的交互', '设计研究', '服务系统'] : ['Human-Computer Interaction', 'Human-AI Interaction', 'Design Research', 'Service Systems']).map(x => <li key={x}>{x}</li>)}</ul></div>
-          <div><h2>LINKS</h2><ul>{links.map(x => <li key={x.label}><a href={x.href} target={x.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener noreferrer">{x.label}<span aria-hidden="true"> ↗</span></a></li>)}</ul></div>
-        </div>
-      </div>
-    </div>
-  </section></HeroActivity.Provider>;
+      </section>
+    </HeroActivity.Provider>
+  );
 }

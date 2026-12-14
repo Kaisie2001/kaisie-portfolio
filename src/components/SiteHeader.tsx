@@ -6,15 +6,21 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { dispatchSplashReplay } from "@/components/SplashIntro";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-type NavId = "home" | "work" | "about";
+type NavId = "home" | "work" | "resume" | "contact";
 
 const mainNav = [
-  { id: "home" as const, href: "/#home", label: "Home" },
-  { id: "work" as const, href: "/#work", label: "Work" },
-  { id: "about" as const, href: "/#about", label: "About" },
+  { id: "home" as const, href: "/", label: "About" },
+  { id: "work" as const, href: "/#gallery", label: "Projects" },
+  { id: "resume" as const, href: "/resume", label: "Resume" },
+  { id: "contact" as const, href: "/contact", label: "Contact" },
 ];
 
-function navLinkClass(active: boolean) {
+function navLinkClass(active: boolean, dark: boolean) {
+  if (dark) {
+    return active
+      ? "text-[#f5f3ef] underline decoration-[#f23838] underline-offset-4"
+      : "text-stone-400 transition hover:text-[#f5f3ef]";
+  }
   return active
     ? "text-stone-900 underline decoration-stone-400 underline-offset-4"
     : "text-stone-500 transition hover:text-stone-900";
@@ -25,23 +31,33 @@ export function SiteHeader() {
   const { lang, setLang } = useLanguage();
   const [hashSlide, setHashSlide] = useState<NavId>("home");
 
+  const isDark =
+    pathname.startsWith("/work") || pathname.startsWith("/projects");
+
   useEffect(() => {
     if (pathname !== "/") return;
     const sync = () => {
       const h = window.location.hash;
-      setHashSlide(
-        h === "#work" ? "work" : h === "#about" ? "about" : "home",
-      );
+      setHashSlide(h === "#work" || h === "#gallery" ? "work" : "home");
     };
     window.addEventListener("hashchange", sync);
     sync();
     return () => window.removeEventListener("hashchange", sync);
   }, [pathname]);
 
-  const navActive: NavId = pathname === "/" ? hashSlide : "home";
+  const navActive: NavId =
+    pathname === "/resume"
+      ? "resume"
+      : pathname === "/contact"
+        ? "contact"
+        : pathname.startsWith("/work") || pathname.startsWith("/projects") || pathname.startsWith("/lab")
+          ? "work"
+          : pathname === "/"
+            ? hashSlide
+            : "home";
   const slideIdx =
-    navActive === "work" ? 1 : navActive === "about" ? 2 : 0;
-  const progressPct = ((slideIdx + 1) / 3) * 100;
+    navActive === "work" ? 1 : navActive === "resume" ? 2 : navActive === "contact" ? 3 : 0;
+  const progressPct = ((slideIdx + 1) / 4) * 100;
 
   const onCassyClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (pathname !== "/") return;
@@ -62,33 +78,58 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 shrink-0 border-b border-stone-200/90 bg-[#f7f6f3]/95 backdrop-blur-md">
+    <header
+      className={
+        isDark
+          ? "sticky top-0 z-50 shrink-0 border-b border-white/10 bg-[#050505]/95 backdrop-blur-md"
+          : "sticky top-0 z-50 shrink-0 border-b border-stone-200/90 bg-[#f7f6f3]/95 backdrop-blur-md"
+      }
+    >
       <div
-        className="pointer-events-none absolute bottom-0 left-0 h-px w-full bg-stone-200/80"
+        className={
+          isDark
+            ? "pointer-events-none absolute bottom-0 left-0 h-px w-full bg-white/10"
+            : "pointer-events-none absolute bottom-0 left-0 h-px w-full bg-stone-200/80"
+        }
         aria-hidden
       >
         <div
-          className="h-full bg-stone-900/70 transition-[width] duration-500 ease-out"
+          className={
+            isDark
+              ? "h-full bg-[#f23838]/80 transition-[width] duration-500 ease-out"
+              : "h-full bg-stone-900/70 transition-[width] duration-500 ease-out"
+          }
           style={{ width: pathname === "/" ? `${progressPct}%` : "0%" }}
         />
       </div>
       <div className="relative mx-auto flex max-w-4xl flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
           <Link
-            href="/#home"
+            href="/"
             onClick={onCassyClick}
-            className="font-display text-xl font-medium tracking-tight text-stone-900 transition hover:text-stone-700"
+            className={
+              isDark
+                ? "font-display text-xl font-medium tracking-tight text-[#f5f3ef] transition hover:text-[#f23838]"
+                : "font-display text-xl font-medium tracking-tight text-stone-900 transition hover:text-stone-700"
+            }
           >
-            Cassy
+            Cassy Wu
           </Link>
           <nav
-            className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-stone-500"
+            className={
+              isDark
+                ? "flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400"
+                : "flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-stone-500"
+            }
             aria-label="Primary"
           >
             {mainNav.map((item, i) => (
               <span key={item.id} className="flex items-center gap-x-2">
                 {i > 0 ? (
-                  <span className="text-stone-300" aria-hidden>
+                  <span
+                    className={isDark ? "text-stone-700" : "text-stone-300"}
+                    aria-hidden
+                  >
                     /
                   </span>
                 ) : null}
@@ -96,7 +137,9 @@ export function SiteHeader() {
                   href={item.href}
                   onClick={onDeckNavClick(item.id)}
                   className={navLinkClass(
-                    pathname === "/" && navActive === item.id,
+                    (pathname === "/" && navActive === item.id) ||
+                      (pathname !== "/" && navActive === item.id),
+                    isDark,
                   )}
                 >
                   {item.label}
@@ -112,7 +155,7 @@ export function SiteHeader() {
               className="font-mono text-[10px] uppercase tracking-[0.22em] text-stone-400"
               aria-live="polite"
             >
-              {String(slideIdx + 1).padStart(2, "0")} / 03
+              {String(slideIdx + 1).padStart(2, "0")} / 04
             </p>
           ) : null}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em]">
@@ -120,23 +163,31 @@ export function SiteHeader() {
               type="button"
               onClick={() => setLang("en")}
               className={
-                lang === "en"
-                  ? "text-stone-900"
-                  : "text-stone-500 transition hover:text-stone-800"
+                isDark
+                  ? lang === "en"
+                    ? "text-[#f5f3ef]"
+                    : "text-stone-500 transition hover:text-stone-200"
+                  : lang === "en"
+                    ? "text-stone-900"
+                    : "text-stone-500 transition hover:text-stone-800"
               }
             >
               EN
             </button>
-            <span className="text-stone-300" aria-hidden>
+            <span className={isDark ? "text-stone-700" : "text-stone-300"} aria-hidden>
               |
             </span>
             <button
               type="button"
               onClick={() => setLang("zh")}
               className={
-                lang === "zh"
-                  ? "text-stone-900"
-                  : "text-stone-500 transition hover:text-stone-800"
+                isDark
+                  ? lang === "zh"
+                    ? "text-[#f5f3ef]"
+                    : "text-stone-500 transition hover:text-stone-200"
+                  : lang === "zh"
+                    ? "text-stone-900"
+                    : "text-stone-500 transition hover:text-stone-800"
               }
             >
               中文

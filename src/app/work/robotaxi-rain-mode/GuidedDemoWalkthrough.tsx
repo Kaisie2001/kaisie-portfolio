@@ -69,7 +69,7 @@ export function GuidedDemoWalkthrough() {
     >
       <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,17.5rem)]">
         <div
-          className="flex items-center justify-center border-b border-stone-200/35 bg-gradient-to-b from-stone-50/35 to-transparent px-6 py-10 sm:px-10 sm:py-12 lg:border-b-0 lg:border-r lg:py-14"
+          className="flex items-center justify-center border-b border-white/10 bg-gradient-to-b from-white/[0.03] to-transparent px-6 py-10 sm:px-10 sm:py-12 lg:border-b-0 lg:border-r lg:py-14"
           role="tabpanel"
           id={`guided-demo-panel-${active.id}`}
           aria-labelledby={`guided-demo-step-${active.id}`}
@@ -96,7 +96,7 @@ export function GuidedDemoWalkthrough() {
             aria-label={lang === "zh" ? "演示步骤" : "Walkthrough steps"}
           >
             <span
-              className="absolute left-0 right-0 z-0 rounded-full bg-stone-950 shadow-[0_10px_30px_rgba(28,25,23,0.12)] transition-[height,transform] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="absolute left-0 right-0 z-0 rounded-full bg-[#f23838] shadow-[0_10px_30px_rgba(242,56,56,0.28)] transition-[height,transform] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 height: stepIndicator.height,
                 transform: `translateY(${stepIndicator.top}px)`,
@@ -120,8 +120,8 @@ export function GuidedDemoWalkthrough() {
                   className={[
                     "relative z-10 w-full rounded-full px-4 py-2.5 text-left font-mono text-[11px] tracking-[0.12em] transition-colors duration-[260ms]",
                     selected
-                      ? "font-medium text-stone-50"
-                      : "text-stone-500 hover:text-stone-900",
+                      ? "font-medium text-white"
+                      : "text-stone-400 hover:text-[#f5f3ef]",
                   ]
                     .filter(Boolean)
                     .join(" ")}
@@ -134,13 +134,13 @@ export function GuidedDemoWalkthrough() {
 
           <div
             key={`${lang}-copy-${active.id}`}
-            className="guided-demo-copy-in mt-8 min-h-[5.5rem] border-t border-stone-100 pt-6"
+            className="guided-demo-copy-in mt-8 min-h-[5.5rem] border-t border-white/10 pt-6"
             aria-live="polite"
           >
-            <h3 className="font-display text-lg font-normal tracking-tight text-stone-950">
+            <h3 className="font-display text-lg font-normal tracking-tight text-[#f5f3ef]">
               {active.title}
             </h3>
-            <p className="mt-2 text-[13px] leading-relaxed text-stone-600">
+            <p className="mt-2 text-[13px] leading-relaxed text-[#bcb9b2]">
               {active.copy}
             </p>
           </div>

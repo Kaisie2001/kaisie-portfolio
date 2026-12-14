@@ -1,0 +1,6 @@
+<svg width="160" height="32" viewBox="0 0 160 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="160" height="32" fill="black"/>
+<path d="M101 4C109.284 4 116 9.37258 116 16C116 22.6274 109.284 28 101 28C92.7157 28 86 22.6274 86 16C86 12.2564 88.1431 8.91357 91.501 6.71289C91.9917 6.52176 92.4454 6.25719 92.8467 5.92969C95.1942 4.7109 97.993 4 101 4Z" fill="#F8640E"/>
+<ellipse cx="61.9695" cy="16.3105" rx="5.99804" ry="10" transform="rotate(10 61.9695 16.3105)" fill="#F8640E"/>
+<rect x="81" y="4" width="41" height="21" fill="black"/>
+</svg>

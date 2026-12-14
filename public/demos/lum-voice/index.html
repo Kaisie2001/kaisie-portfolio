@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><script src="/demos/lum-voice/mock-bridge.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUM · Voice Director</title><link rel="stylesheet" href="/demos/lum-voice/style.css"><link rel="stylesheet" href="/demos/lum-voice/director.css"></head><body><main>
+<header><span class="eyebrow">LUM / VOICE DIRECTOR</span><h1>让声音，跟上此刻。</h1><p>以认可的声音为参考，为新的场景安排表达。</p></header>
+<div class="workspace">
+<aside class="preview-panel" aria-label="固定表情预览">
+<div class="preview-heading"><span class="eyebrow">LUM</span><span class="hint">声音 × 表情</span></div>
+<section class="stage"><div class="display"><img id="director-face" src="/demos/lum-voice/expressions/idle-SVG/1.svg" width="160" height="32" alt="LUM 表情"></div><button id="stop-audio">停止播放</button></section><p id="play-message" role="status"></p><button id="resume-audio" hidden>继续播放</button>
+<p class="preview-caption">在右侧选择样本或生成配音，这里同步呈现。</p>
+</aside>
+<div class="console-panel" role="region" aria-label="声音调控台" tabindex="0">
+<nav class="tabs" aria-label="主页面"><button id="tab-library" aria-pressed="false">Reference Library</button><button id="tab-director" aria-pressed="true">AI Director</button></nav>
+<section id="library-tab" hidden><h2>Voice Reference Library</h2><p class="hint">听声音，确认风格边界。筛选操作在每条样本的详情中。</p><div id="dataset-library"></div></section>
+<section id="director-tab"><p id="mode-notice" class="notice"></p>
+<label for="scene">场景</label><textarea id="scene" rows="3">车辆经过湖边，LUM 发现右侧有容易错过的景观。</textarea>
+<label for="lum-state">LUM 状态</label><select id="lum-state"><option value="happy">Happy</option><option value="curious" selected>Curious</option><option value="excited">Excited</option><option value="thinking">Thinking</option><option value="farewell">Farewell</option></select>
+<label for="director-text">准备说的话</label><textarea id="director-text" rows="3">诶，你看右边，那片水面是不是有点不一样？</textarea>
+<button id="generate-plan" class="primary">生成 Voice Plan</button><p id="plan-message" role="status"></p><p id="reference-warning" class="notice" hidden></p>
+<article id="plan-card" hidden><h2 id="plan-title">Voice Plan</h2><p id="plan-state"></p><p id="plan-references"></p><div id="plan-segments"></div><p id="plan-parameters"></p><p id="plan-reason"></p><button id="generate-audio" class="primary">生成并播放</button><div id="ratings" class="actions"><button data-rating="good">✓ 可以</button><button data-rating="okay">△ 一般</button><button data-rating="bad">× 不对</button></div><p id="rating-message" role="status"></p></article>
+<details><summary>加载未见台词测试集</summary><select id="eval-select"><option value="">选择测试台词</option></select><button id="load-eval">载入</button><p id="eval-notes" class="hint"></p></details></section>
+<details class="developer"><summary>开发详情</summary><label for="director-mode">调用模式</label><select id="director-mode"><option value="llm">真实 LLM</option><option value="mock">Mock Response（非 AI）</option><option value="preview">Prompt Preview（不调用模型）</option></select><p id="dataset-info"></p><p class="hint">Mock 仅检查流程，不代表声音设计。delivery 是导演说明，当前 TTS 不执行它。未确认适用于当前模型的“生动 / fluent”不会直接发给 TTS。</p><pre id="director-debug"></pre><pre id="prompt-preview"></pre><pre id="plan-json"></pre><details><summary>Rejected 样本（不进入 Prompt）</summary><div id="rejected-library"></div></details><a href="/demos/lum-voice/reference-workbench.html">原本地 MP3 / MiniMax API 工作台</a></details>
+</div></div>
+</main><script type="module" src="/demos/lum-voice/director-app.mjs"></script></body></html>

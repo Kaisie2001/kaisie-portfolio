@@ -1,0 +1,10 @@
+<svg width="160" height="32" viewBox="0 0 160 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect opacity="0.2" x="39.0706" y="7.42407" width="30" height="8" rx="4" transform="rotate(15 39.0706 7.42407)" fill="#F8640E"/>
+<rect opacity="0.4" x="44.6589" y="9.74976" width="24" height="6.4" rx="3.2" transform="rotate(15 44.6589 9.74976)" fill="#F8640E"/>
+<rect opacity="0.6" x="50.2476" y="12.0754" width="18" height="4.8" rx="2.4" transform="rotate(15 50.2476 12.0754)" fill="#F8640E"/>
+<rect opacity="0.8" x="55.8359" y="14.4009" width="12" height="3.2" rx="1.6" transform="rotate(15 55.8359 14.4009)" fill="#F8640E"/>
+<rect opacity="0.2" width="30" height="8" rx="4" transform="matrix(-0.965926 0.258819 0.258819 0.965926 122.978 8.09473)" fill="#F8640E"/>
+<rect opacity="0.4" width="24" height="6.4" rx="3.2" transform="matrix(-0.965926 0.258819 0.258819 0.965926 117.389 10.4204)" fill="#F8640E"/>
+<rect opacity="0.6" width="18" height="4.8" rx="2.4" transform="matrix(-0.965926 0.258819 0.258819 0.965926 111.801 12.7463)" fill="#F8640E"/>
+<rect opacity="0.8" width="12" height="3.2" rx="1.6" transform="matrix(-0.965926 0.258819 0.258819 0.965926 106.212 15.0718)" fill="#F8640E"/>
+</svg>

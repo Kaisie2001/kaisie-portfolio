@@ -24,15 +24,15 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   title: {
     default:
-      "Cassy — Autonomous Mobility Product & AI-powered Operations",
-    template: "%s — Cassy",
+      "Cassy Wu (Kaixin Wu) — AI Solutions, Spatial Intelligence & Smart Mobility",
+    template: "%s — Cassy Wu",
   },
   description:
-    "Cassy — Autonomous Mobility Product & AI-powered Operations. 智能移动产品策略与 AI 运营提效；Robotaxi、地图导航、无人机、AI 赋能运营。",
+    "Cassy Wu (Kaixin Wu) — HKU MSc Digital Urban Management (Distinction) & SCUT BEng Urban Planning. Bridging spatial intelligence, smart city & mobility, and AI prototyping.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f6f3",
+  themeColor: "#050505",
 };
 
 export default function RootLayout({
