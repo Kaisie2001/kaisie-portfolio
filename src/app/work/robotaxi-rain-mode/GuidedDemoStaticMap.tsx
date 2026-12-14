@@ -134,7 +134,7 @@ function tileGrid(stepId: GuidedDemoStepId) {
       const y = centerTileY + dy;
       tiles.push({
         key: `${x}-${y}`,
-        src: `https://a.basemaps.cartocdn.com/light_all/${zoom}/${x}/${y}.png`,
+        src: `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/${zoom}/${y}/${x}`,
         left: x * TILE_SIZE - centerPx.x + focus.x,
         top: y * TILE_SIZE - centerPx.y + focus.y,
       });

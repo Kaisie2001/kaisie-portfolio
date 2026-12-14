@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { Feature, FeatureCollection, LineString } from "geojson";
+import { computeLocalRoadRoute } from "./localRoadRouter";
 
 const ORS_BASE = "https://api.openrouteservice.org/v2/directions";
 
@@ -120,14 +121,26 @@ async function fetchOrsRoute(
   });
 }
 
-export async function POST(req: Request) {
-  const apiKey = process.env.ORS_API_KEY?.trim();
-  if (!apiKey) {
-    return NextResponse.json(
-      { error: "Route has not been generated yet." },
-      { status: 503 },
-    );
+async function resolveRoute(
+  apiKey: string,
+  job: RouteJob,
+  options?: { waypoints?: [number, number][]; rejectStraightLine?: boolean },
+): Promise<FeatureCollection<LineString> | null> {
+  if (apiKey) {
+    const ors = await fetchOrsRoute(apiKey, job, options).catch(() => null);
+    if (ors) return ors;
   }
+  return computeLocalRoadRoute(
+    job.profile,
+    job.from,
+    job.to,
+    job.label,
+    options?.waypoints,
+  );
+}
+
+export async function POST(req: Request) {
+  const apiKey = process.env.ORS_API_KEY?.trim() ?? "";
 
   let body: RequestBody;
   try {
@@ -152,7 +165,7 @@ export async function POST(req: Request) {
 
   const tripPromise =
     body.tripOrigin?.length && tripEnd?.length
-      ? fetchOrsRoute(
+      ? resolveRoute(
           apiKey,
           {
             profile: "driving-car",
@@ -179,8 +192,8 @@ export async function POST(req: Request) {
         (Math.abs(zone.shelterLng!) > 1e-6 || Math.abs(zone.shelterLat!) > 1e-6);
 
       let walk: FeatureCollection<LineString> | null = null;
-      for (let attempt = 0; attempt < 2 && !walk; attempt++) {
-        walk = await fetchOrsRoute(
+      for (let attempt = 0; attempt < (apiKey ? 2 : 1) && !walk; attempt++) {
+        walk = await resolveRoute(
           apiKey,
           {
             profile: "foot-walking",
@@ -197,13 +210,13 @@ export async function POST(req: Request) {
       }
 
       if (walk) walkingRoutes[zone.id] = walk;
-      await sleep(120);
+      if (apiKey) await sleep(120);
     }
   }
 
   const vehiclePromise =
     selectedZone && vehicle?.length
-      ? fetchOrsRoute(apiKey, {
+      ? resolveRoute(apiKey, {
           profile: "driving-car",
           from: vehicle,
           to: [selectedZone.lng, selectedZone.lat],

@@ -59,11 +59,10 @@ import type { RouteFeatureCollection } from "../data/loadGeneratedRoutes";
 import { useOptionalMapControl } from "../figma-shell/MapControlContext";
 import "./robotaxi-map.css";
 
-/** CARTO Positron — light gray/white mobility basemap (OSM data) */
+/** Esri World Light Gray Base — reliable Positron-style light mobility basemap (WGS-84) */
 const BASEMAP_TILE_URL =
-  "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
-const BASEMAP_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+const BASEMAP_ATTRIBUTION = "Tiles &copy; Esri";
 
 const WALK_COVERED = "#2f9e4e";
 const WALK_EXPOSED = "#9fd4ad";
@@ -716,8 +715,8 @@ export function RobotaxiMap({
         <TileLayer
           url={BASEMAP_TILE_URL}
           attribution={BASEMAP_ATTRIBUTION}
-          subdomains="abcd"
-          maxZoom={20}
+          maxNativeZoom={16}
+          maxZoom={19}
         />
         <ScenarioMapViewSync
           mode={mode}

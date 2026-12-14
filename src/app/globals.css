@@ -158,11 +158,37 @@ body:has(#cassy-unified-experience) > header,
 body:has(#cassy-unified-experience) > footer { display: none !important; }
 
 [data-dark-work-page] .robotaxi-case-board {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(18, 18, 17, 0.88);
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: #111110 !important;
+  background-color: #111110 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   box-shadow:
     0 18px 46px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.05);
+    0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-dark-work-page] .robotaxi-demo-remote-overlay::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16) 20%,
+    rgba(255, 255, 255, 0.16) 80%,
+    transparent
+  );
+}
+
+[data-dark-work-page] .robotaxi-demo-stage-controls__inner,
+[data-dark-work-page] .robotaxi-demo-remote-overlay:hover .robotaxi-demo-stage-controls__inner {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(
+    145deg,
+    rgba(30, 30, 28, 0.94) 0%,
+    rgba(20, 20, 19, 0.9) 100%
+  );
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
 }
 
 [data-dark-work-page] .robotaxi-demo-stage-pill {
@@ -187,4 +213,67 @@ body:has(#cassy-unified-experience) > footer { display: none !important; }
 
 [data-dark-work-page] .robotaxi-prototype-disclaimer {
   color: #8b8882;
+}
+
+[data-dark-work-page] .figma-demo-stage--shared-board .figma-demo-phone-slot::before {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+[data-dark-work-page] .robotaxi-technical-panel__header h3 {
+  color: #f5f3ef;
+}
+
+[data-dark-work-page] .robotaxi-technical-panel__header p {
+  color: #a8a29e;
+}
+
+[data-dark-work-page] .robotaxi-technical-panel__block-title {
+  color: #9c9890;
+}
+
+[data-dark-work-page] .robotaxi-technical-panel__block-body {
+  color: #e2dfd9;
+}
+
+[data-dark-work-page] .robotaxi-tech-metric-card,
+[data-dark-work-page] .robotaxi-tech-chip {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-dark-work-page] .robotaxi-tech-metric-card__label,
+[data-dark-work-page] .robotaxi-tech-chip__label {
+  color: #9c9890;
+}
+
+[data-dark-work-page] .robotaxi-tech-metric-card__value,
+[data-dark-work-page] .robotaxi-tech-chip__value {
+  color: #f5f3ef;
+}
+
+[data-dark-work-page] .robotaxi-tech-list li {
+  color: #d6d3cd;
+}
+
+[data-dark-work-page] .robotaxi-tech-list li::before {
+  color: #f23838;
+}
+
+[data-dark-work-page] .robotaxi-tech-formula-box {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2dfd9;
+}
+
+[data-dark-work-page] .robotaxi-tech-debug-strip {
+  background: rgba(255, 255, 255, 0.06);
+  color: #d6d3cd;
+}
+
+[data-dark-work-page] .robotaxi-tech-debug-strip strong {
+  color: #f5f3ef;
+}
+
+[data-dark-work-page] .robotaxi-tech-event {
+  color: #9c9890;
 }
