@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { GalleryFixture } from "./galleryFixtures";
 import { PORTFOLIO_PROJECTS, type Lang } from "@/lib/projectsCatalog";
 import { SocialIcons } from "@/components/SocialIcons";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import styles from "./HangingGallery.module.css";
 
 const LIGHT_MAT_IDS = new Set([
@@ -15,12 +16,14 @@ const LIGHT_MAT_IDS = new Set([
 export function WorkGallerySection({
   lang,
   active = true,
+  embedded = false,
   heading,
   onBackToAbout,
 }: {
   lang: Lang;
   active?: boolean;
   dark?: boolean;
+  embedded?: boolean;
   projects?: readonly GalleryFixture[];
   heading?: string;
   onBackToAbout?: () => void;
@@ -29,13 +32,13 @@ export function WorkGallerySection({
 
   return (
     <section
-      id="work"
-      className={styles.wallSection}
+      id={embedded ? "gallery" : "work"}
+      className={`${styles.wallSection} ${embedded ? styles.wallSectionEmbedded : ""}`}
       data-gallery-active={active}
       aria-labelledby="work-gallery-title"
       lang={zh ? "zh-CN" : "en"}
     >
-      <header className={styles.wallHeader}>
+      <header className={`${styles.wallHeader} ${embedded ? styles.wallHeaderEmbedded : ""}`}>
         <div className={styles.headerLeft}>
           <h2 id="work-gallery-title" className={styles.title}>
             {heading ?? (zh ? "精选作品" : "Selected Works")}
@@ -47,23 +50,25 @@ export function WorkGallerySection({
           </span>
         </div>
 
-        <nav className={styles.headerNav} aria-label="Gallery navigation">
-          {onBackToAbout ? (
-            <button type="button" onClick={onBackToAbout} className={styles.navBtn}>
-              ← {zh ? "关于我" : "About"}
-            </button>
-          ) : (
-            <Link href="/" className={styles.navBtn}>
-              ← {zh ? "关于我" : "About"}
+        {!embedded ? (
+          <nav className={styles.headerNav} aria-label="Gallery navigation">
+            {onBackToAbout ? (
+              <button type="button" onClick={onBackToAbout} className={styles.navBtn}>
+                ← {zh ? "关于我" : "About"}
+              </button>
+            ) : (
+              <Link href="/" className={styles.navBtn}>
+                ← {zh ? "关于我" : "About"}
+              </Link>
+            )}
+            <Link href="/resume" className={styles.navBtn}>
+              {zh ? "履历" : "Resume"}
             </Link>
-          )}
-          <Link href="/resume" className={styles.navBtn}>
-            {zh ? "履历" : "Resume"}
-          </Link>
-          <Link href="/contact" className={styles.navBtn}>
-            {zh ? "联系" : "Contact"}
-          </Link>
-        </nav>
+            <Link href="/contact" className={styles.navBtn}>
+              {zh ? "联系" : "Contact"}
+            </Link>
+          </nav>
+        ) : null}
       </header>
 
       <div className={styles.wallContainer}>
@@ -86,10 +91,10 @@ export function WorkGallerySection({
               project.coverFit === "contain" ? styles.coverContain : styles.coverCover;
 
             return (
-              <article
-                key={project.id}
-                className={`${styles.row} ${reversed ? styles.rowReversed : ""}`}
-              >
+              <ScrollReveal key={project.id} delayMs={reversed ? 70 : 0}>
+                <article
+                  className={`${styles.row} ${reversed ? styles.rowReversed : ""}`}
+                >
                 <div className={styles.frameCol}>
                   <Link
                     href={project.href}
@@ -179,24 +184,27 @@ export function WorkGallerySection({
                     ) : null}
                   </div>
                 </div>
-              </article>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>
 
-        <footer className={styles.bottomResumeBar}>
-          <p className={styles.bottomLabel}>
-            {zh
-              ? "想了解更多经历、论文与简历详情？"
-              : "Want to see full education, internships, and downloadable CVs?"}
-          </p>
-          <div className={styles.actions} style={{ marginTop: 0 }}>
-            <Link href="/resume" className={styles.primaryAction}>
-              {zh ? "查看履历与个人简介" : "Resume & About Me"} <span aria-hidden="true">→</span>
-            </Link>
-            <SocialIcons variant="dark" />
-          </div>
-        </footer>
+        {!embedded ? (
+          <footer className={styles.bottomResumeBar}>
+            <p className={styles.bottomLabel}>
+              {zh
+                ? "想了解更多经历、论文与简历详情？"
+                : "Want to see full education, internships, and downloadable CVs?"}
+            </p>
+            <div className={styles.actions} style={{ marginTop: 0 }}>
+              <Link href="/resume" className={styles.primaryAction}>
+                {zh ? "查看履历与个人简介" : "Resume & About Me"} <span aria-hidden="true">→</span>
+              </Link>
+              <SocialIcons variant="dark" />
+            </div>
+          </footer>
+        ) : null}
       </div>
     </section>
   );

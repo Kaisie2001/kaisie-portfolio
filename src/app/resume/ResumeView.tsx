@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CONTACT_LINKS } from "@/lib/contactLinks";
 import { SocialIcons } from "@/components/SocialIcons";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 const EDUCATION_SUMMARY = {
   en: [
@@ -115,15 +116,31 @@ const EXPERIENCE = [
   },
 ];
 
-export function ResumeView() {
+export function ResumeView({
+  embedded = false,
+}: {
+  embedded?: boolean;
+} = {}) {
   const { lang } = useLanguage();
   const zh = lang === "zh";
+  const NameHeading = embedded ? "h2" : "h1";
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto bg-[#050505] text-[#f5f3ef]">
-      <div className="mx-auto max-w-4xl px-6 py-14 sm:py-20" lang={zh ? "zh-CN" : "en"}>
+    <div
+      id={embedded ? "resume" : undefined}
+      className={
+        embedded
+          ? "bg-transparent text-[#f5f3ef]"
+          : "min-h-0 flex-1 overflow-y-auto bg-[#050505] text-[#f5f3ef]"
+      }
+    >
+      <div
+        className={`mx-auto max-w-4xl px-6 ${embedded ? "py-14 sm:py-24" : "py-14 sm:py-20"}`}
+        lang={zh ? "zh-CN" : "en"}
+      >
         {/* Top split profile card */}
-        <section className="grid overflow-hidden rounded-2xl border border-white/10 bg-[#111210] sm:grid-cols-[280px_1fr]">
+        <ScrollReveal>
+          <section className="grid overflow-hidden rounded-2xl border border-white/10 bg-[#111210]/95 backdrop-blur-sm sm:grid-cols-[280px_1fr]">
           <div className="relative bg-[#f5f3ee]">
             <img
               src="/images/hero/cassy-portrait.png"
@@ -134,9 +151,9 @@ export function ResumeView() {
 
           <div className="flex flex-col justify-between p-7 text-[#f5f3ef] sm:p-9">
             <div>
-              <h1 className="font-display text-3xl font-normal tracking-tight text-[#f5f3ef] sm:text-4xl">
+              <NameHeading className="font-display text-3xl font-normal tracking-tight text-[#f5f3ef] sm:text-4xl">
                 Cassy Wu (Kaixin Wu)
-              </h1>
+              </NameHeading>
 
               <div className="mt-3 space-y-1 text-xs leading-relaxed text-stone-300">
                 {EDUCATION_SUMMARY[lang].map((edu) => (
@@ -184,10 +201,12 @@ export function ResumeView() {
               </a>
             </div>
           </div>
-        </section>
+          </section>
+        </ScrollReveal>
 
         {/* Personal, non-work "A Bit About Me" — Life & Hobbies separated from Life/Work Attitude */}
-        <section className="mt-14 border-t border-white/10 pt-10">
+        <ScrollReveal delayMs={80}>
+          <section className="mt-14 border-t border-white/10 pt-10">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400">
             {zh ? "工作与专业之外" : "Personal Note"}
           </p>
@@ -220,16 +239,19 @@ export function ResumeView() {
               )}
             </p>
           </div>
-        </section>
+          </section>
+        </ScrollReveal>
 
         {/* Work Experience — vertical timeline */}
         <section className="mt-14 border-t border-white/10 pt-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400">
-            {zh ? "履历时间轴" : "Career Timeline"}
-          </p>
-          <h2 className="mt-2 font-display text-2xl font-normal tracking-tight text-[#f5f3ef] sm:text-3xl">
-            {zh ? "工作与实习经历" : "Work Experience"}
-          </h2>
+          <ScrollReveal>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400">
+              {zh ? "履历时间轴" : "Career Timeline"}
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-normal tracking-tight text-[#f5f3ef] sm:text-3xl">
+              {zh ? "工作与实习经历" : "Work Experience"}
+            </h2>
+          </ScrollReveal>
 
           <div className="mt-8">
             {EXPERIENCE.map((exp, index) => {
@@ -237,10 +259,8 @@ export function ResumeView() {
               const isLast = index === EXPERIENCE.length - 1;
 
               return (
-                <div
-                  key={`${exp.company.en}-${exp.dates}`}
-                  className="relative sm:grid sm:grid-cols-[225px_1fr] md:grid-cols-[255px_1fr]"
-                >
+                <ScrollReveal key={`${exp.company.en}-${exp.dates}`} delayMs={index * 55}>
+                  <div className="relative sm:grid sm:grid-cols-[225px_1fr] md:grid-cols-[255px_1fr]">
                   {/* Left column (desktop): dates + company */}
                   <div className="hidden sm:block sm:pr-8 sm:text-right">
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-stone-400">
@@ -305,27 +325,29 @@ export function ResumeView() {
                       ))}
                     </ul>
                   </div>
-                </div>
+                  </div>
+                </ScrollReveal>
               );
             })}
           </div>
         </section>
 
-        {/* Footer links */}
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
-          <Link
-            href="/#gallery"
-            className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400 underline decoration-white/25 underline-offset-4 transition hover:text-[#f5f3ef] hover:decoration-[#f23838]"
-          >
-            ← {zh ? "浏览精选作品墙" : "Explore Selected Works"}
-          </Link>
-          <Link
-            href="/contact"
-            className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400 underline decoration-white/25 underline-offset-4 transition hover:text-[#f5f3ef] hover:decoration-[#f23838]"
-          >
-            {zh ? "联系方式 →" : "Contact →"}
-          </Link>
-        </div>
+        {!embedded ? (
+          <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
+            <Link
+              href="/#gallery"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400 underline decoration-white/25 underline-offset-4 transition hover:text-[#f5f3ef] hover:decoration-[#f23838]"
+            >
+              ← {zh ? "浏览精选作品墙" : "Explore Selected Works"}
+            </Link>
+            <Link
+              href="/contact"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400 underline decoration-white/25 underline-offset-4 transition hover:text-[#f5f3ef] hover:decoration-[#f23838]"
+            >
+              {zh ? "联系方式 →" : "Contact →"}
+            </Link>
+          </div>
+        ) : null}
       </div>
     </div>
   );

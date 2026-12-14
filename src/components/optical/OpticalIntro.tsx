@@ -60,7 +60,7 @@ export function OpticalIntro({forceReplay=false,onReveal,onComplete}:{forceRepla
     let seen=false;try{seen=sessionStorage.getItem(opticalSessionKey)==='1';}catch{}
     if(getComputedStyle(element).visibility==='hidden'){finish();return;}
     element.dataset.state='running';
-    if(media.matches||(!forceReplay&&seen)||location.hash==='#gallery'||location.hash==='#work')skip();
+    if(media.matches||(!forceReplay&&seen)||location.hash==='#gallery'||location.hash==='#work'||location.hash==='#resume'||location.hash==='#contact')skip();
     else{
       try{
         engine=mountLensAssembly(host);element.dataset.renderer='svg';

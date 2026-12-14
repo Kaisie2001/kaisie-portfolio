@@ -13,6 +13,17 @@
   scrollbar-width: thin;
   scrollbar-color: #333 #050505;
 }
+.heroEmbedded {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  overflow: visible;
+  min-height: 100svh;
+  background: transparent;
+}
+.heroEmbedded::before {
+  position: absolute;
+}
 .hero *, .hero *::before, .hero *::after { box-sizing: border-box; }
 .hero::before {
   content: '';

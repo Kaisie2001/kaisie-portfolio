@@ -12,6 +12,12 @@
   scrollbar-color: #333 #050505;
 }
 
+.wallSectionEmbedded {
+  height: auto;
+  overflow: visible;
+  background: transparent;
+}
+
 .wallHeader {
   position: sticky;
   top: 0;
@@ -26,6 +32,17 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wallHeaderEmbedded {
+  position: relative;
+  top: auto;
+  z-index: 1;
+  padding-top: 56px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 0;
 }
 
 .headerLeft {

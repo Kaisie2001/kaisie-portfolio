@@ -16,17 +16,31 @@ const letterCount = lines.reduce((sum, text) => sum + text.length, 0);
 export function HeroSection({
   active = true,
   deferIntro = false,
+  embedded = false,
+  externalLang,
   onLanguageChange,
+  onExploreResume,
   onExploreWorks,
+  onExploreContact,
 }: {
   active?: boolean;
   deferIntro?: boolean;
+  embedded?: boolean;
+  externalLang?: 'en' | 'zh';
   onLanguageChange?: (lang: 'en' | 'zh') => void;
+  onExploreResume?: () => void;
   onExploreWorks?: () => void;
+  onExploreContact?: () => void;
 } = {}) {
   const [lang, setLanguage] = useState<'en' | 'zh'>('en');
   const [revealed, setRevealed] = useState(letterCount);
   const complete = revealed >= letterCount;
+
+  useEffect(() => {
+    if (externalLang && externalLang !== lang) {
+      setLanguage(externalLang);
+    }
+  }, [externalLang, lang]);
 
   useEffect(() => {
     if (deferIntro) return;
@@ -81,7 +95,8 @@ export function HeroSection({
     <HeroActivity.Provider value={active}>
       <link rel="stylesheet" href="/fonts/hero/misans.css" precedence="default" />
       <section
-        className={styles.hero}
+        id={embedded ? 'hero' : undefined}
+        className={`${styles.hero} ${embedded ? styles.heroEmbedded : ''}`}
         aria-label="Cassy Wu — About"
         data-hero-version="3-phase2"
         data-animation-complete={complete}
@@ -95,9 +110,15 @@ export function HeroSection({
               : 'AI SOLUTIONS · SPATIAL INTELLIGENCE · SMART CITY & MOBILITY'}
           </span>
           <nav className={styles.topNav} aria-label="Primary">
-            <Link href="/resume" className={styles.navAction}>
-              {zh ? '履历' : 'Resume'}
-            </Link>
+            {onExploreResume ? (
+              <button type="button" onClick={onExploreResume} className={styles.navAction}>
+                {zh ? '履历' : 'Resume'}
+              </button>
+            ) : (
+              <Link href="/resume" className={styles.navAction}>
+                {zh ? '履历' : 'Resume'}
+              </Link>
+            )}
             {onExploreWorks ? (
               <button type="button" onClick={onExploreWorks} className={styles.navAction}>
                 {zh ? '项目' : 'Projects'}
@@ -107,9 +128,15 @@ export function HeroSection({
                 {zh ? '项目' : 'Projects'}
               </Link>
             )}
-            <Link href="/contact" className={styles.navAction}>
-              {zh ? '联系' : 'Contact'}
-            </Link>
+            {onExploreContact ? (
+              <button type="button" onClick={onExploreContact} className={styles.navAction}>
+                {zh ? '联系' : 'Contact'}
+              </button>
+            ) : (
+              <Link href="/contact" className={styles.navAction}>
+                {zh ? '联系' : 'Contact'}
+              </Link>
+            )}
           </nav>
           <div className={styles.languages} aria-label="Language">
             <button type="button" aria-pressed={!zh} onClick={() => setLang('en')}>EN</button>
