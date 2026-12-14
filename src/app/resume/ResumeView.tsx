@@ -216,25 +216,25 @@ export function ResumeView({
           <div className="mt-5 max-w-3xl space-y-4 text-[15px] leading-relaxed text-[#c8c4bc] sm:text-base">
             <p>
               {zh
-                ? "我在内地长大，本科在广州读了五年书，后来来到香港念研究生，一步步走到了今天。工作与学习之外，我的日常爱好很鲜活：喜欢打羽毛球、唱歌和摇滚乐，最爱的歌手一直是戴佩妮；业余也陆续学会了架子鼓、拇指琴和吹笛子。闲下来时喜欢猫和狗，也习惯在小说和人文社科类书籍里慢下来。"
-                : "Originally from Mainland China, I spent five years studying in Guangzhou before moving to Hong Kong for graduate school. Outside of work and study, I keep life full through badminton, singing, and rock music—with Penny Tai as my longtime favorite singer. I have also picked up the drums, the kalimba, and the flute, and enjoy quiet time with cats, dogs, novels, and books in the humanities and social sciences."}
+                ? "我在内地长大，本科在广州读了五年书，后来来到香港念研究生，开启了全新的城市和生活体验。工作与学习之外，我的日常很有活力：喜欢打羽毛球、唱歌和听摇滚乐，最爱的歌手一直是戴佩妮；业余还学会了架子鼓、拇指琴和吹笛子！超级喜欢猫和狗，平时也会看不少小说和人文社科类的书，一直保持好奇心。"
+                : "Originally from Mainland China, I spent five years in Guangzhou for my undergrad before moving to Hong Kong for graduate school! Outside of work and study, I keep life upbeat and hands-on: playing badminton, singing along to rock music (Penny Tai has always been my favorite!), and picking up the drums, kalimba, and flute. I also love spending time with cats and dogs and reading novels and humanities books whenever something catches my curiosity."}
             </p>
             <p className="border-l-2 border-[#f23838]/80 pl-4 text-[#e2dfd7]">
               {zh ? (
                 <>
-                  至于面对学习、工作与生活一以贯之的态度，我很喜欢的一句话是：
+                  关于面对学习、工作和生活的态度，我很喜欢的一句话是：
                   <span className="font-medium text-white">
                     “It&apos;s not hard, it&apos;s just new.”
                   </span>{" "}
-                  无论是走进一座陌生的城市、拆解一个没做过的产品难题，还是从零拿起一件乐器，我都更愿意先把它看作一件“只是还新”的事，一点点去试、去学会。
+                  不管是来到一座新城市、接手一个从没做过的产品挑战，还是从零拿起一件乐器，我都习惯把它当成好玩的新事物，先冲去试试看、边做边学会！
                 </>
               ) : (
                 <>
-                  Across study, work, and everyday life, one line I keep returning to is:{" "}
+                  Across study, work, and everyday life, one line I love living by is:{" "}
                   <span className="font-medium text-white">
                     &ldquo;It&apos;s not hard, it&apos;s just new.&rdquo;
                   </span>{" "}
-                  Whether stepping into a new city, tackling an unfamiliar product problem, or picking up an instrument from scratch, I prefer meeting the unfamiliar with curiosity rather than hesitation.
+                  Whether jumping into a new city, tackling an unfamiliar product challenge, or picking up a brand-new instrument, I prefer meeting new things with excitement rather than hesitation.
                 </>
               )}
             </p>
