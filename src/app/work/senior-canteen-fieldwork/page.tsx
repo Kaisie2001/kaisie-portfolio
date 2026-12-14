@@ -27,8 +27,8 @@ const CONTENT: StoryMapContent = {
     zh: "聚焦“年轻人打卡长者饭堂”现象，基于广州中心四区 GIS 空间分布、160+ 问卷与 26 组深度访谈 NVivo 编码，拆解福利公平与可持续运营边界。",
   },
   role: {
-    en: "National Student Research Lead · SCUT",
-    zh: "国家级大创第一负责人 · 华南理工大学",
+    en: "Core Author · WUPENiCity Competition Entry",
+    zh: "核心作者 · WUPENiCity 国际竞赛项目",
   },
   methods:
     "GIS Spatial Mapping · Field Surveys (n = 160+) · Semi-Structured Interviews · NVivo Sentiment Coding",

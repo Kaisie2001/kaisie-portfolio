@@ -238,8 +238,8 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       zh: "广州长者饭堂跨代消费调研与可持续运营研究",
     },
     objective: {
-      en: "Empirical fieldwork separated from design studios: GIS spatial distribution across 1,274+ Guangzhou canteens, 160+ surveys & 26 NVivo depth interviews winning WUPENiCity Third Prize to establish tiered time-slot and co-location governance.",
-      zh: "围绕“年轻人打卡长者饭堂”现象开展实地实证研究，覆盖广州 1,274+ 所站点空间测度、160+ 问卷与 26 组 NVivo 深访并获 WUPENiCity 国际三等奖。",
+      en: "WUPENiCity International Third Prize report investigating cross-generational consumerism across 1,274+ Guangzhou senior canteens via GIS mapping, 160+ surveys, and 26 NVivo interviews.",
+      zh: "WUPENiCity 国际竞赛三等奖作品：围绕“年轻人打卡长者饭堂”现象开展广州 1,274+ 所站点 GIS 测度、160+ 问卷与 26 组 NVivo 深度访谈研究。",
     },
     methods: "GIS Spatial Network · Field Survey (n=160+) · NVivo Coding",
     coverImage: "/images/projects/senior-canteen-distribution.png",
