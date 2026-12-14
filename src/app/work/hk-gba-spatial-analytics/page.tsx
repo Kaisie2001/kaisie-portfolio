@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const CONTENT: StoryMapContent = {
-  number: "08",
+  number: "06",
   year: "2025–2026",
   domain: {
     en: "HKU MSc Spatial & Transport Analytics · StoryMap",

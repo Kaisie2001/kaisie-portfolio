@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const CONTENT: StoryMapContent = {
-  number: "09",
+  number: "08",
   year: "2023–2024",
   domain: {
     en: "Urban Fieldwork · WUPENiCity 3rd Prize",

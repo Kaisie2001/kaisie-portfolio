@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const CONTENT: StoryMapContent = {
-  number: "06",
+  number: "07",
   year: "2024",
   domain: {
     en: "ICCREM 2024 First-Author Paper · Challenge Cup Bronze",

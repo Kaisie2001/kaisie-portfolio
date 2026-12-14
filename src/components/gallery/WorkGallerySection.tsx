@@ -1,8 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import type { GalleryFixture } from "./galleryFixtures";
-import { PORTFOLIO_PROJECTS, type Lang } from "@/lib/projectsCatalog";
+import {
+  PORTFOLIO_PROJECTS,
+  PROJECT_CATEGORIES,
+  type Lang,
+  type PortfolioProject,
+  type ProjectCategory,
+} from "@/lib/projectsCatalog";
 import { SocialIcons } from "@/components/SocialIcons";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import styles from "./HangingGallery.module.css";
@@ -10,9 +17,112 @@ import styles from "./HangingGallery.module.css";
 const LIGHT_MAT_IDS = new Set([
   "heat-equity",
   "fresh-retail-ml",
-  "urban-renewal-design",
   "hk-gba-spatial-analytics",
+  "baiyun-water-urban-renewal",
+  "urban-renewal-design",
+  "tianhe-intergenerational-community",
 ]);
+
+function GalleryProjectRow({
+  project,
+  index,
+  lang,
+}: {
+  project: PortfolioProject;
+  index: number;
+  lang: Lang;
+}) {
+  const zh = lang === "zh";
+  const reversed = index % 2 === 1;
+  const lightMat = LIGHT_MAT_IDS.has(project.id);
+  const coverFitClass =
+    project.coverFit === "contain" ? styles.coverContain : styles.coverCover;
+
+  return (
+    <ScrollReveal delayMs={reversed ? 70 : 0}>
+      <article className={`${styles.row} ${reversed ? styles.rowReversed : ""}`}>
+        <div className={styles.frameCol}>
+          <Link
+            href={project.href}
+            className={styles.hangingAssembly}
+            aria-label={`${project.number} ${project.title[lang]}`}
+          >
+            <div className={styles.hangerRig} aria-hidden="true">
+              <span className={styles.wallPin} />
+              <svg viewBox="0 0 112 23" className={styles.wireSvg} fill="none">
+                <path
+                  d="M56 1 L8 22 M56 1 L104 22"
+                  stroke="rgba(245, 243, 239, 0.34)"
+                  strokeWidth="1.2"
+                />
+              </svg>
+            </div>
+
+            <div className={styles.frameOuter}>
+              <div
+                className={`${styles.frameMat} ${lightMat ? styles.frameMatLight : ""}`}
+              >
+                <img
+                  src={project.coverImage}
+                  alt={project.coverAlt[lang]}
+                  className={`${styles.coverImg} ${coverFitClass}`}
+                  loading={index < 2 ? "eager" : "lazy"}
+                />
+                <span className={styles.frameIndexBadge}>
+                  {project.number} / {project.year}
+                </span>
+              </div>
+            </div>
+          </Link>
+        </div>
+
+        <div className={styles.infoCol}>
+          <div className={styles.metaLine}>
+            <span className={styles.metaNumber}>PROJECT {project.number}</span>
+            <span>·</span>
+            <span>{project.year}</span>
+            <span>·</span>
+            <span>{project.domain[lang]}</span>
+          </div>
+
+          <h3 className={styles.projectTitle}>
+            <Link href={project.href} className={styles.projectTitleLink}>
+              {project.title[lang]}
+            </Link>
+          </h3>
+
+          <p className={styles.objective}>{project.objective[lang]}</p>
+
+          <p className={styles.methods}>{project.methods}</p>
+
+          <div className={styles.actions}>
+            <Link href={project.href} className={styles.primaryAction}>
+              {zh ? "查看案例" : "Learn More"} <span aria-hidden="true">→</span>
+            </Link>
+
+            {project.liveDemoHref ? (
+              <Link href={project.liveDemoHref} className={styles.secondaryAction}>
+                {project.liveDemoLabel?.[lang] ?? (zh ? "在线原型" : "Live Demo")}{" "}
+                <span aria-hidden="true">↗</span>
+              </Link>
+            ) : null}
+
+            {project.pdfHref ? (
+              <a
+                href={project.pdfHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.secondaryAction}
+              >
+                {project.pdfLabel?.[lang] ?? "PDF"} <span aria-hidden="true">↓</span>
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </article>
+    </ScrollReveal>
+  );
+}
 
 export function WorkGallerySection({
   lang,
@@ -30,6 +140,9 @@ export function WorkGallerySection({
   onBackToAbout?: () => void;
 }) {
   const zh = lang === "zh";
+  const [selectedCategory, setSelectedCategory] = useState<
+    "all" | ProjectCategory
+  >("all");
 
   return (
     <section
@@ -78,109 +191,96 @@ export function WorkGallerySection({
           embedded ? styles.wallContainerEmbedded : ""
         }`}
       >
-        <div className={styles.introBar}>
-          <p className={styles.introText}>
-            {zh
-              ? "围绕空间智能、智慧城市与 ESG、智能出行与 AI 工作流的精选项目。点击挂画或简介即可进入完整案例拆解、交互原型或论文 PDF。"
-              : "Selected works across spatial intelligence, smart city & ESG, autonomous mobility, and AI prototyping. Click any framed piece or summary to explore the full case study, live demo, or paper."}
-          </p>
-        </div>
+        {/* Minimal Category Filter Bar */}
+        <div
+          className={styles.filterBar}
+          role="tablist"
+          aria-label={zh ? "作品板块筛选" : "Filter works by track"}
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedCategory === "all"}
+            onClick={() => setSelectedCategory("all")}
+            className={`${styles.filterTab} ${
+              selectedCategory === "all" ? styles.filterTabActive : ""
+            }`}
+          >
+            <span>{zh ? "全部" : "All"}</span>
+            <span className={styles.filterCount}>
+              {String(PORTFOLIO_PROJECTS.length).padStart(2, "0")}
+            </span>
+          </button>
 
-        <div className={styles.rows}>
-          {PORTFOLIO_PROJECTS.map((project, index) => {
-            const reversed = index % 2 === 1;
-            const lightMat = LIGHT_MAT_IDS.has(project.id);
-            const coverFitClass =
-              project.coverFit === "contain" ? styles.coverContain : styles.coverCover;
-
+          {PROJECT_CATEGORIES.map((cat) => {
+            const count = PORTFOLIO_PROJECTS.filter(
+              (p) => p.category === cat.id,
+            ).length;
+            const isSelected = selectedCategory === cat.id;
             return (
-              <ScrollReveal key={project.id} delayMs={reversed ? 70 : 0}>
-                <article
-                  className={`${styles.row} ${reversed ? styles.rowReversed : ""}`}
-                >
-                <div className={styles.frameCol}>
-                  <Link
-                    href={project.href}
-                    className={styles.hangingAssembly}
-                    aria-label={`${project.number} ${project.title[lang]}`}
-                  >
-                    <div className={styles.hangerRig} aria-hidden="true">
-                      <span className={styles.wallPin} />
-                      <svg viewBox="0 0 112 23" className={styles.wireSvg} fill="none">
-                        <path
-                          d="M56 1 L8 22 M56 1 L104 22"
-                          stroke="rgba(245, 243, 239, 0.34)"
-                          strokeWidth="1.2"
-                        />
-                      </svg>
-                    </div>
-
-                    <div className={styles.frameOuter}>
-                      <div
-                        className={`${styles.frameMat} ${lightMat ? styles.frameMatLight : ""}`}
-                      >
-                        <img
-                          src={project.coverImage}
-                          alt={project.coverAlt[lang]}
-                          className={`${styles.coverImg} ${coverFitClass}`}
-                          loading={index < 2 ? "eager" : "lazy"}
-                        />
-                        <span className={styles.frameIndexBadge}>
-                          {project.number} / {project.year}
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-
-                <div className={styles.infoCol}>
-                  <div className={styles.metaLine}>
-                    <span className={styles.metaNumber}>PROJECT {project.number}</span>
-                    <span>·</span>
-                    <span>{project.year}</span>
-                    <span>·</span>
-                    <span>{project.domain[lang]}</span>
-                  </div>
-
-                  <h3 className={styles.projectTitle}>
-                    <Link href={project.href} className={styles.projectTitleLink}>
-                      {project.title[lang]}
-                    </Link>
-                  </h3>
-
-                  <p className={styles.objective}>{project.objective[lang]}</p>
-
-                  <p className={styles.methods}>{project.methods}</p>
-
-                  <div className={styles.actions}>
-                    <Link href={project.href} className={styles.primaryAction}>
-                      {zh ? "查看案例" : "Learn More"} <span aria-hidden="true">→</span>
-                    </Link>
-
-                    {project.liveDemoHref ? (
-                      <Link href={project.liveDemoHref} className={styles.secondaryAction}>
-                        {project.liveDemoLabel?.[lang] ?? (zh ? "在线原型" : "Live Demo")}{" "}
-                        <span aria-hidden="true">↗</span>
-                      </Link>
-                    ) : null}
-
-                    {project.pdfHref ? (
-                      <a
-                        href={project.pdfHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.secondaryAction}
-                      >
-                        {project.pdfLabel?.[lang] ?? "PDF"} <span aria-hidden="true">↓</span>
-                      </a>
-                    ) : null}
-                  </div>
-                </div>
-                </article>
-              </ScrollReveal>
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`${styles.filterTab} ${
+                  isSelected ? styles.filterTabActive : ""
+                }`}
+              >
+                <span>
+                  {cat.index} · {cat.label[lang]}
+                </span>
+                <span className={styles.filterCount}>
+                  {String(count).padStart(2, "0")}
+                </span>
+              </button>
             );
           })}
         </div>
+
+        {/* Projects Grouped by Track (or Filtered Single Track) */}
+        {selectedCategory === "all" ? (
+          <div className={styles.categoryGroups}>
+            {PROJECT_CATEGORIES.map((cat) => {
+              const items = PORTFOLIO_PROJECTS.filter(
+                (p) => p.category === cat.id,
+              );
+              return (
+                <div key={cat.id}>
+                  <div className={styles.categoryDivider}>
+                    <span className={styles.categoryIndex}>{cat.index}</span>
+                    <h3 className={styles.categoryLabel}>{cat.label[lang]}</h3>
+                    <span className={styles.categoryRule} aria-hidden="true" />
+                  </div>
+                  <div className={styles.rows}>
+                    {items.map((project, idx) => (
+                      <GalleryProjectRow
+                        key={project.id}
+                        project={project}
+                        index={idx}
+                        lang={lang}
+                      />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className={styles.rows}>
+            {PORTFOLIO_PROJECTS.filter(
+              (p) => p.category === selectedCategory,
+            ).map((project, idx) => (
+              <GalleryProjectRow
+                key={project.id}
+                project={project}
+                index={idx}
+                lang={lang}
+              />
+            ))}
+          </div>
+        )}
 
         {!embedded ? (
           <footer className={styles.bottomResumeBar}>
@@ -191,7 +291,8 @@ export function WorkGallerySection({
             </p>
             <div className={styles.actions} style={{ marginTop: 0 }}>
               <Link href="/resume" className={styles.primaryAction}>
-                {zh ? "查看履历与个人简介" : "Resume & About Me"} <span aria-hidden="true">→</span>
+                {zh ? "查看履历与个人简介" : "Resume & About Me"}{" "}
+                <span aria-hidden="true">→</span>
               </Link>
               <SocialIcons variant="dark" />
             </div>
