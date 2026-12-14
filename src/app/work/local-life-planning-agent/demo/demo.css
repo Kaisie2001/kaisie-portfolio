@@ -105,3 +105,50 @@
   font-size: 10px;
   box-shadow: 0 2px 5px rgba(15, 23, 42, 0.18);
 }
+
+@keyframes orbitalSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eqBarBounce {
+  0%,
+  100% {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes radarRipple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.agent-orbit-ring {
+  animation: orbitalSpinSlow 18s linear infinite;
+}
+
+.agent-eq-bar {
+  animation: eqBarBounce 1.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.agent-eq-bar--active {
+  animation-duration: 0.55s;
+}
+
+.agent-radar-ripple {
+  animation: radarRipple 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

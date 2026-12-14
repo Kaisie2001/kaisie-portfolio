@@ -8,7 +8,6 @@ import styles from "./HangingGallery.module.css";
 
 const LIGHT_MAT_IDS = new Set([
   "heat-equity",
-  "robotaxi-rain-mode",
   "fresh-retail-ml",
   "hk-gba-spatial-analytics",
 ]);

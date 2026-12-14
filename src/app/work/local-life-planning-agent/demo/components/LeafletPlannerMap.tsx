@@ -28,9 +28,18 @@ function toLatLng(poi: ScoredPoi) {
 }
 
 const tileProviders = [
-  { label: "OpenStreetMap", url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: "© OpenStreetMap contributors" },
-  { label: "OpenStreetMap.de", url: "https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png", attribution: "© OpenStreetMap contributors" },
-  { label: "OSM HOT", url: "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", attribution: "© OpenStreetMap contributors" },
+  {
+    label: "Esri Light Gray",
+    url: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    attribution: "Tiles © Esri",
+    maxNativeZoom: 16,
+  },
+  {
+    label: "OpenStreetMap",
+    url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    attribution: "© OpenStreetMap contributors",
+    maxNativeZoom: 19,
+  },
 ];
 
 const ROUTE_COLOR = "#E2B84A";
@@ -142,7 +151,11 @@ export function LeafletPlannerMap({
 
     const createLayer = (index: number) => {
       const provider = tileProviders[index] ?? tileProviders[0];
-      const layer = L.tileLayer(provider.url, { maxZoom: 19, attribution: provider.attribution });
+      const layer = L.tileLayer(provider.url, {
+        maxZoom: 19,
+        maxNativeZoom: provider.maxNativeZoom,
+        attribution: provider.attribution,
+      });
       layer.on("load", () => {
         tileErrorCountRef.current = 0;
         setTileFailed(false);

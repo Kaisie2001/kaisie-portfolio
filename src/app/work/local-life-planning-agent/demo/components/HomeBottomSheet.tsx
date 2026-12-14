@@ -11,9 +11,9 @@ const SHEET_NEXT: Record<HomeSheetState, HomeSheetState> = {
 };
 
 const SHEET_HEIGHT_CLASS: Record<HomeSheetState, string> = {
-  collapsed: "h-[38%]",
-  mid: "h-[52%]",
-  expanded: "h-[78%]",
+  collapsed: "h-[42%]",
+  mid: "h-[68%]",
+  expanded: "h-[86%]",
 };
 
 type HomeBottomSheetProps = {
@@ -22,7 +22,7 @@ type HomeBottomSheetProps = {
   initialState?: HomeSheetState;
 };
 
-export function HomeBottomSheet({ children, className = "", initialState = "mid" }: HomeBottomSheetProps) {
+export function HomeBottomSheet({ children, className = "", initialState = "expanded" }: HomeBottomSheetProps) {
   const [sheetState, setSheetState] = useState<HomeSheetState>(initialState);
 
   return (
@@ -34,13 +34,13 @@ export function HomeBottomSheet({ children, className = "", initialState = "mid"
       <button
         type="button"
         data-testid="home-sheet-handle"
-        className="flex shrink-0 items-center justify-center py-3 active:opacity-70"
+        className="flex shrink-0 items-center justify-center py-2 active:opacity-70"
         onClick={() => setSheetState((state) => SHEET_NEXT[state])}
         aria-label="调整规划面板高度"
       >
         <span className="h-1 w-12 rounded-full bg-black/15" aria-hidden="true" />
       </button>
-      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-3 pb-4">
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-3 pb-3">
         {children}
       </div>
     </div>

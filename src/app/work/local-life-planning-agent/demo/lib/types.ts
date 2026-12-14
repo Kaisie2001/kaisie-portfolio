@@ -52,6 +52,7 @@ export type Intent = {
     friendArrival?: string;
   };
   startTime?: string;
+  locationArea?: string;
   durationMinutes?: number;
   partySize?: number;
   maxCommuteMinutes?: number;
@@ -79,9 +80,19 @@ export type Intent = {
 
 export type ParserSource = "rule" | "llm_stub" | "llm";
 
-export type MissingField = "startTime" | "durationMinutes" | "partySize" | "maxCommuteMinutes";
+export type MissingField =
+  | "startTime"
+  | "locationArea"
+  | "durationMinutes"
+  | "partySize"
+  | "maxCommuteMinutes";
 
-export type IntentDraft = Partial<Pick<Intent, "startTime" | "durationMinutes" | "partySize" | "maxCommuteMinutes" | "budgetPerPerson">> & {
+export type IntentDraft = Partial<
+  Pick<
+    Intent,
+    "startTime" | "locationArea" | "durationMinutes" | "partySize" | "maxCommuteMinutes" | "budgetPerPerson"
+  >
+> & {
   rawGoal: string;
   wechatConstraint: string;
   seedContent: string;

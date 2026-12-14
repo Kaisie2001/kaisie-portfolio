@@ -6,28 +6,23 @@ import { BottomPlanSheet } from "./components/BottomPlanSheet";
 import { PlanningModal } from "./components/PlanningModal";
 import { ExecutionSheet } from "./components/ExecutionSheet";
 import { InputPanel } from "./components/InputPanel";
-import { HomeHeader } from "./components/HomeHeader";
-import { HomeBottomSheet } from "./components/HomeBottomSheet";
 import { IntentSummary } from "./components/IntentSummary";
 import { PoiDetailPanel } from "./components/PoiDetailPanel";
 import { RecommendationPanel } from "./components/RecommendationPanel";
 import { RouteTimeline } from "./components/RouteTimeline";
-import { TripPersonaCard } from "./components/TripPersonaCard";
-import { ClarifyModal } from "./components/ClarifyModal";
 import { TravelSettingsSheet } from "./components/TravelSettingsSheet";
 import { defaultInputs } from "./lib/parseIntent";
 import { runAgent, runAgentFromParseResult } from "./lib/runAgent";
 import { applyParseOverrides } from "./lib/parsers/applyOverrides";
 import { applyRoutePrefs } from "./lib/parsers/applyRoutePrefs";
 import {
-  buildGoalWithTravelSettings,
   buildTravelSettingsSummary,
   DEFAULT_TRAVEL_SETTINGS,
   travelSettingsToPreferencePayload,
   type TravelSettings,
 } from "./lib/preferenceSummary";
 import { buildExecutionPlanLabel, buildSelectedPlanSummary } from "./lib/executionContext";
-import { DEMO_DEFAULT_STATE, getDemoScenarioById, type DemoScenarioId } from "./data/demoScenarios";
+import { DEMO_DEFAULT_STATE } from "./data/demoScenarios";
 import { buildMapPresentation } from "./lib/mapPresentation";
 import {
   appFlowReducer,
@@ -61,17 +56,11 @@ function pageFlowReducer(state: AppFlowState, action: PageFlowAction): AppFlowSt
 }
 
 const STEP_COUNT = 6;
-const PLANNING_STEP_MS = 500;
+const PLANNING_STEP_MS = 220;
 const LeafletPlannerMap = dynamic(
   () => import("./components/LeafletPlannerMap").then((mod) => mod.LeafletPlannerMap),
   { ssr: false },
 );
-const HomeMapBackground = dynamic(() => import("./components/HomeMapBackground"), {
-  ssr: false,
-  loading: () => (
-    <div className="h-full w-full bg-[#f3f4f0]" data-testid="home-map-fallback" aria-hidden="true" />
-  ),
-});
 
 function ScreenBackButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
@@ -86,9 +75,23 @@ function ScreenBackButton({ label, onClick }: { label: string; onClick: () => vo
   );
 }
 
+function buildClarifyQuestion(missing: ParseResult["missingFields"], parseResult: ParseResult): string {
+  const needsTime = missing.includes("startTime");
+  const needsLocation = missing.includes("locationArea");
+  const { startTime, locationArea } = parseResult.intent;
+
+  if (needsTime && needsLocation) {
+    return "大概几点出发？想去哪个区域附近？";
+  }
+  if (needsTime) {
+    return `记下「${locationArea}」了，大概几点出发？`;
+  }
+  return `记下 ${startTime} 出发，想去哪个区域附近？`;
+}
+
 export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
   const isPreview = mode === "preview";
-  const rootHeight = isPreview ? "h-[520px]" : "min-h-[560px] h-full";
+  const rootHeight = isPreview ? "h-[540px]" : "min-h-[560px] h-full";
 
   const [flowState, dispatchFlow] = useReducer(pageFlowReducer, initialAppFlowState);
   const {
@@ -100,21 +103,22 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
   } = flowState;
   const selectedPoiId = flowState.selectedPoiId ?? undefined;
 
-  const [goal, setGoal] = useState(defaultInputs.goal);
-  const [wechat, setWechat] = useState(defaultInputs.wechat);
+  const [goal, setGoal] = useState("");
+  const [wechat, setWechat] = useState("");
   const [seed, setSeed] = useState(defaultInputs.seed);
+  const [aiPromptText, setAiPromptText] = useState<string | null>(null);
+  const [latestParse, setLatestParse] = useState<ParseResult | null>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [agentResult, setAgentResult] = useState<AgentResult>(() =>
     runAgent(defaultInputs.goal, defaultInputs.wechat, defaultInputs.seed),
   );
-  const [clarifyOpen, setClarifyOpen] = useState(false);
-  const [pendingParse, setPendingParse] = useState<ParseResult | null>(null);
   const [travelSettings, setTravelSettings] = useState<TravelSettings>(DEFAULT_TRAVEL_SETTINGS);
   const [travelSettingsOpen, setTravelSettingsOpen] = useState(false);
   const [planningStep, setPlanningStep] = useState(0);
-  const [activeDemoScenarioId, setActiveDemoScenarioId] = useState<DemoScenarioId | null>(null);
   const [executionPanelKey, setExecutionPanelKey] = useState(0);
+  const [resultSheetPct, setResultSheetPct] = useState(50);
+  const [resultSheetDragging, setResultSheetDragging] = useState(false);
 
   const adjustedAgent = useMemo(
     () => applyTravelSettingsToAgentResult(agentResult, travelSettings),
@@ -151,41 +155,20 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
   }, [result.routePlan.fallbackPlans, selectedPlanType, selectedFallbackIndex]);
 
   function resetDemoState() {
-    setGoal(DEMO_DEFAULT_STATE.goal);
-    setWechat(DEMO_DEFAULT_STATE.wechat);
-    setSeed(DEMO_DEFAULT_STATE.seed);
+    setGoal("");
+    setWechat("");
+    setSeed("");
+    setAiPromptText(null);
+    setLatestParse(null);
     setTravelSettings(DEMO_DEFAULT_STATE.travelSettings);
-    setActiveDemoScenarioId(null);
     setActiveStep(0);
     setLoading(false);
-    setClarifyOpen(false);
-    setPendingParse(null);
     setTravelSettingsOpen(false);
     setPlanningStep(0);
+    setResultSheetPct(50);
     setExecutionPanelKey((key) => key + 1);
-    setAgentResult(runAgent(DEMO_DEFAULT_STATE.goal, DEMO_DEFAULT_STATE.wechat, DEMO_DEFAULT_STATE.seed));
+    setAgentResult(runAgent(defaultInputs.goal, defaultInputs.wechat, defaultInputs.seed));
     dispatchFlow({ type: "RESET_DEMO" });
-  }
-
-  function handleSelectDemoScenario(scenarioId: DemoScenarioId) {
-    const scenario = getDemoScenarioById(scenarioId);
-    if (!scenario) return;
-
-    setGoal(scenario.goal);
-    setWechat(scenario.wechat);
-    setSeed(scenario.seed);
-    setTravelSettings(scenario.travelSettings);
-    setActiveDemoScenarioId(scenarioId);
-    setActiveStep(0);
-    setLoading(false);
-    setClarifyOpen(false);
-    setPendingParse(null);
-    setPlanningStep(0);
-    setExecutionPanelKey((key) => key + 1);
-    dispatchFlow({ type: "BACK_TO_INPUT" });
-    dispatchFlow({ type: "RESTORE_MAIN_PLAN" });
-    dispatchFlow({ type: "CLEAR_SELECTED_POI" });
-    dispatchFlow({ type: "PLAN_FAILED" });
   }
 
   function handleSelectFallbackPlan(index: number) {
@@ -292,25 +275,7 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
     dispatchFlow({ type: "RESTORE_MAIN_PLAN" });
   }
 
-  function handleGenerate() {
-    setLoading(true);
-    setActiveStep(1);
-    dispatchFlow({ type: "CLEAR_SELECTED_POI" });
-    dispatchFlow({ type: "RESTORE_MAIN_PLAN" });
-
-    const goalForAgent = buildGoalWithTravelSettings(goal, travelSettings);
-    const baseResult = runAgent(goalForAgent, wechat, seed);
-    const nextResult = applyTravelSettingsToResult(baseResult.parseResult, travelSettings);
-
-    if (nextResult.parseResult.missingFields.length) {
-      dispatchFlow({ type: "PLAN_FAILED" });
-      setPendingParse(nextResult.parseResult);
-      setClarifyOpen(true);
-      setLoading(false);
-      setActiveStep(0);
-      return;
-    }
-
+  function startPlanningAnimation(nextResult: AgentResult) {
     dispatchFlow({ type: "START_PLANNING" });
     setPlanningStep(0);
 
@@ -328,39 +293,53 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
     window.setTimeout(tick, PLANNING_STEP_MS);
   }
 
+  function handleVoiceSubmit(transcript: string, mergeWithPrevious: boolean) {
+    const combinedGoal =
+      mergeWithPrevious && goal.trim() ? `${goal.trim()}，${transcript.trim()}` : transcript.trim();
+    setGoal(combinedGoal);
+
+    const parsed = runAgent(combinedGoal, wechat, seed).parseResult;
+    setLatestParse(parsed);
+
+    if (parsed.missingFields.length > 0) {
+      setAiPromptText(buildClarifyQuestion(parsed.missingFields, parsed));
+      return;
+    }
+
+    const syncedSettings: TravelSettings = {
+      ...travelSettings,
+      startTime: parsed.intent.startTime ?? travelSettings.startTime,
+      partySize: parsed.intent.partySize ?? travelSettings.partySize,
+      budget: parsed.intent.budgetPerPerson ?? travelSettings.budget,
+      maxCommute: parsed.intent.maxCommuteMinutes ?? travelSettings.maxCommute,
+    };
+    setTravelSettings(syncedSettings);
+    setAiPromptText(null);
+
+    setLoading(true);
+    setActiveStep(1);
+    dispatchFlow({ type: "CLEAR_SELECTED_POI" });
+    dispatchFlow({ type: "RESTORE_MAIN_PLAN" });
+
+    const nextResult = applyTravelSettingsToResult(parsed, syncedSettings);
+    startPlanningAnimation(nextResult);
+  }
+
   return (
     <div
-      className={`local-life-demo relative min-h-0 w-full overflow-hidden bg-[#f5f6f8] ${rootHeight}`}
+      className={`local-life-demo relative min-h-0 w-full overflow-hidden bg-white ${rootHeight}`}
       data-demo-mode={mode}
     >
       <div className="relative h-full min-h-0 overflow-hidden">
         {screen === "input" ? (
-          <div data-testid="home-screen" className="relative h-full min-h-0 w-full overflow-hidden">
-            <div className="absolute inset-0 z-0 h-full w-full">
-              <HomeMapBackground className="h-full w-full" />
-            </div>
-
-            <HomeHeader className="absolute inset-x-0 top-0 z-20" onResetDemo={resetDemoState} />
-
-            <HomeBottomSheet className="z-30">
-              <InputPanel
-                variant="sheet"
-                goal={goal}
-                seed={seed}
-                loading={loading}
-                travelSettingsSummary={travelSettingsSummary}
-                activeDemoScenarioId={activeDemoScenarioId}
-                onGoalChange={(value) => {
-                  setGoal(value);
-                  setActiveDemoScenarioId(null);
-                }}
-                onSeedChange={setSeed}
-                onOpenTravelSettings={openTravelSettings}
-                onSelectDemoScenario={handleSelectDemoScenario}
-                onResetDemo={resetDemoState}
-                onGenerate={handleGenerate}
-              />
-            </HomeBottomSheet>
+          <div data-testid="home-screen" className="relative h-full min-h-0 w-full overflow-hidden bg-white">
+            <InputPanel
+              loading={loading}
+              aiPromptText={aiPromptText}
+              missingFields={latestParse?.missingFields ?? []}
+              onResetDemo={resetDemoState}
+              onVoiceSubmit={handleVoiceSubmit}
+            />
           </div>
         ) : null}
 
@@ -378,7 +357,12 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
               />
             </div>
 
-            <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-[9999] flex h-[45%] max-h-[48%] min-h-[280px] flex-col overflow-hidden">
+            <div
+              style={{ height: `${resultSheetPct}%` }}
+              className={`pointer-events-auto absolute inset-x-0 bottom-0 z-[9999] flex min-h-0 flex-col overflow-hidden ${
+                resultSheetDragging ? "" : "transition-[height] duration-300 ease-out"
+              }`}
+            >
               <BottomPlanSheet
                 routePlan={result.routePlan}
                 rankedPois={result.rankedPois}
@@ -398,6 +382,9 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
                 travelSettingsSummary={travelSettingsSummary}
                 settingImpactSummary={settingImpactSummary}
                 onOpenTravelSettings={openTravelSettings}
+                sheetHeightPct={resultSheetPct}
+                onSheetHeightChange={setResultSheetPct}
+                onSheetDraggingChange={setResultSheetDragging}
               />
             </div>
 
@@ -411,9 +398,6 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
               </button>
               <h1 className="min-w-0 flex-1 truncate text-sm font-extrabold text-meituan-ink">你的路线已就绪</h1>
             </header>
-            <div className="relative z-30 shrink-0 bg-white/95 backdrop-blur-sm">
-              <TripPersonaCard parseResult={result.parseResult} variant="compact" />
-            </div>
 
             <ExecutionSheet
               key={executionPanelKey}
@@ -471,27 +455,6 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
           value={travelSettings}
           onClose={() => setTravelSettingsOpen(false)}
           onSubmit={handleTravelSettingsSubmit}
-        />
-        <ClarifyModal
-          open={clarifyOpen}
-          missingFields={pendingParse?.missingFields ?? []}
-          draft={pendingParse?.draft ?? { rawGoal: goal, wechatConstraint: wechat, seedContent: seed }}
-          onClose={() => {
-            setClarifyOpen(false);
-            setPendingParse(null);
-          }}
-          onSubmit={(patch) => {
-            if (!pendingParse) return;
-            const patchedParse = applyParseOverrides(pendingParse, patch);
-            const nextResult = applyTravelSettingsToResult(patchedParse, travelSettings);
-            setAgentResult(nextResult);
-            setClarifyOpen(false);
-            setPendingParse(null);
-            setActiveStep(STEP_COUNT);
-            dispatchFlow({ type: "PLAN_SUCCEEDED" });
-            dispatchFlow({ type: "RESTORE_MAIN_PLAN" });
-            dispatchFlow({ type: "CLEAR_SELECTED_POI" });
-          }}
         />
         <PlanningModal open={isPlanning} step={planningStep} />
       </div>

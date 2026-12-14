@@ -14,26 +14,106 @@ function normalizeTime(hour: number, minute = 0) {
   return `${pad2(hour)}:${pad2(minute)}`;
 }
 
-function inferStartTime(text: string): string | undefined {
-  const match = text.match(/(上午|中午|下午|晚上)?\s*(\d{1,2})\s*点\s*(\d{1,2})?\s*分?/);
-  if (!match) return undefined;
+const CN_NUMBER_MAP: Record<string, number> = {
+  零: 0,
+  〇: 0,
+  一: 1,
+  二: 2,
+  两: 2,
+  三: 3,
+  四: 4,
+  五: 5,
+  六: 6,
+  七: 7,
+  八: 8,
+  九: 9,
+  十: 10,
+  十一: 11,
+  十二: 12,
+};
 
-  const period = match[1] ?? "";
-  const hourRaw = Number(match[2]);
-  const minute = match[3] ? Number(match[3]) : 0;
+function parseHourToken(token: string): number {
+  const trimmed = token.trim();
+  if (/^\d+$/.test(trimmed)) return Number(trimmed);
+  return CN_NUMBER_MAP[trimmed] ?? NaN;
+}
+
+function inferStartTime(text: string): string | undefined {
+  const colonMatch = text.match(/(上午|中午|下午|晚上|今晚|明天下午|明晚)?\s*(\d{1,2}):(\d{2})/);
+  if (colonMatch) {
+    const period = colonMatch[1] ?? "";
+    let hour = Number(colonMatch[2]);
+    const minute = Number(colonMatch[3]);
+    if (/(下午|晚上|晚)/.test(period) && hour < 12) hour += 12;
+    if (hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59) return normalizeTime(hour, minute);
+  }
+
+  const spokenMatch = text.match(
+    /(早上|上午|中午|下午|晚上|今晚)?\s*(十一|十二|[一二两三四五六七八九十]|\d{1,2})\s*点\s*(半|\d{1,2}\s*分?)?/,
+  );
+  if (!spokenMatch) return undefined;
+
+  const period = spokenMatch[1] ?? "";
+  const hourRaw = parseHourToken(spokenMatch[2] ?? "");
+  const minToken = spokenMatch[3] ?? "";
+  const minute = minToken === "半" ? 30 : minToken ? Number(minToken.replace("分", "")) : 0;
 
   if (!Number.isFinite(hourRaw) || !Number.isFinite(minute)) return undefined;
 
   let hour = hourRaw;
-  if (period === "下午" || period === "晚上") {
-    if (hour < 12) hour += 12;
-  }
-  if (period === "上午") {
-    if (hour === 12) hour = 0;
+  if (/(下午|晚上|今晚)/.test(period) && hour < 12) {
+    hour += 12;
+  } else if (period === "上午" && hour === 12) {
+    hour = 0;
+  } else if (!period && hour >= 1 && hour <= 11 && /(晚|饭|聚会|酒吧|夜)/.test(text) && hour >= 5) {
+    hour += 12;
   }
 
   if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return undefined;
   return normalizeTime(hour, minute);
+}
+
+const KNOWN_AREA_KEYWORDS = [
+  "国贸",
+  "三里屯",
+  "王府井",
+  "东单",
+  "西单",
+  "前门",
+  "合生汇",
+  "朝阳大悦城",
+  "大悦城",
+  "朝阳",
+  "望京",
+  "五道口",
+  "中关村",
+  "南锣鼓巷",
+  "后海",
+  "大望路",
+  "双井",
+  "东直门",
+  "CBD",
+  "学校附近",
+  "公司附近",
+  "家附近",
+  "地铁附近",
+];
+
+function inferLocationArea(text: string): string | undefined {
+  for (const area of KNOWN_AREA_KEYWORDS) {
+    if (text.includes(area)) {
+      if (area.endsWith("附近")) return area;
+      return text.includes(`${area}附近`) ? `${area}附近` : area;
+    }
+  }
+  const regexMatch = text.match(
+    /(?:在|去|到|约在)\s*([\u4e00-\u9fa5A-Za-z0-9]{2,10}?)(?:附近|一带|周边|商圈|地铁站|那边)/,
+  );
+  if (regexMatch?.[1]) {
+    return `${regexMatch[1]}附近`;
+  }
+  if (/在?(我|这|当前)附近|周边找|就在附近/.test(text)) return "当前位置附近";
+  return undefined;
 }
 
 function inferDurationMinutes(text: string): number | undefined {
@@ -166,6 +246,7 @@ function buildIntent(draft: IntentDraft, text: string): Intent {
       end: endTime,
     },
     startTime,
+    locationArea: draft.locationArea,
     durationMinutes,
     partySize: derivedPartySize,
     maxCommuteMinutes: derivedCommute,
@@ -188,9 +269,7 @@ function buildIntent(draft: IntentDraft, text: string): Intent {
 function computeMissing(draft: IntentDraft): MissingField[] {
   const missing: MissingField[] = [];
   if (!draft.startTime) missing.push("startTime");
-  if (!draft.durationMinutes) missing.push("durationMinutes");
-  if (!draft.partySize) missing.push("partySize");
-  if (!draft.maxCommuteMinutes) missing.push("maxCommuteMinutes");
+  if (!draft.locationArea) missing.push("locationArea");
   return missing;
 }
 
@@ -202,6 +281,7 @@ export const ruleBasedParser: IntentParser = {
       wechatConstraint,
       seedContent,
       startTime: inferStartTime(text),
+      locationArea: inferLocationArea(text),
       durationMinutes: inferDurationMinutes(text),
       partySize: inferPartySize(text),
       maxCommuteMinutes: inferMaxCommuteMinutes(text),
@@ -209,7 +289,7 @@ export const ruleBasedParser: IntentParser = {
     };
 
     const missingFields = computeMissing(draft);
-    const fieldScore = 1 - missingFields.length / 4;
+    const fieldScore = 1 - missingFields.length / 2;
     const confidence = clamp(0.35 + fieldScore * 0.6, 0, 0.98);
 
     return {

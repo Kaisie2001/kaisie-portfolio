@@ -18,9 +18,7 @@ function toTime(minutes: number) {
 function computeMissing(draft: IntentDraft): MissingField[] {
   const missing: MissingField[] = [];
   if (!draft.startTime) missing.push("startTime");
-  if (!draft.durationMinutes) missing.push("durationMinutes");
-  if (!draft.partySize) missing.push("partySize");
-  if (!draft.maxCommuteMinutes) missing.push("maxCommuteMinutes");
+  if (!draft.locationArea) missing.push("locationArea");
   return missing;
 }
 
@@ -28,6 +26,7 @@ function applyToIntent(intent: Intent, patch: Partial<IntentDraft>): Intent {
   const next: Intent = {
     ...intent,
     startTime: patch.startTime ?? intent.startTime,
+    locationArea: patch.locationArea ?? intent.locationArea,
     durationMinutes: patch.durationMinutes ?? intent.durationMinutes,
     partySize: patch.partySize ?? intent.partySize,
     maxCommuteMinutes: patch.maxCommuteMinutes ?? intent.maxCommuteMinutes,

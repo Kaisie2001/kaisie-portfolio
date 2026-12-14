@@ -29,8 +29,8 @@ export const LOCAL_LIFE_CASE_OVERVIEW_TABS: Record<
       subtitle:
         "A Meituan-inspired planning agent that converts one local-life goal into a route-based plan with POI choices, fallback options, and booking-ready actions.",
       items: [
-        "Scenario · Short local-life planning",
-        "Input · One natural-language goal",
+        "Input · Hands-free voice conversation",
+        "Clarify · AI asks only missing time/area",
         "Output · Main plan + fallback plans",
         "Execution · Booking / ordering / sharing simulation",
       ],
@@ -43,8 +43,8 @@ export const LOCAL_LIFE_CASE_OVERVIEW_TABS: Record<
       subtitle:
         "The interface turns a vague request into a structured plan users can review, adjust, and execute.",
       items: [
-        "Goal input",
-        "Intent summary",
+        "Voice-first prompt",
+        "Missing-slot follow-up",
         "Route timeline",
         "Confirm & execute",
       ],
@@ -73,8 +73,8 @@ export const LOCAL_LIFE_CASE_OVERVIEW_TABS: Record<
       subtitle:
         "一个美团本地生活规划 Agent，将一句模糊目标转化为路线、POI 组合、备选方案和可执行动作。",
       items: [
-        "场景 · 短时本地生活规划",
-        "输入 · 一句自然语言目标",
+        "场景 · 免打字语音对话式出行规划",
+        "反问 · 仅追问缺失的时间/地点",
         "输出 · 主方案 + 备选方案",
         "执行 · 订位 / 下单 / 分享模拟",
       ],
@@ -85,7 +85,7 @@ export const LOCAL_LIFE_CASE_OVERVIEW_TABS: Record<
       eyebrow: "产品流程",
       title: "产品体验如何运转",
       subtitle: "界面将模糊需求转化为用户可以查看、调整并确认执行的结构化方案。",
-      items: ["输入目标", "意图摘要", "路线时间轴", "确认并执行"],
+      items: ["语音直接提需求", "AI 反问补缺信息", "路线时间轴", "确认并执行"],
     },
     {
       id: "agentLogic",

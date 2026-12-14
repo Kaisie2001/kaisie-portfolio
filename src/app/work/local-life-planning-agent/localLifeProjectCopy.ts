@@ -6,8 +6,8 @@ export const LOCAL_LIFE_PROJECT_TITLE: Record<Lang, string> = {
 };
 
 export const LOCAL_LIFE_PROJECT_SUBTITLE: Record<Lang, string> = {
-  en: "One local-life sentence in—a route, POI lineup, and booking-ready half-day plan out.",
-  zh: "一句话说明想要什么，输出路线、点位组合和可直接预订的半日安排。",
+  en: "A voice-first local-life planning AI: press and speak your plan, answer a quick voice follow-up only if time or area is missing, and get an executable multi-stop route.",
+  zh: "打开即可语音对话的本地生活规划 AI：按住说话直接描述需求，若缺时间或地点则由 AI 语音反问补齐，随即自动规划完整行程。",
 };
 
 export const LOCAL_LIFE_PROJECT_META = {

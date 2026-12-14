@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { getFallbackPersonaReason, getPersonaConfig, getPersonaSlotLabel } from "../lib/persona";
 import {
   buildPlanComparison,
@@ -42,6 +42,9 @@ type BottomPlanSheetProps = {
   travelSettingsSummary?: string;
   settingImpactSummary?: string;
   onOpenTravelSettings?: () => void;
+  sheetHeightPct?: number;
+  onSheetHeightChange?: (pct: number) => void;
+  onSheetDraggingChange?: (dragging: boolean) => void;
 };
 
 type CurrentPlanSummary = {
@@ -512,10 +515,6 @@ function MainTabContent({
         </div>
 
         <CompactGuidanceBlock guidance={guidance} />
-
-        <CollapseSection title="为什么这样排？">
-          <RouteBasisBlock basis={routeBasis} />
-        </CollapseSection>
       </div>
 
       <div className="shrink-0 border-t border-black/6 bg-white pt-2">
@@ -845,9 +844,18 @@ export function BottomPlanSheet({
   travelSettingsSummary,
   settingImpactSummary,
   onOpenTravelSettings,
+  sheetHeightPct = 50,
+  onSheetHeightChange,
+  onSheetDraggingChange,
 }: BottomPlanSheetProps) {
   const displayPoi = selectedPoi ?? rankedPois[0];
   const [switchFeedback, setSwitchFeedback] = useState<string | null>(null);
+  const dragRef = useRef<{
+    startY: number;
+    startPct: number;
+    containerHeight: number;
+    moved: boolean;
+  } | null>(null);
 
   const settingEffects = useMemo(() => buildTravelSettingEffects(travelSettings), [travelSettings]);
 
@@ -926,9 +934,69 @@ export function BottomPlanSheet({
     onTabChange("main");
   }
 
+  function handleHandlePointerDown(event: React.PointerEvent<HTMLButtonElement>) {
+    if (!onSheetHeightChange) return;
+    const parentEl = event.currentTarget.closest('[data-testid="result-screen"]') as HTMLElement | null;
+    const containerHeight = parentEl?.getBoundingClientRect().height || 540;
+    dragRef.current = {
+      startY: event.clientY,
+      startPct: sheetHeightPct,
+      containerHeight,
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    onSheetDraggingChange?.(true);
+  }
+
+  function handleHandlePointerMove(event: React.PointerEvent<HTMLButtonElement>) {
+    const drag = dragRef.current;
+    if (!drag || !onSheetHeightChange) return;
+    const deltaY = drag.startY - event.clientY;
+    if (Math.abs(deltaY) > 5) {
+      drag.moved = true;
+    }
+    const nextPct = Math.min(88, Math.max(36, drag.startPct + (deltaY / drag.containerHeight) * 100));
+    onSheetHeightChange(Math.round(nextPct));
+  }
+
+  function handleHandlePointerUp(event: React.PointerEvent<HTMLButtonElement>) {
+    const drag = dragRef.current;
+    dragRef.current = null;
+    onSheetDraggingChange?.(false);
+    try {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    } catch {
+      /* ignore */
+    }
+    if (!drag || !onSheetHeightChange) return;
+    if (!drag.moved) {
+      onSheetHeightChange(sheetHeightPct >= 75 ? 50 : 86);
+      return;
+    }
+    const deltaY = drag.startY - event.clientY;
+    const currentPct = Math.min(88, Math.max(36, drag.startPct + (deltaY / drag.containerHeight) * 100));
+    if (currentPct >= 70) {
+      onSheetHeightChange(86);
+    } else if (currentPct <= 43) {
+      onSheetHeightChange(38);
+    } else {
+      onSheetHeightChange(50);
+    }
+  }
+
   return (
-    <div data-testid="plan-sheet" className="pointer-events-auto flex h-full min-h-[280px] w-full flex-col overflow-hidden rounded-t-[28px] border-t border-white/80 bg-white shadow-[0_-10px_40px_rgba(15,23,42,0.1)]">
-      <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-black/12" aria-hidden="true" />
+    <div data-testid="plan-sheet" className="pointer-events-auto flex h-full min-h-0 w-full flex-col overflow-hidden rounded-t-[28px] border-t border-white/80 bg-white shadow-[0_-10px_40px_rgba(15,23,42,0.1)]">
+      <button
+        type="button"
+        data-testid="plan-sheet-handle"
+        onPointerDown={handleHandlePointerDown}
+        onPointerMove={handleHandlePointerMove}
+        onPointerUp={handleHandlePointerUp}
+        aria-label={sheetHeightPct >= 75 ? "向下收起方案抽屉" : "向上拉或点击展开方案抽屉"}
+        className="flex shrink-0 touch-none cursor-grab flex-col items-center justify-center gap-1 pb-1 pt-2.5 active:cursor-grabbing"
+      >
+        <span className="h-1 w-11 rounded-full bg-black/15" aria-hidden="true" />
+      </button>
 
       <div className="flex shrink-0 gap-1 border-b border-black/6 px-3 pb-0 pt-1">
         {tabs.map((tab) => {
