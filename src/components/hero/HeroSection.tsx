@@ -95,6 +95,9 @@ export function HeroSection({
               : 'AI SOLUTIONS · SPATIAL INTELLIGENCE · SMART CITY & MOBILITY'}
           </span>
           <nav className={styles.topNav} aria-label="Primary">
+            <Link href="/resume" className={styles.navAction}>
+              {zh ? '履历' : 'Resume'}
+            </Link>
             {onExploreWorks ? (
               <button type="button" onClick={onExploreWorks} className={styles.navAction}>
                 {zh ? '项目' : 'Projects'}
@@ -104,9 +107,6 @@ export function HeroSection({
                 {zh ? '项目' : 'Projects'}
               </Link>
             )}
-            <Link href="/resume" className={styles.navAction}>
-              {zh ? '履历' : 'Resume'}
-            </Link>
             <Link href="/contact" className={styles.navAction}>
               {zh ? '联系' : 'Contact'}
             </Link>
@@ -151,34 +151,34 @@ export function HeroSection({
             <div className={`${styles.intro} ${complete ? styles.visible : ''}`}>
               <p className={styles.tagline}>
                 {zh
-                  ? '受过物理城市设计的系统训练，同时具备构建数字与 AI 原型的工程实现能力。'
-                  : 'Trained to design physical cities, wired to build digital solutions.'}
+                  ? '把混乱的城市、出行与用户问题拆成清晰逻辑，并亲手做出能验证的原型。'
+                  : 'I turn messy urban, mobility, and user problems into clear logic—and build working prototypes to test them.'}
               </p>
               <p>
                 {zh
-                  ? '香港大学数字城市管理硕士（Distinction）× 华南理工城乡规划工学士。立足香港（IANG），把空间智能、智慧出行与 AI 工作流转化为清晰逻辑与可验证原型。'
-                  : 'HKU MSc in Digital Urban Management (Distinction) & SCUT BEng in Urban Planning. Based in Hong Kong (IANG), turning spatial analytics, smart mobility, and AI workflows into clear logic and testable prototypes.'}
+                  ? '从五年规划设计训练与广州规划院一线调研起步，到在香港深入空间计量与交通网络分析，再进入长安汽车、自动驾驶观光车与 AI 初创团队担任产品。我习惯自己跑通从田野观察、Python/GIS 建模到状态规则定义与 Next.js / Three.js 原型落地的全过程，帮团队把模糊想法变成可以直接讨论和上线的方案。'
+                  : 'With a foundation in urban planning, planning-institute fieldwork, and spatial data modeling, I moved into autonomous mobility and AI product teams at Changan Automobile, Velobotics, and Boolv. From framing chaotic user feedback and defining vehicle rules to coding Three.js and Next.js prototypes, I turn real-world complexity into tools teams can immediately test and ship.'}
               </p>
             </div>
 
             <div className={`${styles.information} ${complete ? styles.visible : ''}`}>
               <div>
-                <h2>{zh ? '核心方向' : 'FOCUS'}</h2>
+                <h2>{zh ? '我能解决什么' : 'WHAT I DO'}</h2>
                 <ul>
                   {(zh
-                    ? ['AI 解决方案与原型', '空间智能', '智慧城市与智能出行']
-                    : ['AI Solutions & Prototyping', 'Spatial Intelligence', 'Smart City & Mobility']
+                    ? ['复杂流程拆解与产品规则定义', '空间分析、路径优化与机器学习建模', '可交互 AI、语音与 3D 原型工程']
+                    : ['Structure messy workflows & specs', 'Spatial analytics, routing & ML modeling', 'Interactive AI, voice & 3D prototyping']
                   ).map((x) => (
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h2>{zh ? '教育背景' : 'BACKGROUND'}</h2>
+                <h2>{zh ? '过往履历' : 'EXPERIENCE'}</h2>
                 <ul>
                   {(zh
-                    ? ['香港大学 · 数字城市管理 (Distinction)', '华南理工大学 · 城乡规划工学士', 'English / 粤语 / 普通话 / 日语 N2']
-                    : ['HKU · MSc Digital Urban Mgmt', 'SCUT · BEng Urban Planning', 'EN / Cantonese / Mandarin / JP N2']
+                    ? ['智能出行 · 长安汽车 / 自动驾驶观光车', 'AI 与出海 · Boolv / 钛动科技', '城市与空间 · 广州规划院 / 华工 / 港大']
+                    : ['Mobility · Changan Auto & Velobotics', 'AI & Growth · Boolv & TEC-DO', 'Urban & Spatial · GZPI · SCUT · HKU']
                   ).map((x) => (
                     <li key={x}>{x}</li>
                   ))}

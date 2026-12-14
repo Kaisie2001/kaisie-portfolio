@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s — Cassy Wu",
   },
   description:
-    "Cassy Wu (Kaixin Wu) — HKU MSc Digital Urban Management (Distinction) & SCUT BEng Urban Planning. Bridging spatial intelligence, smart city & mobility, and AI prototyping.",
+    "Cassy Wu (Kaixin Wu) — Turning urban planning, spatial data modeling, autonomous mobility rules, and AI prototyping into testable real-world solutions.",
 };
 
 export const viewport: Viewport = {

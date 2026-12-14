@@ -239,6 +239,16 @@ export function AboutSection({
                 {co.github}
               </a>
             </li>
+            <li>
+              <a
+                href={CONTACT_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm leading-snug text-stone-800 underline decoration-stone-300 underline-offset-[3px] transition hover:text-stone-900 hover:decoration-stone-500 sm:text-[15px]"
+              >
+                Instagram (@kaisiewu)
+              </a>
+            </li>
           </ul>
         </div>
       </HoverCard>

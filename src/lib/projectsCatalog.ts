@@ -120,9 +120,7 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       zh: "雨夜自动出租车驶入带顶棚避雨上车区的空间路径规划概念封面",
     },
     coverFit: "cover",
-    href: "/work/robotaxi-rain-mode",
-    liveDemoHref: "/lab/robotaxi-opening",
-    liveDemoLabel: { en: "Live Prototype", zh: "交互原型" },
+    href: "/lab/robotaxi-opening",
   },
   {
     id: "local-life-agent",

@@ -10,8 +10,8 @@ type NavId = "home" | "work" | "resume" | "contact";
 
 const mainNav = [
   { id: "home" as const, href: "/", label: "About" },
-  { id: "work" as const, href: "/#gallery", label: "Projects" },
   { id: "resume" as const, href: "/resume", label: "Resume" },
+  { id: "work" as const, href: "/#gallery", label: "Projects" },
   { id: "contact" as const, href: "/contact", label: "Contact" },
 ];
 
@@ -32,7 +32,10 @@ export function SiteHeader() {
   const [hashSlide, setHashSlide] = useState<NavId>("home");
 
   const isDark =
-    pathname.startsWith("/work") || pathname.startsWith("/projects");
+    pathname.startsWith("/work") ||
+    pathname.startsWith("/projects") ||
+    pathname === "/resume" ||
+    pathname === "/contact";
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -56,7 +59,7 @@ export function SiteHeader() {
             ? hashSlide
             : "home";
   const slideIdx =
-    navActive === "work" ? 1 : navActive === "resume" ? 2 : navActive === "contact" ? 3 : 0;
+    navActive === "resume" ? 1 : navActive === "work" ? 2 : navActive === "contact" ? 3 : 0;
   const progressPct = ((slideIdx + 1) / 4) * 100;
 
   const onCassyClick = (e: MouseEvent<HTMLAnchorElement>) => {

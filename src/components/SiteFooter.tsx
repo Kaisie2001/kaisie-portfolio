@@ -5,7 +5,10 @@ import { usePathname } from "next/navigation";
 export function SiteFooter() {
   const pathname = usePathname();
   const isDark =
-    pathname.startsWith("/work") || pathname.startsWith("/projects");
+    pathname.startsWith("/work") ||
+    pathname.startsWith("/projects") ||
+    pathname === "/resume" ||
+    pathname === "/contact";
 
   return (
     <footer
