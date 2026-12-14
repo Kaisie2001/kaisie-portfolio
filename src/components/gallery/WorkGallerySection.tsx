@@ -174,17 +174,6 @@ export function WorkGallerySection({
                         {project.pdfLabel?.[lang] ?? "PDF"} <span aria-hidden="true">↓</span>
                       </a>
                     ) : null}
-
-                    {project.githubHref ? (
-                      <a
-                        href={project.githubHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.secondaryAction}
-                      >
-                        GitHub <span aria-hidden="true">↗</span>
-                      </a>
-                    ) : null}
                   </div>
                 </div>
                 </article>

@@ -133,14 +133,6 @@ export function TraceWallShowcase() {
             >
               {zh ? "打开在线交互平台 ↗" : "Launch Live Platform ↗"}
             </a>
-            <a
-              href="https://github.com/Kaisie2001/2010-project2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.04] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#f5f3ef] transition hover:border-white/50 hover:bg-white/[0.09]"
-            >
-              GitHub ↗
-            </a>
           </div>
 
           <div className="flex flex-wrap gap-2 pt-1">

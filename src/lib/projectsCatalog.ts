@@ -16,7 +16,6 @@ export interface PortfolioProject {
   liveDemoLabel?: Record<Lang, string>;
   pdfHref?: string;
   pdfLabel?: Record<Lang, string>;
-  githubHref?: string;
 }
 
 export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
@@ -69,7 +68,6 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     },
     coverFit: "cover",
     href: "/work/tracewall-hk",
-    githubHref: "https://github.com/Kaisie2001/2010-project2",
   },
   {
     id: "velobotics-ai-guide",
@@ -95,7 +93,6 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     },
     coverFit: "contain",
     href: "/work/velobotics-ai-guide",
-    githubHref: "https://github.com/Kaisie2001/lum-voice-director",
   },
   {
     id: "robotaxi-rain-mode",
@@ -148,7 +145,6 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     href: "/work/local-life-planning-agent",
     liveDemoHref: "/work/local-life-planning-agent/demo",
     liveDemoLabel: { en: "Live Demo", zh: "在线体验" },
-    githubHref: "https://github.com/Kaisie2001/v3.0meituan",
   },
   {
     id: "fresh-retail-ml",
