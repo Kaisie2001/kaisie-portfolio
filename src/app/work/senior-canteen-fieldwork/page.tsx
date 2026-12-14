@@ -6,35 +6,35 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Senior Dining Halls Fieldwork & Heritage Conservation — StoryMap Presentation",
+    "Senior Dining Halls Fieldwork: Supply & Cross-Generational Operations — StoryMap Presentation",
   description:
-    "WUPENiCity Third Prize urban fieldwork investigating senior dining halls & cross-generational consumerism in Guangzhou, paired with GZPI historic conservation field documentation.",
+    "WUPENiCity Third Prize urban fieldwork investigating senior dining halls & cross-generational consumerism across central Guangzhou districts.",
 };
 
 const CONTENT: StoryMapContent = {
   number: "09",
   year: "2023–2024",
   domain: {
-    en: "Urban Fieldwork & Heritage Conservation · SCUT & GZPI",
-    zh: "城市实地调研与历史保育 · 大创国奖 & 广州规划院",
+    en: "Urban Fieldwork · WUPENiCity 3rd Prize",
+    zh: "城市实地调研 · WUPENiCity 国际三等奖",
   },
   title: {
-    en: "Senior Dining Halls Accessibility Fieldwork & Historic District Survey",
-    zh: "广州长者饭堂跨代消费实地调研 & 历史文化街区保育（GZPI）",
+    en: "Senior Dining Halls Fieldwork: Cross-Generational Supply & Operations",
+    zh: "广州长者饭堂跨代消费调研与可持续运营研究",
   },
   subtitle: {
-    en: "Empirical urban investigation separated cleanly from design studios: combining GIS spatial distribution, 160+ surveys, NVivo interviews across 13 typical Senior Dining Halls, and GZPI heritage inventory work.",
-    zh: "从设计板块独立拆分的实证研究专题：围绕“年轻人打卡长者饭堂”现象开展广州中心四区空间分布核算、160+ 问卷与 26 组深度访谈 NVivo 编码，并联合 GZPI 历史名城院完成街区保育建库。",
+    en: "Investigating how young diners visiting subsidized elderly canteens reshape service fairness, operational profitability, and age-friendly spatial comfort across 1,274+ Guangzhou Senior Dining Halls.",
+    zh: "聚焦“年轻人打卡长者饭堂”现象，基于广州中心四区 GIS 空间分布、160+ 问卷与 26 组深度访谈 NVivo 编码，拆解福利公平与可持续运营边界。",
   },
   role: {
-    en: "National Student Research Lead · GZPI Planning Intern",
-    zh: "国家级大创第一负责人 · 广州市城市规划院实习生",
+    en: "National Student Research Lead · SCUT",
+    zh: "国家级大创第一负责人 · 华南理工大学",
   },
   methods:
     "GIS Spatial Mapping · Field Surveys (n = 160+) · Semi-Structured Interviews · NVivo Sentiment Coding",
   outcome: {
-    en: "WUPENiCity International 3rd Prize & GZPI Heritage Conservation Database",
-    zh: "获 WUPENiCity 国际城市规划竞赛三等奖及广州规划院历史建筑调查台账",
+    en: "WUPENiCity International Sustainability Reports 3rd Prize",
+    zh: "获 WUPENiCity 国际城市规划可持续调研报告三等奖",
   },
   coverMedia: {
     src: "/images/projects/senior-canteen-distribution.png",
@@ -56,16 +56,16 @@ const CONTENT: StoryMapContent = {
   executiveSummary: {
     heading: {
       en: "Cross-Generational Policy Tension Inside Public Elderly Canteens",
-      zh: "当青年“养生蹭饭潮”遇上财政补贴长者饭堂：福利公平与可持续运营实证",
+      zh: "当青年“养生就餐潮”遇上财政补贴长者饭堂",
     },
     paragraphs: [
       {
-        en: "Since 2016, Guangzhou expanded from 184 to over 1,274 Senior Dining Halls (SDHs). Around 2023–2024, young professionals increasingly flocked to SDHs on social media in pursuit of affordable, nutritious meals — testing subsidy rules and spatial capacity for vulnerable seniors.",
-        zh: "自 2016 年 184 家增至 2024 年超 1,274 家，广州长者饭堂网络持续扩张。而“年轻人打卡长者饭堂”的新现象打破了单一福祉客群边界：既带来了潜在商业化造血机会，也冲击着长者就餐排队、口味适配与空间舒适度。",
+        en: "Since 2016, Guangzhou expanded from 184 to over 1,274 Senior Dining Halls (SDHs). Around 2023–2024, young professionals increasingly visited SDHs via social media in pursuit of healthier, affordable meals — testing subsidy fairness and physical seating capacity for vulnerable seniors.",
+        zh: "自 2016 年 184 家增至 2024 年超 1,274 家，广州长者饭堂网络持续扩张。“年轻人打卡长者饭堂”带来额外客流的同时，也直接考验着助餐财政补贴公平性、高峰排队以及长者就餐舒适度。",
       },
       {
-        en: "Paired alongside my internship at Guangzhou Urban Planning & Design Survey Research Institute (GZPI) Historic Conservation Team, this page consolidates my hands-on field survey and policy-grounded urban evidence work.",
-        zh: "本专题将这段获奖实地调研与我在广州市城市规划勘测设计研究院（GZPI）名城所的历史街区建筑实地普查一并梳理，展现田野调查与定量定性混合方法功底。",
+        en: "Through GIS network mapping, stratified site audits across Yuexiu and Tianhe, and mixed-method interviews with seniors, young diners, and operators, this study formulates tiered time-slot and co-location governance strategies.",
+        zh: "团队通过中心城区 GIS 站点分布核算、越秀与天河典型站点入驻观察，以及面向长者、青年食客与运营方的三方访谈，提出分时管理与空间分层运营建议。",
       },
     ],
     stats: [
@@ -75,7 +75,7 @@ const CONTENT: StoryMapContent = {
       },
       {
         value: "160 + 26",
-        label: { en: "Valid Surveys & NVivo Depth Interviews", zh: "份问卷调查与青年/运营方深访" },
+        label: { en: "Valid Surveys & NVivo Depth Interviews", zh: "份问卷调查与深度访谈样本" },
       },
       {
         value: "3rd Prize",
@@ -163,15 +163,15 @@ const CONTENT: StoryMapContent = {
       ],
     },
     {
-      id: "ch2-sentiment-gzpi",
+      id: "ch2-sentiment-findings",
       number: "02",
       title: {
-        en: "Sentiment Findings, Policy Levers & GZPI Heritage Conservation",
-        zh: "NVivo 情感网络分析、分级治理策略与 GZPI 历史保护",
+        en: "NVivo Sentiment Analysis & Cross-Generational Motivations",
+        zh: "NVivo 情感网络分析与跨代就餐动机统计",
       },
       subtitle: {
-        en: "Translating qualitative interviews into sustainable operating models alongside GZPI historic architecture fieldwork.",
-        zh: "用量化动机与情感拓扑揭示代际共存条件，并结合 GZPI 名城所历史街区建筑建库呈现完整一线田野履历。",
+        en: "Comparing Likert satisfaction scores across 3 stratified venues alongside semantic clustering of senior attitudes toward young diners.",
+        zh: "通过三座典型站点的量化评分对比与文本节点共现网络，定位过度商业化下的空间与口味矛盾。",
       },
       sidecarSlides: [
         {
@@ -187,7 +187,7 @@ const CONTENT: StoryMapContent = {
               zh: "深度访谈显示 84.62% 青年选择长者饭堂的首要动机是“少油盐更健康”，而非单纯贪图便宜；57.69% 看重与居住或办公点的贴近便利性。",
             },
             {
-              en: "However, NVivo node clustering warns that over-commercialized SDHs (e.g., Qingnian) experience noise, queuing pressure, and taste drift—hurting elderly price & flavor scores unless off-peak time windows or zone segregation are enforced.",
+              en: "However, NVivo node clustering warns that over-commercialized SDHs (e.g., Qingnian) experience noise, queuing pressure, and taste drift — hurting elderly price & flavor scores unless off-peak time windows or zone segregation are enforced.",
               zh: "NVivo 节点拓扑进一步揭示：当高商业化站点过度迎合大众客流后，噪声与排队拥挤拉低了长者对菜品适宜度（3.42）和性价比的评价，亟须“错峰分流 + 社区公益空间共融”分级策略。",
             },
           ],
@@ -216,40 +216,14 @@ const CONTENT: StoryMapContent = {
             lightMat: true,
           },
         },
-        {
-          id: "f-gzpi-link",
-          badge: { en: "GZPI Conservation Practice", zh: "GZPI 历史保育联动" },
-          heading: {
-            en: "Grounded Urban Documentation in Historic Cantonese Streets",
-            zh: "GZPI 名城所实习：将田野测绘与政策规程落入历史街区保护台账",
-          },
-          narrative: [
-            {
-              en: "At Guangzhou Urban Planning & Design Survey Research Institute (GZPI), I conducted field surveys, heritage building inventory verification, and analytical mapping for Guangzhou historic districts — applying the exact same rigorous on-site documentation discipline practiced in this national research award.",
-              zh: "在广州市城市规划勘测设计研究院（GZPI）名城保护团队实习期间，参与历史文化街区逐栋踏勘、风貌建筑建库校核与保护图则汇报，与本调研同样强调一手数据与现场核查的一丝不苟。",
-            },
-          ],
-          caption: {
-            en: "Spatial distribution map anchoring central-district Senior Dining Hall typologies inspected on foot.",
-            zh: "中心城区实地踏勘点位网络总图。",
-          },
-          media: {
-            src: "/images/projects/senior-canteen-distribution.png",
-            alt: {
-              en: "Central Guangzhou senior dining hall field investigation distribution network",
-              zh: "广州中心城区实地踏勘长者饭堂分布与联系网络",
-            },
-            lightMat: false,
-          },
-        },
       ],
     },
   ],
   conclusion: {
     number: "03",
     heading: {
-      en: "Sustainable Operating Recommendations & Research Impact",
-      zh: "分级可持续运营建议与城市调研价值沉淀",
+      en: "Sustainable Operating Recommendations",
+      zh: "分级可持续运营建议",
     },
     media: {
       src: "/images/projects/senior-canteen.png",
@@ -284,22 +258,11 @@ const CONTENT: StoryMapContent = {
           zh: "嵌入社工服务平台的站点在精神归属感与活动满意度上显著优于单纯外包商业化的餐饮门面。",
         },
       },
-      {
-        title: {
-          en: "From Grassroots Field Surveys to Urban AI Reasoning",
-          zh: "一线田野观察塑就后续空间分析与产品同理心",
-        },
-        body: {
-          en: "Interviewing vulnerable elders, restaurant operators, and young renters firsthand taught me how to extract structured policy truth from messy human reality.",
-          zh: "直面独居长者、食堂运营方与青年租客的一手访谈训练，为后来精准提取城市设施选址特征及构建“能听懂生活上下文”的 AI 系统奠定了同理心基石。",
-        },
-      },
     ],
   },
   references: [
     "Wu, K. et al. (2024). Survey on the Use and Operation of Senior Dining Halls Under Cross-Generational Consumerism — WUPENiCity International 3rd Prize.",
     "Guangzhou Civil Affairs Bureau (2016–2024). Senior Meal Assistance Network Policy & Tripartite Subsidy Framework.",
-    "GZPI Heritage Conservation Internship (2023): Historic District Architecture Survey & Conservation Inventory.",
   ],
 };
 

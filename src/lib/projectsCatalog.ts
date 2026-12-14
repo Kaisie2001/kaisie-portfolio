@@ -230,18 +230,18 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     number: "09",
     year: "2023–2024",
     domain: {
-      en: "Urban Fieldwork & Heritage Conservation · WUPENiCity & GZPI",
-      zh: "城市田野调研与历史保育 · WUPENiCity 国奖 & GZPI",
+      en: "Urban Fieldwork · WUPENiCity 3rd Prize",
+      zh: "城市实地调研 · WUPENiCity 国际三等奖",
     },
     title: {
-      en: "Senior Dining Halls Accessibility Fieldwork & Historic District Survey",
-      zh: "广州长者饭堂跨代消费调研与历史文化街区保育（GZPI）",
+      en: "Senior Dining Halls Fieldwork: Cross-Generational Supply & Operations",
+      zh: "广州长者饭堂跨代消费调研与可持续运营研究",
     },
     objective: {
-      en: "Empirical fieldwork separated cleanly from design studios: GIS spatial accessibility across central Guangzhou, 160+ surveys & 26 NVivo interviews for WUPENiCity Third Prize Senior Dining Halls study, plus GZPI historic conservation inventory work.",
-      zh: "独立于建筑设计的田野与政策实证专题：以广州 1,274+ 所长者饭堂、160+ 问卷与 26 组 NVivo 访谈获 WUPENiCity 国际三等奖，并结合 GZPI 广州名城所历史建筑普查形成完整调研谱系。",
+      en: "Empirical fieldwork separated from design studios: GIS spatial distribution across 1,274+ Guangzhou canteens, 160+ surveys & 26 NVivo depth interviews winning WUPENiCity Third Prize to establish tiered time-slot and co-location governance.",
+      zh: "围绕“年轻人打卡长者饭堂”现象开展实地实证研究，覆盖广州 1,274+ 所站点空间测度、160+ 问卷与 26 组 NVivo 深访并获 WUPENiCity 国际三等奖。",
     },
-    methods: "GIS Spatial Network · Field Survey (n=160+) · NVivo Coding · Heritage Conservation",
+    methods: "GIS Spatial Network · Field Survey (n=160+) · NVivo Coding",
     coverImage: "/images/projects/senior-canteen-distribution.png",
     coverAlt: {
       en: "GIS spatial network of Guangzhou Senior Dining Halls investigated in field survey",
