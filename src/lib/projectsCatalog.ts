@@ -176,20 +176,20 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   {
     id: "urban-renewal-design",
     number: "07",
-    year: "2023–2024",
+    year: "2023–2025",
     domain: {
-      en: "Urban Design & Residential Architecture · SCUT",
-      zh: "城市更新与住区建筑设计 · 华南理工",
+      en: "Urban Design · Residential Architecture · Water-Science Renewal",
+      zh: "城市更新 · 住区建筑 · 水科学毕设精选",
     },
     title: {
-      en: "Industrial Railway Renewal & Intergenerational Community Design",
-      zh: "广州西站铁路更新与天河代际未来社区设计（分板块展示）",
+      en: "Railway Renewal, Intergenerational Community & Water-Resilient Urban Design",
+      zh: "广州西站铁路更新、代际社区与融合水科学毕设（分板块）",
     },
     objective: {
-      en: "Two dedicated physical design studios structured as independent tracks: Track 01 Guangzhou West Station abandoned railway renewal (7-zone potential model & 24 nodes), and Track 02 Tianhe car-free intergenerational residential community with 21.7–65.3 m² modular units.",
-      zh: "两套按空间尺度独立拆分的实体设计作品：板块 01 广州西站废弃铁路“明暗折叠”24 节点更新；板块 02 天河地下双层分流与 21.7–65.3 m² 轻钢模块化代际未来社区。",
+      en: "Three physical design studios as independent tracks: Track 01 Guangzhou West Station railway renewal (24 nodes), Track 02 Tianhe car-free intergenerational community (21.7–65.3 m² modular units), and Track 03 2025 BEng thesis coupling SWMM storm modeling with 5.01 km² Baiyun Hub renewal.",
+      zh: "三套按空间尺度拆分的实体设计：板块 01 广州西站废弃铁路 24 节点更新；板块 02 天河轻钢模块化代际未来社区；板块 03 2025 本科毕业设计——以 SWMM 暴雨径流模型耦合广州白云站片区 5.01 km² 城市更新。",
     },
-    methods: "ArcGIS Evaluation · Rhino · AutoCAD · Photoshop · Modular Light-Steel",
+    methods: "SWMM Hydrological Modelling · ArcGIS · Rhino · AutoCAD · Light-Steel",
     coverImage: "/images/projects/urban-community.png",
     coverAlt: {
       en: "Sectional perspective cutaway axonometric of Tianhe intergenerational residential community",
