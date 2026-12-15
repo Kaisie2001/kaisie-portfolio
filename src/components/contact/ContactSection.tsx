@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CONTACT_LINKS } from "@/lib/contactLinks";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { GlassMarble } from "./GlassMarble";
 
 type SubmitState =
   | { status: "idle" }
@@ -123,7 +124,7 @@ export function ContactSection({ embedded = false }: { embedded?: boolean }) {
     >
       <div
         className={`mx-auto max-w-5xl px-6 ${
-          embedded ? "py-14 sm:py-24" : "py-16 sm:py-24"
+          embedded ? "pt-14 sm:pt-24" : "pt-16 sm:pt-24"
         }`}
       >
         <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
@@ -318,6 +319,7 @@ export function ContactSection({ embedded = false }: { embedded?: boolean }) {
             </form>
           </ScrollReveal>
         </div>
+        <GlassMarble zh={zh} />
       </div>
     </section>
   );
