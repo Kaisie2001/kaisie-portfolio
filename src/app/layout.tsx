@@ -22,6 +22,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kxin.dev"),
   title: {
     default:
       "Cassy Wu (Kaixin Wu) — Smart City, Spatial Intelligence & AI Solutions",
@@ -29,6 +30,29 @@ export const metadata: Metadata = {
   },
   description:
     "Cassy Wu (Kaixin Wu) — Turning urban planning, spatial data modeling, smart city systems, and AI prototyping into testable real-world solutions.",
+  openGraph: {
+    type: "website",
+    url: "https://kxin.dev",
+    siteName: "Cassy Wu Portfolio",
+    title: "Cassy Wu (Kaixin Wu) — Smart City, Spatial Intelligence & AI Solutions",
+    description:
+      "Smart City · Spatial Intelligence · AI & Interactive Prototyping — turning complex urban challenges into testable tools.",
+    images: [
+      {
+        url: "/images/og-cover.png",
+        width: 1200,
+        height: 630,
+        alt: "Cassy Wu Portfolio — Smart City, Spatial Intelligence & AI Prototyping",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cassy Wu (Kaixin Wu) — Smart City, Spatial Intelligence & AI Solutions",
+    description:
+      "Smart City · Spatial Intelligence · AI & Interactive Prototyping — turning complex urban challenges into testable tools.",
+    images: ["/images/og-cover.png"],
+  },
 };
 
 export const viewport: Viewport = {
