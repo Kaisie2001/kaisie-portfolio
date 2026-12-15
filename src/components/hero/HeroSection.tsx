@@ -49,17 +49,14 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     src: '/images/hero/shutter-chalk.jpg',
     objectPosition: 'center center',
     tag: {
-      en: '01 · STREET CHALK HUNT',
-      zh: '01 · 街头寻字',
+      en: '01 · CENTRAL & SHEUNG WAN',
+      zh: '01 · 街头粉笔字',
     },
     title: {
-      en: 'Hunting sidewalk chalk poems in Central & Sheung Wan.',
-      zh: '去中环和上环的石板路上“集邮”粉笔字。',
+      en: 'Collecting sidewalk chalk words around Central & Sheung Wan.',
+      zh: '在中环和上环的街角收集地砖上的粉笔字。',
     },
-    story: {
-      en: 'Wandering through old lanes on weekends just to spot tiny notes written on the pavement.',
-      zh: '周末沿街溜达的时候，专门低头找藏在地砖上的粉笔字小诗。',
-    },
+    story: { en: '', zh: '' },
   },
   {
     id: 'gallery-gaze',
@@ -68,17 +65,14 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     src: '/images/hero/shutter-exhibition.jpg',
     objectPosition: 'center center',
     tag: {
-      en: '02 · EXHIBITION',
+      en: '02 · WEST KOWLOON',
       zh: '02 · 看展',
     },
     title: {
-      en: 'Watching a lit horizon from inside a dark gallery.',
-      zh: '在暗室展厅里，跟着一群人一起对着发亮的海平线发呆。',
+      en: 'At the Ryuichi Sakamoto sound-and-light exhibition in West Kowloon.',
+      zh: '在西九龙看坂本龙一的装置展。',
     },
-    story: {
-      en: 'Ducking into quiet exhibitions whenever something catches my eye.',
-      zh: '有意思的展览开出来就会去逛逛，待在安静的空间里看光线和人影。',
-    },
+    story: { en: '', zh: '' },
   },
   {
     id: 'bouldering',
@@ -92,12 +86,9 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     },
     title: {
       en: 'Trying a new route up the climbing wall.',
-      zh: '在抱石馆挑一条新线往上爬。',
+      zh: '在攀岩馆攀岩。',
     },
-    story: {
-      en: 'Reaching for holds, falling off plenty of times, and figuring out the next move one try at a time.',
-      zh: '找支点、伸手够下一个岩点、掉下来再换个角度重试，还挺上头的。',
-    },
+    story: { en: '', zh: '' },
   },
   {
     id: 'studio-drums',
@@ -106,17 +97,14 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     src: '/videos/hero/shutter-drums.mp4',
     objectPosition: 'center center',
     tag: {
-      en: '04 · DRUMS LIVE',
+      en: '04 · DRUMS',
       zh: '04 · 打架子鼓',
     },
     title: {
-      en: 'Playing along to rock beats on a drum kit.',
-      zh: '在琴房敲一段喜欢的摇滚鼓点。',
+      en: 'Playing drums at the practice room.',
+      zh: '在琴房打架子鼓。',
     },
-    story: {
-      en: 'Picked up drums, kalimba, and flute for fun—nothing beats a crisp fill after a long week.',
-      zh: '平时自己摸索着学了架子鼓、拇指琴和吹笛子，有空就去敲两下过过瘾。',
-    },
+    story: { en: '', zh: '' },
   },
   {
     id: 'everyday-dog',
@@ -125,17 +113,14 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     src: '/images/hero/shutter-dog.jpg',
     objectPosition: 'center 25%',
     tag: {
-      en: '05 · PUPPY TIME',
-      zh: '05 · 小狗时刻',
+      en: '05 · DOG',
+      zh: '05 · 小狗',
     },
     title: {
-      en: 'Hanging out with this fluffy cloud on the couch.',
-      zh: '在家抱着这团白色毛茸茸。',
+      en: 'Hanging out at home with my dog.',
+      zh: '在家陪我的小狗。',
     },
-    story: {
-      en: 'Huge dog and cat person—pretty much my favorite way to spend a slow afternoon.',
-      zh: '超级喜欢小猫小狗，周末抱着它待在沙发上发呆就很开心。',
-    },
+    story: { en: '', zh: '' },
   },
 ];
 
@@ -508,7 +493,9 @@ export function HeroSection({
                 <div key={currentFrame.id} className={styles.storyFade}>
                   <p className={styles.storyEyebrow}>{currentFrame.tag[lang]}</p>
                   <p className={styles.storyTitle}>{currentFrame.title[lang]}</p>
-                  <p className={styles.storyBody}>{currentFrame.story[lang]}</p>
+                  {currentFrame.story[lang] ? (
+                    <p className={styles.storyBody}>{currentFrame.story[lang]}</p>
+                  ) : null}
                 </div>
               </div>
             ) : null}
