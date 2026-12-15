@@ -371,21 +371,16 @@ export function HeroSection({
                 <div className={styles.shutterFlash} aria-hidden="true" />
               </div>
 
-              {/* Minimal Mechanical Shutter Bar + Subdued Frame Dots */}
+              {/* Compact Mechanical Shutter Trigger + Subdued Frame Dots */}
               <div className={styles.shutterDeck}>
                 <button
                   type="button"
                   onClick={() => triggerShutter()}
                   className={styles.shutterButton}
+                  aria-label={zh ? '按下快门切换画面' : 'Press camera shutter'}
+                  title={zh ? '按下快门' : 'Shutter'}
                 >
                   <span className={styles.shutterRedCore} aria-hidden="true" />
-                  <span className={styles.shutterBtnText}>
-                    {zh ? '咔嚓 · 下一张' : 'Shutter'}
-                  </span>
-                  <span className={styles.shutterCounter}>
-                    {currentFrame.index}/05
-                    {currentFrame.kind === 'video' ? ' LIVE' : ''}
-                  </span>
                 </button>
 
                 <div
