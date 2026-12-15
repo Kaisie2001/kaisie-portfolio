@@ -257,12 +257,10 @@
   color: #f5f3ef;
 }
 .storyCard {
-  max-width: 700px;
-  padding: 18px 20px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background: rgba(255, 255, 255, 0.025);
-  min-height: 148px;
+  max-width: 680px;
+  padding: 4px 0 4px 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  margin-top: 6px;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity .5s .2s, transform .5s .2s;
@@ -343,7 +341,6 @@
   .line:nth-child(3) { margin-top: 14px; }
   .positioningWrap { margin-bottom: 18px; }
   .positioningText { font-size: 15.5px; }
-  .storyCard { min-height: 132px; padding: 15px 18px; }
   .editorial { padding-top: 8px; }
 }
 @media (min-width: 701px) and (max-width: 1100px) {
@@ -367,7 +364,6 @@
   .title { font-size: clamp(26px, 7.6vw, 49px); margin-bottom: 18px; }
   .line:nth-child(3) { margin-top: 12px; }
   .positioningText { font-size: 14.5px; }
-  .storyCard { min-height: 0; padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .positioningWrap, .storyCard, .connectBar, .storyFade, .lensMediaImg {

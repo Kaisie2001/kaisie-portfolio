@@ -443,14 +443,16 @@ export function HeroSection({
               </p>
             </div>
 
-            {/* Shutter-Synchronized Personal Narrative (zero resume jargon) */}
-            <div className={`${styles.storyCard} ${complete ? styles.visible : ''}`}>
-              <div key={currentFrame.id} className={styles.storyFade}>
-                <p className={styles.storyEyebrow}>{currentFrame.tag[lang]}</p>
-                <p className={styles.storyTitle}>{currentFrame.title[lang]}</p>
-                <p className={styles.storyBody}>{currentFrame.story[lang]}</p>
+            {/* Shutter-Synchronized Personal Narrative (only visible on snapped photo/video frames 01-05) */}
+            {currentFrame.kind !== 'lineart' ? (
+              <div className={`${styles.storyCard} ${complete ? styles.visible : ''}`}>
+                <div key={currentFrame.id} className={styles.storyFade}>
+                  <p className={styles.storyEyebrow}>{currentFrame.tag[lang]}</p>
+                  <p className={styles.storyTitle}>{currentFrame.title[lang]}</p>
+                  <p className={styles.storyBody}>{currentFrame.story[lang]}</p>
+                </div>
               </div>
-            </div>
+            ) : null}
 
             {/* Clean Connect Footer Strip */}
             <div className={`${styles.connectBar} ${complete ? styles.visible : ''}`}>
