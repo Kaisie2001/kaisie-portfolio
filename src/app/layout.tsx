@@ -4,6 +4,7 @@ import { Providers } from "@/components/Providers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { VisitCounter } from "@/components/contact/VisitCounter";
+import { globeEnabled } from "@/lib/globeStore";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -72,7 +73,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-dvh max-h-dvh flex-col overflow-hidden bg-[#f7f6f3] font-sans text-stone-800">
         <Providers>
-          {process.env.VERCEL_ENV === "production" && process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN && <VisitCounter />}
+          {globeEnabled && <VisitCounter />}
           <SiteHeader />
           <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             {children}

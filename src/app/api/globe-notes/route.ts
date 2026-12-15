@@ -1,3 +1,4 @@
+import { globeData } from "@/lib/globeStore";
 import { visitPoint } from "@/lib/visitPoint";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { NextRequest, NextResponse } from "next/server";
@@ -5,30 +6,11 @@ import { NextRequest, NextResponse } from "next/server";
 const local = process.env.NODE_ENV === "development";
 const directory = ".next/cache";
 const path = directory + "/globe-notes.jsonl";
-const key = "kxin:globe-notes:v1";
-
-async function store(command: string[]) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token || process.env.VERCEL_ENV !== "production") throw new Error();
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify(command),
-    cache: "no-store",
-    signal: AbortSignal.timeout(4000),
-  });
-  if (!response.ok) throw new Error();
-  const data = await response.json();
-  if (data.error || data.result == null) throw new Error();
-  return data.result;
-}
-
-async function recent(): Promise<string[]> {
-  if (!local) return store(["LRANGE", key, "0", "49"]);
+async function recent() {
+  if (!local) return (await globeData("notes")).slice(0, 50);
   try {
     const rows = await readFile(path, "utf8");
-    return rows.split("\n").filter(Boolean).slice(-50).reverse();
+    return rows.split("\n").filter(Boolean).slice(-50).reverse().map(row => JSON.parse(row));
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
     throw error;
@@ -37,7 +19,7 @@ async function recent(): Promise<string[]> {
 
 export async function GET() {
   try {
-    return Response.json((await recent()).map(row => JSON.parse(row)), {
+    return Response.json(await recent(), {
       headers: { "Cache-Control": "no-store" },
     });
   } catch {
@@ -57,7 +39,7 @@ export async function POST(req: NextRequest) {
       await mkdir(directory, {recursive: true});
       await appendFile(path, JSON.stringify(note) + "\n");
     } else {
-      await store(["LPUSH", key, JSON.stringify(note)]);
+      await globeData("notes", notes => { notes.unshift(note); });
     }
     const response = NextResponse.json(note, {status: 201});
     if (!local) response.cookies.set("globe-cooldown", "1", {
