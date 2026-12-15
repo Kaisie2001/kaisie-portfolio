@@ -168,7 +168,7 @@ export function ResumeView({
                 ))}
               </div>
 
-              <dl className="mt-5 grid gap-3 border-t border-white/10 pt-4 text-xs sm:grid-cols-2">
+              <dl className="mt-5 space-y-3.5 border-t border-white/10 pt-4 text-xs">
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-stone-400">
                     {zh ? "邮箱" : "Email"}
@@ -186,8 +186,13 @@ export function ResumeView({
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-stone-400">
                     {zh ? "电话" : "Phone"}
                   </dt>
-                  <dd className="mt-1 text-stone-200">
-                    {CONTACT_LINKS.phone}
+                  <dd className="mt-1">
+                    <a
+                      href={`tel:${CONTACT_LINKS.phone.replace(/\s+/g, "")}`}
+                      className="text-stone-200 transition hover:text-[#f23838]"
+                    >
+                      {CONTACT_LINKS.phone}
+                    </a>
                   </dd>
                 </div>
               </dl>
