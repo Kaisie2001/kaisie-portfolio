@@ -226,9 +226,29 @@ export function ResumeView({
           </h2>
           <div className="mt-5 max-w-3xl space-y-4 text-[15px] leading-relaxed text-[#c8c4bc] sm:text-base">
             <p>
-              {zh
-                ? "我在内地长大，本科在广州读了五年书，后来来到香港念研究生，开启了全新的城市和生活体验。工作与学习之外，我的日常很有活力：喜欢打羽毛球、唱歌和听摇滚乐，最爱的歌手一直是戴佩妮；业余还学会了架子鼓、拇指琴和吹笛子！超级喜欢猫和狗，平时也会看不少小说和人文社科类的书，一直保持好奇心。"
-                : "Originally from Mainland China, I spent five years in Guangzhou for my undergrad before moving to Hong Kong for graduate school! Outside of work and study, I keep life upbeat and hands-on: playing badminton, singing along to rock music (Penny Tai has always been my favorite!), and picking up the drums, kalimba, and flute. I also love spending time with cats and dogs and reading novels and humanities books whenever something catches my curiosity."}
+              {zh ? (
+                <>
+                  我在内地长大，本科在广州读了五年书，后来来到香港念研究生，开启了全新的城市和生活体验。工作与学习之外，我的日常很有活力：喜欢
+                  <Link
+                    href="/photography"
+                    className="text-[#f5f3ef] underline decoration-white/25 underline-offset-4 transition hover:text-[#f23838] hover:decoration-[#f23838]"
+                  >
+                    摄影
+                  </Link>
+                  、打羽毛球、唱歌和听摇滚乐，最爱的歌手是戴佩妮；业余还学会了架子鼓、拇指琴和吹笛子！超级喜欢猫和狗，平时也会看不少小说和人文社科类的书，一直保持好奇心。
+                </>
+              ) : (
+                <>
+                  Originally from Mainland China, I spent five years in Guangzhou for my undergrad before moving to Hong Kong for graduate school! Outside of work and study, I keep life upbeat and hands-on:{" "}
+                  <Link
+                    href="/photography"
+                    className="text-[#f5f3ef] underline decoration-white/25 underline-offset-4 transition hover:text-[#f23838] hover:decoration-[#f23838]"
+                  >
+                    taking photos
+                  </Link>
+                  , playing badminton, singing along to rock music (Penny Tai is my favorite!), and picking up the drums, kalimba, and flute. I also love spending time with cats and dogs and reading novels and humanities books whenever something catches my curiosity.
+                </>
+              )}
             </p>
             <p className="border-l-2 border-[#f23838]/80 pl-4 text-[#e2dfd7]">
               {zh ? (
