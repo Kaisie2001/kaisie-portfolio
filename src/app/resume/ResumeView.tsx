@@ -213,31 +213,45 @@ export function ResumeView({
           <h2 className="mt-2 font-display text-2xl font-normal tracking-tight text-[#f5f3ef] sm:text-3xl">
             {zh ? "关于生活里的我" : "A Bit About Me"}
           </h2>
-          <div className="mt-5 max-w-3xl space-y-4 text-[15px] leading-relaxed text-[#c8c4bc] sm:text-base">
-            <p>
-              {zh
-                ? "我在内地长大，本科在广州读了五年书，后来来到香港念研究生，开启了全新的城市和生活体验。工作与学习之外，我的日常很有活力：喜欢打羽毛球、唱歌和听摇滚乐，最爱的歌手一直是戴佩妮；业余还学会了架子鼓、拇指琴和吹笛子！超级喜欢猫和狗，平时也会看不少小说和人文社科类的书，一直保持好奇心。"
-                : "Originally from Mainland China, I spent five years in Guangzhou for my undergrad before moving to Hong Kong for graduate school! Outside of work and study, I keep life upbeat and hands-on: playing badminton, singing along to rock music (Penny Tai has always been my favorite!), and picking up the drums, kalimba, and flute. I also love spending time with cats and dogs and reading novels and humanities books whenever something catches my curiosity."}
-            </p>
-            <p className="border-l-2 border-[#f23838]/80 pl-4 text-[#e2dfd7]">
-              {zh ? (
-                <>
-                  关于面对学习、工作和生活的态度，我很喜欢的一句话是：
-                  <span className="font-medium text-white">
-                    “It&apos;s not hard, it&apos;s just new.”
-                  </span>{" "}
-                  不管是来到一座新城市、接手一个从没做过的产品挑战，还是从零拿起一件乐器，我都习惯把它当成好玩的新事物，先冲去试试看、边做边学会！
-                </>
-              ) : (
-                <>
-                  Across study, work, and everyday life, one line I love living by is:{" "}
-                  <span className="font-medium text-white">
-                    &ldquo;It&apos;s not hard, it&apos;s just new.&rdquo;
-                  </span>{" "}
-                  Whether jumping into a new city, tackling an unfamiliar product challenge, or picking up a brand-new instrument, I prefer meeting new things with excitement rather than hesitation.
-                </>
-              )}
-            </p>
+          <div className="mt-5 grid gap-8 md:grid-cols-[1fr_235px] md:items-center">
+            <div className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-[#c8c4bc] sm:text-base">
+              <p>
+                {zh
+                  ? "我在内地长大，本科在广州读了五年书，后来来到香港念研究生，开启了全新的城市和生活体验。工作与学习之外，我的日常很有活力：喜欢打羽毛球、唱歌和听摇滚乐，最爱的歌手一直是戴佩妮；业余还学会了架子鼓、拇指琴和吹笛子！超级喜欢猫和狗，平时也会看不少小说和人文社科类的书，一直保持好奇心。"
+                  : "Originally from Mainland China, I spent five years in Guangzhou for my undergrad before moving to Hong Kong for graduate school! Outside of work and study, I keep life upbeat and hands-on: playing badminton, singing along to rock music (Penny Tai has always been my favorite!), and picking up the drums, kalimba, and flute. I also love spending time with cats and dogs and reading novels and humanities books whenever something catches my curiosity."}
+              </p>
+              <p className="border-l-2 border-[#f23838]/80 pl-4 text-[#e2dfd7]">
+                {zh ? (
+                  <>
+                    关于面对学习、工作和生活的态度，我很喜欢的一句话是：
+                    <span className="font-medium text-white">
+                      “It&apos;s not hard, it&apos;s just new.”
+                    </span>{" "}
+                    不管是来到一座新城市、接手一个从没做过的产品挑战，还是从零拿起一件乐器，我都习惯把它当成好玩的新事物，先冲去试试看、边做边学会！
+                  </>
+                ) : (
+                  <>
+                    Across study, work, and everyday life, one line I love living by is:{" "}
+                    <span className="font-medium text-white">
+                      &ldquo;It&apos;s not hard, it&apos;s just new.&rdquo;
+                    </span>{" "}
+                    Whether jumping into a new city, tackling an unfamiliar product challenge, or picking up a brand-new instrument, I prefer meeting new things with excitement rather than hesitation.
+                  </>
+                )}
+              </p>
+            </div>
+
+            <div className="mx-auto w-full max-w-[235px] overflow-hidden rounded-xl border border-white/10 bg-[#0d0e0d]">
+              <img
+                src="/images/hero/cassy-fishing.jpg"
+                alt={
+                  zh
+                    ? "Cassy Wu 在阳光海风中开心出海的生活照"
+                    : "Cassy Wu smiling outdoors at sea on a bright sunny day"
+                }
+                className="aspect-[4/5] w-full object-cover object-top"
+              />
+            </div>
           </div>
           </section>
         </ScrollReveal>
