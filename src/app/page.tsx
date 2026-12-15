@@ -4,13 +4,13 @@ import { OpticalExperience } from "@/components/optical/OpticalExperience";
 export const metadata: Metadata = {
   title: "Cassy Wu — Smart City, Spatial Intelligence & AI Solutions",
   description:
-    "A curated archive of what Cassy Wu has researched, designed, and built — spanning AI product prototypes, interactive web tools, data analytics, and design work.",
+    "Cassy Wu's portfolio of past work from study and internships, including AI prototypes, interactive web tools, data research, and design projects.",
   openGraph: {
     type: "website",
     url: "https://kxin.dev",
     title: "Cassy Wu — Portfolio",
     description:
-      "A curated archive of what I've researched, designed, and built — spanning AI product prototypes, interactive web tools, data analytics, and design work.",
+      "My portfolio of past work from study and internships, including AI prototypes, interactive web tools, data research, and design projects.",
     images: [
       {
         url: "/images/og-cover.png",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cassy Wu — Portfolio",
     description:
-      "A curated archive of what I've researched, designed, and built — spanning AI product prototypes, interactive web tools, data analytics, and design work.",
+      "My portfolio of past work from study and internships, including AI prototypes, interactive web tools, data research, and design projects.",
     images: ["/images/og-cover.png"],
   },
 };
