@@ -900,7 +900,13 @@ export function StoryMapTemplate({ content }: { content: StoryMapContent }) {
               </h2>
             </div>
 
-            <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)]">
+            <div
+              className={
+                displayedConclusion.media
+                  ? "mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)]"
+                  : "mt-10 max-w-4xl"
+              }
+            >
               {displayedConclusion.media ? (
                 <figure className="overflow-hidden rounded-xl border border-white/15 bg-[#0a0b0c] p-3">
                   <div

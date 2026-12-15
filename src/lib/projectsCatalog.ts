@@ -200,14 +200,14 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       zh: "香港大学空间计量与交通分析精选",
     },
     title: {
-      en: "Cross-Border GBA Transit Coupling & HK Rental Spatial Mismatch",
-      zh: "深港跨境轨交巴士耦合优化与香港租金空间错配建模",
+      en: "Northern Metropolis Jobs–Housing Analytics & HK Rental Spatial Mismatch",
+      zh: "北部都会区职住平衡建模与香港租金溢价错配研究",
     },
     objective: {
-      en: "Two Hong Kong/GBA quantitative investigations: (1) network betweenness centrality & 300m isochrone coupling across Huanggang, Liantang, and Shenzhen Bay ports; (2) Gradient Boosting (R²=0.818) + MGWR (R²=0.910) isolating 31.29% high-premium/low-income housing mismatch hotspots.",
-      zh: "两项立足香港与大湾区的空间定量研究：（1）评估皇岗、莲塘与深圳湾口岸 300m 等时圈及网络介数中心性，识别跨境“交通洼地”；（2）以 Gradient Boosting（R²=0.818）与 MGWR（R²=0.910）定位香港 31.29% 高溢价低收入空间错配热点。",
+      en: "Two HKU MSc empirical spatial studies: (1) URBA6008 250 m grid GWR jobs-housing modeling & Hung Shui Kiu 2033 employment forecasts (+15–20%) evolving from SZ–HK transit coupling; (2) Independent ML (R² = 0.818) + MGWR (R² = 0.910) isolating 31.29% HK rental-income mismatch hotspots.",
+      zh: "两项立足香港与大湾区的定量空间研究：（1）由深港跨境交通耦合深化至北部都会区 250m 网格 GWR 职住建模与洪水桥 2033 就业预测（+15–20%）；（2）独立完成 Gradient Boosting（R²=0.818）与 MGWR（R²=0.910）识别香港 31.29% 高溢价低收入错配热点。",
     },
-    methods: "MGWR · Gradient Boosting · Bivariate Moran's I · Betweenness Centrality · NetworkX",
+    methods: "GWR · MGWR · Gradient Boosting · Bivariate Moran's I · 250m/500m Grids · ATS/ICT",
     coverImage: "/images/projects/szhk-commuting.png",
     coverAlt: {
       en: "Shenzhen and Hong Kong cross-border public transport network betweenness centrality map",
