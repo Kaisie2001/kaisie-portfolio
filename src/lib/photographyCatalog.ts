@@ -1,4 +1,4 @@
-export type PhotoCity = "hk" | "beijing" | "shanghai" | "qinhuangdao" | "tainan";
+export type PhotoCity = "hk" | "beijing" | "shanghai" | "qinhuangdao" | "taiwan";
 
 export interface PhotoEntry {
   id: string;
@@ -21,9 +21,9 @@ export const PHOTO_CITIES: readonly {
   { id: "all", en: "All", zh: "全部" },
   { id: "hk", en: "Hong Kong", zh: "香港" },
   { id: "qinhuangdao", en: "Qinhuangdao", zh: "秦皇岛" },
+  { id: "taiwan", en: "Taiwan", zh: "台湾" },
   { id: "beijing", en: "Beijing", zh: "北京" },
   { id: "shanghai", en: "Shanghai", zh: "上海" },
-  { id: "tainan", en: "Tainan", zh: "台南" },
 ];
 
 export const PHOTOGRAPHY_COLLECTION: readonly PhotoEntry[] = [
@@ -81,13 +81,61 @@ export const PHOTOGRAPHY_COLLECTION: readonly PhotoEntry[] = [
     featured: true,
   },
   {
-    id: "tainan-1",
-    src: "/images/photography/img_1896.webp",
-    city: "tainan",
-    location: { en: "Tainan", zh: "台南" },
-    width: 1350,
-    height: 1800,
+    id: "taiwan-6",
+    src: "/images/photography/taiwan-6.webp",
+    city: "taiwan",
+    location: { en: "Taiwan", zh: "台湾" },
+    width: 768,
+    height: 1024,
     featured: true,
+  },
+  {
+    id: "taiwan-7",
+    src: "/images/photography/taiwan-7.webp",
+    city: "taiwan",
+    location: { en: "Taiwan", zh: "台湾" },
+    width: 768,
+    height: 1024,
+  },
+  {
+    id: "taiwan-5",
+    src: "/images/photography/taiwan-5.webp",
+    city: "taiwan",
+    location: { en: "Taiwan", zh: "台湾" },
+    width: 768,
+    height: 1024,
+  },
+  {
+    id: "taiwan-3",
+    src: "/images/photography/taiwan-3.webp",
+    city: "taiwan",
+    location: { en: "Taiwan", zh: "台湾" },
+    width: 768,
+    height: 1024,
+  },
+  {
+    id: "taiwan-2",
+    src: "/images/photography/taiwan-2.webp",
+    city: "taiwan",
+    location: { en: "Taiwan", zh: "台湾" },
+    width: 768,
+    height: 1024,
+  },
+  {
+    id: "taiwan-4",
+    src: "/images/photography/taiwan-4.webp",
+    city: "taiwan",
+    location: { en: "Taiwan", zh: "台湾" },
+    width: 768,
+    height: 1024,
+  },
+  {
+    id: "taiwan-1",
+    src: "/images/photography/taiwan-1.webp",
+    city: "taiwan",
+    location: { en: "Taiwan", zh: "台湾" },
+    width: 768,
+    height: 1024,
   },
   {
     id: "hk-2",

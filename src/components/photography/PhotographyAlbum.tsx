@@ -50,7 +50,7 @@ export function PhotographyAlbum() {
       beijing: 0,
       shanghai: 0,
       qinhuangdao: 0,
-      tainan: 0,
+      taiwan: 0,
     };
     for (const item of PHOTOGRAPHY_COLLECTION) {
       counts[item.city] += 1;
