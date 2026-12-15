@@ -6,13 +6,14 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { dispatchSplashReplay } from "@/components/SplashIntro";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-type NavId = "home" | "work" | "resume" | "contact";
+type NavId = "home" | "work" | "resume" | "photos" | "contact";
 
 const mainNav = [
-  { id: "home" as const, href: "/", label: "About" },
-  { id: "resume" as const, href: "/resume", label: "Resume" },
-  { id: "work" as const, href: "/#gallery", label: "Projects" },
-  { id: "contact" as const, href: "/contact", label: "Contact" },
+  { id: "home" as const, href: "/", label: "About", zh: "关于我" },
+  { id: "resume" as const, href: "/resume", label: "Resume", zh: "履历" },
+  { id: "work" as const, href: "/#gallery", label: "Projects", zh: "项目" },
+  { id: "photos" as const, href: "/photography", label: "Photos", zh: "摄影" },
+  { id: "contact" as const, href: "/contact", label: "Contact", zh: "联系" },
 ];
 
 function navLinkClass(active: boolean, dark: boolean) {
@@ -34,6 +35,7 @@ export function SiteHeader() {
   const isDark =
     pathname.startsWith("/work") ||
     pathname.startsWith("/projects") ||
+    pathname.startsWith("/photography") ||
     pathname === "/resume" ||
     pathname === "/contact";
 
@@ -51,13 +53,15 @@ export function SiteHeader() {
   const navActive: NavId =
     pathname === "/resume"
       ? "resume"
-      : pathname === "/contact"
-        ? "contact"
-        : pathname.startsWith("/work") || pathname.startsWith("/projects") || pathname.startsWith("/lab")
-          ? "work"
-          : pathname === "/"
-            ? hashSlide
-            : "home";
+      : pathname.startsWith("/photography")
+        ? "photos"
+        : pathname === "/contact"
+          ? "contact"
+          : pathname.startsWith("/work") || pathname.startsWith("/projects") || pathname.startsWith("/lab")
+            ? "work"
+            : pathname === "/"
+              ? hashSlide
+              : "home";
   const slideIdx =
     navActive === "resume" ? 1 : navActive === "work" ? 2 : navActive === "contact" ? 3 : 0;
   const progressPct = ((slideIdx + 1) / 4) * 100;
@@ -75,7 +79,7 @@ export function SiteHeader() {
   };
 
   const onDeckNavClick = (id: NavId) => (e: MouseEvent<HTMLAnchorElement>) => {
-    if (pathname !== "/") return;
+    if (pathname !== "/" || id === "photos") return;
     e.preventDefault();
     window.location.hash = id;
   };
@@ -145,7 +149,7 @@ export function SiteHeader() {
                     isDark,
                   )}
                 >
-                  {item.label}
+                  {lang === "zh" ? item.zh : item.label}
                 </Link>
               </span>
             ))}

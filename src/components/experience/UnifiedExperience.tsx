@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ResumeView } from "@/app/resume/ResumeView";
 import { WorkGallerySection } from "@/components/gallery/WorkGallerySection";
 import { workGalleryProjects } from "@/components/gallery/workGalleryProjects";
+import { PhotographyStrip } from "@/components/photography/PhotographyStrip";
 import { ContactSection } from "@/components/contact/ContactSection";
 import type { Lang } from "@/lib/portfolioCopy";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -254,6 +256,19 @@ export function UnifiedExperience({
                     /
                   </span>
                 ) : null}
+                {item.id === "contact" ? (
+                  <>
+                    <Link
+                      href="/photography"
+                      className="cursor-pointer text-stone-400 transition hover:text-[#f5f3ef]"
+                    >
+                      {zh ? "摄影" : "Photos"}
+                    </Link>
+                    <span className="text-stone-700" aria-hidden>
+                      /
+                    </span>
+                  </>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => scrollToSection(item.id)}
@@ -337,7 +352,7 @@ export function UnifiedExperience({
           <span className={styles.bridgeRule} />
         </div>
 
-        {/* 3. Projects / Selected Works */}
+        {/* 3. Projects / Selected Works + Compact Photography Strip */}
         <div className={styles.sectionBand} data-band-visible={visibleBands.gallery}>
           <WorkGallerySection
             embedded
@@ -347,6 +362,7 @@ export function UnifiedExperience({
             projects={projects}
             heading={zh ? "精选作品" : "Selected Works"}
           />
+          <PhotographyStrip lang={lang} />
         </div>
 
         {/* Gradient transition bridge -> 04 Contact */}

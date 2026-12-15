@@ -305,6 +305,9 @@ export function HeroSection({
                 {zh ? '项目' : 'Projects'}
               </Link>
             )}
+            <Link href="/photography" className={styles.navAction}>
+              {zh ? '摄影' : 'Photos'}
+            </Link>
             {onExploreContact ? (
               <button type="button" onClick={onExploreContact} className={styles.navAction}>
                 {zh ? '联系' : 'Contact'}
