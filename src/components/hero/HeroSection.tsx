@@ -6,7 +6,6 @@ import { LineArtPortrait } from './LineArtPortrait';
 import { TranslationLens } from './TranslationLens';
 import { KineticText } from './KineticText';
 import { HeroActivity } from './HeroActivity';
-import { SocialIcons } from '@/components/SocialIcons';
 
 const lines = ['CURIOUS', 'ACROSS DISCIPLINES.', 'FOCUSED ON', 'REAL PROBLEMS.'];
 const seenKey = 'cassy-hero-v1-read';
@@ -516,38 +515,6 @@ export function HeroSection({
               </div>
             ) : null}
 
-            {/* Clean Connect Footer Strip */}
-            <div className={`${styles.connectBar} ${complete ? styles.visible : ''}`}>
-              <div className={styles.connectLeft}>
-                <span className={styles.connectLabel}>{zh ? '找到我' : 'CONNECT'}</span>
-                <SocialIcons variant="dark" />
-              </div>
-              {onExploreResume ? (
-                <button
-                  type="button"
-                  onClick={onExploreResume}
-                  className={styles.nextSectionBtn}
-                  aria-label={zh ? '向下浏览履历与作品' : 'Scroll to Resume & Works'}
-                  title={zh ? '向下浏览' : 'Scroll down'}
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M8 3v10M8 13l-4-4M8 13l4-4"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
-              ) : null}
-            </div>
           </div>
         </div>
       </section>
