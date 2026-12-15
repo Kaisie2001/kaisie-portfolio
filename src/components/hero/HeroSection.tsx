@@ -482,8 +482,8 @@ export function HeroSection({
             <div className={`${styles.positioningWrap} ${complete ? styles.visible : ''}`}>
               <p className={styles.positioningText}>
                 {zh
-                  ? '城市系统 · 空间智能 · AI 与交互原型 —— 把复杂的城市与出行问题，做成可落地的空间分析与交互工具。'
-                  : 'Urban Systems · Spatial Intelligence · AI & Interactive Prototyping — turning messy city & mobility challenges into testable tools.'}
+                  ? '智慧城市 · 空间智能 · AI 与交互原型 —— 把复杂的城市议题，做成可落地的空间分析与交互工具。'
+                  : 'Smart City · Spatial Intelligence · AI & Interactive Prototyping — turning complex urban challenges into testable tools.'}
               </p>
             </div>
 

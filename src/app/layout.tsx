@@ -24,11 +24,11 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   title: {
     default:
-      "Cassy Wu (Kaixin Wu) — AI Solutions, Spatial Intelligence & Smart Mobility",
+      "Cassy Wu (Kaixin Wu) — Smart City, Spatial Intelligence & AI Solutions",
     template: "%s — Cassy Wu",
   },
   description:
-    "Cassy Wu (Kaixin Wu) — Turning urban planning, spatial data modeling, autonomous mobility rules, and AI prototyping into testable real-world solutions.",
+    "Cassy Wu (Kaixin Wu) — Turning urban planning, spatial data modeling, smart city systems, and AI prototyping into testable real-world solutions.",
 };
 
 export const viewport: Viewport = {

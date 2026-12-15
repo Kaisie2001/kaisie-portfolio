@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { OpticalExperience } from "@/components/optical/OpticalExperience";
 
 export const metadata: Metadata = {
-  title: "Cassy Wu — AI Solutions, Spatial Intelligence & Smart Mobility",
+  title: "Cassy Wu — Smart City, Spatial Intelligence & AI Solutions",
   description:
-    "Cassy Wu (Kaixin Wu) — Trained to design physical cities, wired to build digital solutions across spatial intelligence, smart city, autonomous mobility, and AI prototyping.",
+    "Cassy Wu (Kaixin Wu) — Trained to design physical cities, wired to build digital solutions across smart city systems, spatial intelligence, and AI prototyping.",
 };
 
 export const viewport: Viewport = { themeColor: "#050505" };
