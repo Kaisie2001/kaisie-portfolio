@@ -140,6 +140,44 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
   },
 ];
 
+const IRIS_BLADES = Array.from({ length: 10 }, (_, i) => i * 36);
+
+function playMechanicalShutter() {
+  try {
+    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const click = (offsetSec: number, gainPeak: number, freq: number) => {
+      const len = Math.floor(ctx.sampleRate * 0.032);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i += 1) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.0055));
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = freq;
+      filter.Q.value = 1.6;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(gainPeak, ctx.currentTime + offsetSec);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offsetSec + 0.03);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(ctx.currentTime + offsetSec);
+    };
+    click(0, 0.22, 2400);
+    click(0.135, 0.16, 1750);
+    setTimeout(() => {
+      void ctx.close().catch(() => {});
+    }, 350);
+  } catch {
+    /* Web Audio unavailable or blocked */
+  }
+}
+
 export function HeroSection({
   active = true,
   deferIntro = false,
@@ -162,9 +200,11 @@ export function HeroSection({
   const [lang, setLanguage] = useState<'en' | 'zh'>('en');
   const [revealed, setRevealed] = useState(letterCount);
   const [frameIndex, setFrameIndex] = useState(0);
+  const [shutterCount, setShutterCount] = useState(0);
   const [shutterActive, setShutterActive] = useState(false);
   const [videoMuted, setVideoMuted] = useState(true);
   const shutterTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const shutterResetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const videoRef = useRef<HTMLVideoElement>(null);
   const complete = revealed >= letterCount;
 
@@ -217,6 +257,7 @@ export function HeroSection({
   useEffect(() => {
     return () => {
       if (shutterTimer.current !== undefined) clearTimeout(shutterTimer.current);
+      if (shutterResetTimer.current !== undefined) clearTimeout(shutterResetTimer.current);
     };
   }, []);
 
@@ -229,6 +270,11 @@ export function HeroSection({
 
   const triggerShutter = (targetIndex?: number) => {
     if (shutterTimer.current !== undefined) clearTimeout(shutterTimer.current);
+    if (shutterResetTimer.current !== undefined) clearTimeout(shutterResetTimer.current);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      playMechanicalShutter();
+    }
+    setShutterCount((c) => c + 1);
     setShutterActive(true);
     shutterTimer.current = setTimeout(() => {
       setFrameIndex((prev) =>
@@ -236,10 +282,10 @@ export function HeroSection({
           ? targetIndex
           : (prev + 1) % SHUTTER_FRAMES.length,
       );
-    }, 110);
-    setTimeout(() => {
+    }, 135);
+    shutterResetTimer.current = setTimeout(() => {
       setShutterActive(false);
-    }, 280);
+    }, 410);
   };
 
   const zh = lang === 'zh';
@@ -367,8 +413,29 @@ export function HeroSection({
                   </div>
                 ) : null}
 
-                {/* Mechanical aperture blades + darkroom flash overlay */}
-                <div className={styles.shutterFlash} aria-hidden="true" />
+                {/* Mechanical 10-blade aperture iris + exposure flash overlay */}
+                {shutterActive ? (
+                  <svg
+                    key={shutterCount}
+                    viewBox="0 0 200 200"
+                    className={styles.shutterIrisSvg}
+                    aria-hidden="true"
+                  >
+                    {IRIS_BLADES.map((deg) => (
+                      <g key={deg} transform={`rotate(${deg} 100 100)`}>
+                        <polygon
+                          points="215,74 82,88 148,182 218,138"
+                          className={styles.shutterBlade}
+                        />
+                      </g>
+                    ))}
+                  </svg>
+                ) : null}
+                <div
+                  key={`flash-${shutterCount}`}
+                  className={`${styles.shutterFlash} ${shutterActive ? styles.shutterFlashActive : ''}`}
+                  aria-hidden="true"
+                />
               </div>
 
               {/* Compact Mechanical Shutter Trigger + Subdued Frame Dots */}

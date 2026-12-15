@@ -128,28 +128,51 @@
   border-color: var(--red);
   background: rgba(242, 56, 56, 0.88);
 }
+.shutterIrisSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+}
+.shutterBlade {
+  fill: #0d0d0c;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.25;
+  transform-box: view-box;
+  transform-origin: 212px 75px;
+  animation: irisSnap 0.39s cubic-bezier(0.22, 0.68, 0.24, 1) forwards;
+}
 .shutterFlash {
   position: absolute;
   inset: 0;
   border-radius: 999px;
   pointer-events: none;
-  z-index: 10;
+  z-index: 13;
   opacity: 0;
-  background: radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(5,5,5,0.92) 72%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.2) 65%, transparent 100%);
 }
 .shutterSnapping {
-  transform: scale(0.975);
+  transform: scale(0.974);
 }
-.shutterSnapping .shutterFlash {
-  animation: shutterBlink 0.26s ease-out forwards;
+.shutterFlashActive {
+  animation: shutterBlink 0.39s ease-out forwards;
+}
+@keyframes irisSnap {
+  0% { transform: rotate(-68deg); }
+  34% { transform: rotate(0deg); }
+  44% { transform: rotate(0deg); }
+  100% { transform: rotate(-68deg); }
 }
 @keyframes shutterBlink {
   0% { opacity: 0; }
-  35% { opacity: 0.95; }
+  36% { opacity: 0; }
+  44% { opacity: 0.42; }
   100% { opacity: 0; }
 }
 @keyframes lensDevelop {
-  0% { opacity: 0.25; transform: scale(1.045); filter: brightness(1.18) contrast(0.92); }
+  0% { opacity: 0.4; transform: scale(1.045); filter: brightness(1.16) contrast(0.95); }
   100% { opacity: 1; transform: scale(1); filter: brightness(1) contrast(1); }
 }
 .shutterDeck {
