@@ -7,7 +7,11 @@ import {
   PHOTO_CITIES,
   PHOTOGRAPHY_COLLECTION,
   type PhotoCity,
+  type PhotoEntry,
 } from "@/lib/photographyCatalog";
+import styles from "./filmStrip.module.css";
+
+const FRAMES_PER_STRIP = 3;
 
 export function PhotographyAlbum() {
   const { lang } = useLanguage();
@@ -23,6 +27,21 @@ export function PhotographyAlbum() {
         : PHOTOGRAPHY_COLLECTION.filter((photo) => photo.city === selectedCity),
     [selectedCity]
   );
+
+  /** Split photos into classic 3-frame cut negative strips for contact-sheet layout */
+  const filmStrips = useMemo(() => {
+    const strips: { stripNumber: number; items: { photo: PhotoEntry; globalIndex: number }[] }[] = [];
+    for (let i = 0; i < visiblePhotos.length; i += FRAMES_PER_STRIP) {
+      strips.push({
+        stripNumber: Math.floor(i / FRAMES_PER_STRIP) + 1,
+        items: visiblePhotos.slice(i, i + FRAMES_PER_STRIP).map((photo, offset) => ({
+          photo,
+          globalIndex: i + offset,
+        })),
+      });
+    }
+    return strips;
+  }, [visiblePhotos]);
 
   const cityCounts = useMemo(() => {
     const counts: Record<"all" | PhotoCity, number> = {
@@ -98,7 +117,7 @@ export function PhotographyAlbum() {
               ← {zh ? "返回作品集" : "Back to Portfolio"}
             </Link>
             <h1 className="mt-4 font-display text-4xl font-normal tracking-tight text-[#f5f3ef] sm:text-5xl">
-              {zh ? "摄影相册" : "Photography"}
+              {zh ? "摄影作品" : "Photography"}
             </h1>
           </div>
 
@@ -138,47 +157,87 @@ export function PhotographyAlbum() {
           </div>
         </header>
 
-        {/* Natural Aspect Contact-Sheet Grid (Masonry columns) */}
+        {/* 35mm Film Contact-Sheet Strips */}
         <div
           onContextMenu={(e) => e.preventDefault()}
-          className="mt-10 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3"
+          className="mt-10 space-y-8"
         >
-          {visiblePhotos.map((photo, index) => (
-            <figure
-              key={photo.id}
-              className="group relative break-inside-avoid overflow-hidden rounded-lg border border-white/10 bg-[#0d0e0d]"
+          {filmStrips.map((strip) => (
+            <section
+              key={`${selectedCity}-strip-${strip.stripNumber}`}
+              aria-label={`Film strip ${strip.stripNumber}`}
+              className={styles.filmStrip}
             >
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(index)}
-                aria-label={`${photo.location[lang]} — ${index + 1}`}
-                className="block w-full cursor-zoom-in text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#f23838]"
-              >
-                <div className="relative overflow-hidden">
-                  <img
-                    src={photo.src}
-                    width={photo.width}
-                    height={photo.height}
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    alt={photo.location[lang]}
-                    className="block h-auto w-full select-none object-cover transition duration-500 ease-out group-hover:scale-[1.018]"
-                  />
-                </div>
-                <figcaption className="flex items-center justify-between px-3.5 py-2.5 font-mono text-[11px] tracking-[0.12em] text-stone-300">
-                  <span>{photo.location[lang]}</span>
-                  <span className="text-stone-600 transition group-hover:text-[#f23838]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </figcaption>
-              </button>
-            </figure>
+              <div className={styles.sprocketTrack} aria-hidden="true" />
+              <div className={styles.rebateBar} aria-hidden="true">
+                <span>
+                  ROLL {String(strip.stripNumber).padStart(2, "0")} · CASSY FILM 400
+                </span>
+                <span>35MM NEGATIVE CONTACT SHEET</span>
+              </div>
+
+              <div className="grid grid-cols-1 divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+                {strip.items.map(({ photo, globalIndex }) => (
+                  <figure key={photo.id} className={`${styles.frameCell} group`}>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(globalIndex)}
+                      aria-label={`${photo.location[lang]} — ${globalIndex + 1}`}
+                      className="flex w-full flex-1 cursor-zoom-in flex-col text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#f23838]"
+                    >
+                      <div className={styles.frameHeader}>
+                        <span>{String(globalIndex + 1).padStart(2, "0")}A</span>
+                        <span className="text-[9px] text-[#c88d4b]/65">▶</span>
+                      </div>
+
+                      <div className={styles.frameWindow}>
+                        <img
+                          src={photo.src}
+                          width={photo.width}
+                          height={photo.height}
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                          alt={photo.location[lang]}
+                          className="h-full w-full select-none object-contain transition duration-500 ease-out group-hover:scale-[1.025]"
+                        />
+                      </div>
+
+                      <figcaption className={styles.frameFooter}>
+                        <span>{photo.location[lang]}</span>
+                        <span className="text-[10px] text-stone-500 transition group-hover:text-[#f23838]">
+                          {String(globalIndex + 1).padStart(2, "0")}
+                        </span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                ))}
+
+                {/* Keep empty negative rebate slots dark if the last strip has < 3 frames */}
+                {strip.items.length < FRAMES_PER_STRIP
+                  ? Array.from({ length: FRAMES_PER_STRIP - strip.items.length }).map(
+                      (_, emptyIdx) => (
+                        <div
+                          key={`empty-${emptyIdx}`}
+                          aria-hidden="true"
+                          className="hidden bg-[#070706] md:block"
+                        />
+                      )
+                    )
+                  : null}
+              </div>
+
+              <div className={styles.rebateBarBottom} aria-hidden="true">
+                <span>SAFETY FILM · ARCHIVAL SHEET</span>
+                <span>KXIN.DEV</span>
+              </div>
+              <div className={styles.sprocketTrack} aria-hidden="true" />
+            </section>
           ))}
         </div>
       </div>
 
-      {/* Lightbox Overlay */}
+      {/* Film Lightbox Overlay */}
       {activePhoto && lightboxIndex !== null ? (
         <div
           role="dialog"
@@ -211,18 +270,20 @@ export function PhotographyAlbum() {
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[82vh] max-w-[90vw] flex-col items-center"
+            className="flex max-h-[84vh] max-w-[90vw] flex-col items-center"
           >
-            <img
-              src={activePhoto.src}
-              alt={activePhoto.location[lang]}
-              draggable={false}
-              onContextMenu={(e) => e.preventDefault()}
-              className="max-h-[76vh] w-auto max-w-full rounded-md object-contain shadow-2xl"
-            />
+            <div className={`${styles.filmStrip} p-2 sm:p-3`}>
+              <img
+                src={activePhoto.src}
+                alt={activePhoto.location[lang]}
+                draggable={false}
+                onContextMenu={(e) => e.preventDefault()}
+                className="max-h-[72vh] w-auto max-w-full rounded-[2px] object-contain"
+              />
+            </div>
             <div className="mt-4 flex items-center gap-3 font-mono text-xs tracking-[0.16em] text-stone-300">
-              <span className="text-[#f23838]">
-                {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
+              <span className="text-[#c88d4b]">
+                {String(lightboxIndex + 1).padStart(2, "0")}A /{" "}
                 {String(visiblePhotos.length).padStart(2, "0")}
               </span>
               <span className="text-stone-600">·</span>
