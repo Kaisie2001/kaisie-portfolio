@@ -30,16 +30,16 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     index: '00',
     kind: 'lineart',
     tag: {
-      en: 'LENS STANDBY · SKETCH SELF',
-      zh: '镜头待命 · 线稿素描',
+      en: 'STANDBY',
+      zh: '镜头待命',
     },
     title: {
-      en: 'Through the viewfinder: click to meet the person behind the work.',
-      zh: '穿过我的取景器：按一下快门，看看工作台之外真实的我。',
+      en: '',
+      zh: '',
     },
     story: {
-      en: 'Skip the resume buzzwords for a second. Each click on the shutter develops a real moment—how I walk through cities, stay curious outdoors, keep a beat, and unwind at home.',
-      zh: '这一屏先不写简历头衔。每按一次左侧红色快门，镜头都会定格一个真实切面：我在香港街头捡到的浪漫、看展的审美、岩壁上的冲劲、鼓点节奏，还有家里的小狗。',
+      en: '',
+      zh: '',
     },
   },
   {
@@ -49,16 +49,16 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     src: '/images/hero/shutter-chalk.jpg',
     objectPosition: 'center center',
     tag: {
-      en: 'FRAME 01 · CENTRAL & SHEUNG WAN',
-      zh: '第 01 帧 · 中环与上环街头寻宝',
+      en: '01 · STREET CHALK HUNT',
+      zh: '01 · 街头寻字',
     },
     title: {
-      en: 'Still a kid with dreams — collecting sidewalk chalk poems across Hong Kong.',
-      zh: 'Still a kid with dreams：在石板路上收集城市里的小确幸。',
+      en: 'Hunting sidewalk chalk poems in Central & Sheung Wan.',
+      zh: '去中环和上环的石板路上“集邮”粉笔字。',
     },
     story: {
-      en: 'On weekends I wander through Central and Sheung Wan hunting down tiny chalk notes scribbled on granite paving stones. Studying cities keeps my head in data; catching moments like these keeps my heart awake.',
-      zh: '休息日喜欢在中环、上环穿街走巷，专门去找藏在石板砖上的粉色与白色粉笔字。做空间研究离不开地图与数字，但在街角发现这些直白的小浪漫，让我始终喜欢真实走近城市。',
+      en: 'Wandering through old lanes on weekends just to spot tiny notes written on the pavement.',
+      zh: '周末沿街溜达的时候，专门低头找藏在地砖上的粉笔字小诗。',
     },
   },
   {
@@ -68,16 +68,16 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     src: '/images/hero/shutter-exhibition.jpg',
     objectPosition: 'center center',
     tag: {
-      en: 'FRAME 02 · EXHIBITION & LIGHT',
-      zh: '第 02 帧 · 展厅光影与空间审美',
+      en: '02 · EXHIBITION',
+      zh: '02 · 看展',
     },
     title: {
-      en: 'Quiet architecture, horizon slits, and how people pause inside light.',
-      zh: '喜欢去美术馆看展：习惯留意光线、尺度，以及人停在空间里的样子。',
+      en: 'Watching a lit horizon from inside a dark gallery.',
+      zh: '在暗室展厅里，跟着一群人一起对着发亮的海平线发呆。',
     },
     story: {
-      en: 'Years of architectural training never quite turned off—I still notice museum proportions, horizon sightlines, and stillness in a dark room first. It shapes every interface, map, and visual story I put together.',
-      zh: '五年建筑与规划训练养成了一双停不下来的眼睛——看展时总会先被暗室长窗的比例、海平面光线和人群剪影打动。这份对秩序与留白的直觉，也延续在我做的每一个界面和图表里。',
+      en: 'Ducking into quiet exhibitions whenever something catches my eye.',
+      zh: '有意思的展览开出来就会去逛逛，待在安静的空间里看光线和人影。',
     },
   },
   {
@@ -87,16 +87,16 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     src: '/images/hero/shutter-climbing.jpg',
     objectPosition: 'center 35%',
     tag: {
-      en: 'FRAME 03 · BOULDERING WALL',
-      zh: '第 03 帧 · 室内抱石与冲劲',
+      en: '03 · BOULDERING',
+      zh: '03 · 攀岩',
     },
     title: {
-      en: 'Figuring out the next foothold one move at a time.',
-      zh: '离开屏幕就去攀岩：找落脚点、试不同路线、跌下来再重来。',
+      en: 'Trying a new route up the climbing wall.',
+      zh: '在抱石馆挑一条新线往上爬。',
     },
     story: {
-      en: 'Off the keyboard, I climb walls and hit trails. Bouldering feels just like building something unfamiliar from scratch—you map out a route, commit to the reach, and adjust when your first guess slips.',
-      zh: '平时喜欢运动、攀岩和往山海里跑。抱石特别像从零摸索一件陌生的新任务：先看清抓点与节奏，敢于把手伸出去，滑下来就换一条路线继续冲。',
+      en: 'Reaching for holds, falling off plenty of times, and figuring out the next move one try at a time.',
+      zh: '找支点、伸手够下一个岩点、掉下来再换个角度重试，还挺上头的。',
     },
   },
   {
@@ -106,16 +106,16 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     src: '/videos/hero/shutter-drums.mp4',
     objectPosition: 'center center',
     tag: {
-      en: 'FRAME 04 · LIVE STUDIO CLIP',
-      zh: '第 04 帧 · 架子鼓 LIVE 节拍',
+      en: '04 · DRUMS LIVE',
+      zh: '04 · 打架子鼓',
     },
     title: {
-      en: 'Rock music, drum fills, and finding rhythm outside of code.',
-      zh: '业余鼓手与摇滚乐迷：在四拍鼓点与镲片声里找回松弛感。',
+      en: 'Playing along to rock beats on a drum kit.',
+      zh: '在琴房敲一段喜欢的摇滚鼓点。',
     },
     story: {
-      en: 'Give me a pair of drumsticks, a rock track, or an unfamiliar instrument to figure out—I have picked up drums, kalimba, and flute along the way. Rhythm clears mental noise faster than anything else.',
-      zh: '特别喜欢听摇滚乐，自己摸索学会了架子鼓、拇指琴和吹笛子。比起一味绷紧，一段干脆利落的鼓点加花反而最能帮我把专注力和状态调回最佳频率。',
+      en: 'Picked up drums, kalimba, and flute for fun—nothing beats a crisp fill after a long week.',
+      zh: '平时自己摸索着学了架子鼓、拇指琴和吹笛子，有空就去敲两下过过瘾。',
     },
   },
   {
@@ -125,16 +125,16 @@ const SHUTTER_FRAMES: readonly ShutterFrame[] = [
     src: '/images/hero/shutter-dog.jpg',
     objectPosition: 'center 25%',
     tag: {
-      en: 'FRAME 05 · SOFT HOURS',
-      zh: '第 05 帧 · 毛茸茸的温柔日常',
+      en: '05 · PUPPY TIME',
+      zh: '05 · 小狗时刻',
     },
     title: {
-      en: 'Cats, dogs, warm company, and meeting every new chapter brightly.',
-      zh: '工作与热浪之外的软乎乎日常：抱着小狗发呆，继续期待下一个新尝试。',
+      en: 'Hanging out with this fluffy cloud on the couch.',
+      zh: '在家抱着这团白色毛茸茸。',
     },
     story: {
-      en: 'No matter how technical a week gets, cuddling this fluffy cloud resets everything. Scroll down next to explore my education, work timeline, and the full project gallery.',
-      zh: '不管这一周写了多少代码、跑了多少组空间模型，回家抱一抱这团白色小狗就能瞬间回血。接下来往下滑，就能继续看到我的完整履历与精选项目。',
+      en: 'Huge dog and cat person—pretty much my favorite way to spend a slow afternoon.',
+      zh: '超级喜欢小猫小狗，周末抱着它待在沙发上发呆就很开心。',
     },
   },
 ];
@@ -196,7 +196,8 @@ export function HeroSection({
   onExploreWorks?: () => void;
   onExploreContact?: () => void;
 } = {}) {
-  const [lang, setLanguage] = useState<'en' | 'zh'>('en');
+  const [internalLang, setInternalLang] = useState<'en' | 'zh'>('en');
+  const lang = externalLang ?? internalLang;
   const [revealed, setRevealed] = useState(letterCount);
   const [frameIndex, setFrameIndex] = useState(0);
   const [shutterCount, setShutterCount] = useState(0);
@@ -208,17 +209,13 @@ export function HeroSection({
   const complete = revealed >= letterCount;
 
   useEffect(() => {
-    if (externalLang && externalLang !== lang) {
-      setLanguage(externalLang);
-    }
-  }, [externalLang, lang]);
-
-  useEffect(() => {
     if (deferIntro) return;
-    try {
-      const saved = localStorage.getItem(languageKey);
-      if (saved === 'en' || saved === 'zh') setLanguage(saved);
-    } catch { /* Storage can be disabled in private browsing. */ }
+    if (externalLang === undefined) {
+      try {
+        const saved = localStorage.getItem(languageKey);
+        if (saved === 'en' || saved === 'zh') setInternalLang(saved);
+      } catch { /* Storage can be disabled in private browsing. */ }
+    }
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     let timer: ReturnType<typeof setTimeout> | undefined;
     let cancelled = false;
@@ -260,11 +257,12 @@ export function HeroSection({
     };
   }, []);
 
-  useEffect(() => { onLanguageChange?.(lang); }, [lang, onLanguageChange]);
-
   const setLang = (next: 'en' | 'zh') => {
-    setLanguage(next);
-    try { localStorage.setItem(languageKey, next); } catch {}
+    if (externalLang === undefined) {
+      setInternalLang(next);
+      try { localStorage.setItem(languageKey, next); } catch {}
+    }
+    onLanguageChange?.(next);
   };
 
   const triggerShutter = (targetIndex?: number) => {

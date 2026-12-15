@@ -36,8 +36,7 @@ export function UnifiedExperience({
 } = {}) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const pulseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { lang: siteLang, setLang: setSiteLang } = useLanguage();
-  const [lang, setLang] = useState<Lang>(siteLang);
+  const { lang, setLang: onLanguageChange } = useLanguage();
   const [activeSection, setActiveSection] = useState<SectionId>("hero");
   const [stickyVisible, setStickyVisible] = useState(false);
   const [navPulsing, setNavPulsing] = useState(false);
@@ -47,18 +46,6 @@ export function UnifiedExperience({
     gallery: false,
     contact: false,
   });
-
-  const onLanguageChange = useCallback(
-    (next: Lang) => {
-      setLang(next);
-      setSiteLang(next);
-    },
-    [setSiteLang],
-  );
-
-  useEffect(() => {
-    setLang(siteLang);
-  }, [siteLang]);
 
   const projects = useMemo(() => workGalleryProjects(lang), [lang]);
   const zh = lang === "zh";
