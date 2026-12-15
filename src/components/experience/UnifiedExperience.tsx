@@ -1,11 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ResumeView } from "@/app/resume/ResumeView";
-import { WorkGallerySection } from "@/components/gallery/WorkGallerySection";
-import { workGalleryProjects } from "@/components/gallery/workGalleryProjects";
+import { ProjectLenses } from "@/components/gallery/ProjectLenses";
 import { PhotographyStrip } from "@/components/photography/PhotographyStrip";
 import { ContactSection } from "@/components/contact/ContactSection";
 import type { Lang } from "@/lib/portfolioCopy";
@@ -49,7 +48,6 @@ export function UnifiedExperience({
     contact: false,
   });
 
-  const projects = useMemo(() => workGalleryProjects(lang), [lang]);
   const zh = lang === "zh";
 
   useEffect(() => {
@@ -343,25 +341,18 @@ export function UnifiedExperience({
           <ResumeView embedded />
         </div>
 
-        {/* Gradient transition bridge -> 03 Selected Works */}
+        {/* Gradient transition bridge -> 03 Projects */}
         <div className={styles.chapterBridge} aria-hidden="true">
           <span className={styles.bridgeRule} />
           <span className={styles.bridgeLabel}>
-            <span className={styles.bridgeIndex}>03</span> · {zh ? "精选作品" : "SELECTED WORKS"}
+            <span className={styles.bridgeIndex}>03</span> · {zh ? "项目" : "PROJECTS"}
           </span>
           <span className={styles.bridgeRule} />
         </div>
 
-        {/* 3. Projects / Selected Works + Compact Photography Strip */}
+        {/* 3. Projects + Compact Photography Strip */}
         <div className={styles.sectionBand} data-band-visible={visibleBands.gallery}>
-          <WorkGallerySection
-            embedded
-            lang={lang}
-            active
-            dark
-            projects={projects}
-            heading={zh ? "精选作品" : "Selected Works"}
-          />
+          <ProjectLenses lang={lang} />
           <PhotographyStrip lang={lang} />
         </div>
 

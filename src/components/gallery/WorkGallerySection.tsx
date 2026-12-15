@@ -129,6 +129,7 @@ export function WorkGallerySection({
   active = true,
   embedded = false,
   heading,
+  filter,
   onBackToAbout,
 }: {
   lang: Lang;
@@ -137,12 +138,18 @@ export function WorkGallerySection({
   embedded?: boolean;
   projects?: readonly GalleryFixture[];
   heading?: string;
+  filter?: {
+    value: "all" | ProjectCategory;
+    select: (value: "all" | ProjectCategory) => void;
+  };
   onBackToAbout?: () => void;
 }) {
   const zh = lang === "zh";
-  const [selectedCategory, setSelectedCategory] = useState<
+  const [localCategory, setLocalCategory] = useState<
     "all" | ProjectCategory
   >("all");
+  const selectedCategory = filter?.value ?? localCategory;
+  const setSelectedCategory = filter?.select ?? setLocalCategory;
 
   return (
     <section

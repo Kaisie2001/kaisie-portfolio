@@ -7,81 +7,35 @@ import styles from "./filmStrip.module.css";
 
 export function PhotographyStrip({ lang }: { lang: Lang }) {
   const zh = lang === "zh";
-  const featured = PHOTOGRAPHY_COLLECTION.filter((p) => p.featured).slice(0, 6);
+  const strips = [
+    ["hk-1", "hk-4", "beijing-1", "hk-5", "shanghai-2"],
+    ["qinhuangdao-8", "hk-3", "shanghai-1", "qinhuangdao-1", "taiwan-6"],
+  ];
 
   return (
-    <section
-      aria-labelledby="home-photography-heading"
-      className="mx-auto max-w-[1160px] px-[clamp(18px,4.5vw,56px)] pt-12 pb-6 sm:pt-16"
-    >
-      <div className="border-t border-white/10 pt-10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h3
-            id="home-photography-heading"
-            className="font-display text-2xl font-normal tracking-tight text-[#f5f3ef] sm:text-3xl"
-          >
-            {zh ? "摄影作品" : "Photography"}
-          </h3>
-
-          <Link
-            href="/photography"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#f5f3ef] transition hover:border-[#f23838] hover:text-[#f23838]"
-          >
-            {zh
-              ? `打开胶片相册 (${PHOTOGRAPHY_COLLECTION.length})`
-              : `Open Film Album (${PHOTOGRAPHY_COLLECTION.length})`}{" "}
-            <span aria-hidden="true">→</span>
-          </Link>
+    <section className="mx-auto max-w-[1160px] px-[clamp(18px,4.5vw,56px)] py-12">
+      <Link href="/photography" className="block border-t border-white/15 pt-8 text-[#f5f3ef]">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-3xl sm:text-4xl">{zh ? "摄影" : "Photography"}</h2>
+          <span className="py-3 text-sm hover:text-amber-400">
+            {zh ? "全部照片" : "View all photos"} →
+          </span>
         </div>
-
-        {/* 35mm Film Strip Contact Preview */}
-        <div className={`${styles.filmStrip} mt-6`}>
-          <div className={styles.sprocketTrack} aria-hidden="true" />
-          <div className={styles.rebateBar} aria-hidden="true">
-            <span>CASSY FILM · 35MM</span>
-            <span>{zh ? "精选底片" : "CONTACT PREVIEW"}</span>
-          </div>
-
-          <div className="grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
-            {featured.map((photo, idx) => (
-              <Link
-                key={photo.id}
-                href="/photography"
-                className={`${styles.frameCell} group focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#f23838]`}
-              >
-                <div className={styles.frameHeader}>
-                  <span>{String(idx + 1).padStart(2, "0")}A</span>
-                  <span className="text-[9px] text-[#c88d4b]/60">▶</span>
-                </div>
-
-                <div className={styles.frameWindow}>
-                  <img
-                    src={photo.src}
-                    alt={photo.location[lang]}
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    className="h-full w-full object-contain transition duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-
-                <div className={styles.frameFooter}>
-                  <span className="truncate">{photo.location[lang]}</span>
-                  <span className="text-[9px] text-stone-500 transition group-hover:text-[#f23838]">
-                    ↗
+        <div className={styles.stack} aria-hidden="true">
+          {strips.map((frames) => (
+            <div className={styles.strip} key={frames[0]}>
+              {frames.map((id) => {
+                const photo = PHOTOGRAPHY_COLLECTION.find((entry) => entry.id === id);
+                return photo && (
+                  <span className={styles.frame} key={id}>
+                    <img src={photo.src} alt="" loading="lazy" decoding="async" />
                   </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className={styles.rebateBarBottom} aria-hidden="true">
-            <span>SAFETY FILM 5063</span>
-            <span>KXIN.DEV</span>
-          </div>
-          <div className={styles.sprocketTrack} aria-hidden="true" />
+                );
+              })}
+            </div>
+          ))}
         </div>
-      </div>
+      </Link>
     </section>
   );
 }
