@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CONTACT_LINKS } from "@/lib/contactLinks";
 import { SocialIcons } from "@/components/SocialIcons";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { OnlineCvModal } from "@/components/resume/OnlineCvModal";
 
 const EDUCATION_SUMMARY = {
   en: [
@@ -124,6 +126,7 @@ export function ResumeView({
   const { lang } = useLanguage();
   const zh = lang === "zh";
   const NameHeading = embedded ? "h2" : "h1";
+  const [cvOpen, setCvOpen] = useState(false);
 
   return (
     <div
@@ -200,14 +203,13 @@ export function ResumeView({
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
               <SocialIcons variant="dark" />
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f3ef] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-stone-900 transition hover:bg-[#f23838] hover:text-white"
+              <button
+                type="button"
+                onClick={() => setCvOpen(true)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#f5f3ef] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-stone-900 transition hover:bg-[#f23838] hover:text-white"
               >
-                {zh ? "最新简历 PDF" : "CV PDF"} ↗
-              </a>
+                {zh ? "在线简历" : "View CV"} ↗
+              </button>
             </div>
           </div>
           </section>
@@ -358,6 +360,8 @@ export function ResumeView({
           </div>
         ) : null}
       </div>
+
+      <OnlineCvModal open={cvOpen} onClose={() => setCvOpen(false)} lang={lang} />
     </div>
   );
 }

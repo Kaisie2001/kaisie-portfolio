@@ -5,7 +5,7 @@ type IconVariant = "dark" | "light";
 export function SocialIcons({
   variant = "dark",
   showResume = false,
-  resumeHref = "/resume.pdf",
+  resumeHref = "/resume",
 }: {
   variant?: IconVariant;
   showResume?: boolean;

@@ -181,8 +181,7 @@ export function AboutSection({
           <ul className="mt-3 space-y-2.5">
             <li>
               <a
-                href="/resume-ai-product-en.pdf"
-                download="CV_AI_Product_EN.pdf"
+                href="/resume"
                 className="text-sm leading-snug text-stone-800 underline decoration-stone-300 underline-offset-[3px] transition hover:text-stone-900 hover:decoration-stone-500 sm:text-[15px]"
               >
                 {co.resumeEn}
@@ -190,8 +189,7 @@ export function AboutSection({
             </li>
             <li>
               <a
-                href="/resume-ai-product-zh.pdf"
-                download="CV_AI_Product_ZH.pdf"
+                href="/resume"
                 className="text-sm leading-snug text-stone-800 underline decoration-stone-300 underline-offset-[3px] transition hover:text-stone-900 hover:decoration-stone-500 sm:text-[15px]"
               >
                 {co.resumeZh}
