@@ -130,12 +130,9 @@ export function ContactSection({ embedded = false }: { embedded?: boolean }) {
           {/* Left column: direct info matching clean minimalist Contact layout */}
           <ScrollReveal className="flex flex-col justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#f23838]">
-                {zh ? "直接联系" : "Contact"}
-              </p>
               <h2
                 id="contact-heading"
-                className="mt-3 font-display text-4xl font-normal tracking-tight text-[#f5f3ef] sm:text-5xl"
+                className="font-display text-4xl font-normal tracking-tight text-[#f5f3ef] sm:text-5xl"
               >
                 {zh ? "联系我" : "Contact"}
               </h2>
