@@ -527,8 +527,24 @@ export function HeroSection({
                   type="button"
                   onClick={onExploreResume}
                   className={styles.nextSectionBtn}
+                  aria-label={zh ? '向下浏览履历与作品' : 'Scroll to Resume & Works'}
+                  title={zh ? '向下浏览' : 'Scroll down'}
                 >
-                  {zh ? '往下看履历与作品' : 'Resume & Works'} <span aria-hidden="true">↓</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M8 3v10M8 13l-4-4M8 13l4-4"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
               ) : null}
             </div>

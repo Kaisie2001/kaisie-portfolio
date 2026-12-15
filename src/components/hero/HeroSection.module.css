@@ -332,21 +332,23 @@
   color: #777;
 }
 .nextSectionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   background: none;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #d6d3cd;
+  color: #a3a3a3;
   border-radius: 999px;
-  padding: 6px 14px;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
 }
 .nextSectionBtn:hover {
   border-color: var(--red);
   color: #fff;
+  transform: translateY(2px);
 }
 .visible { opacity: 1; transform: none; }
 @media (min-width: 701px) and (max-height: 780px) {
