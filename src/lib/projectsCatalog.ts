@@ -5,6 +5,7 @@ export type ProjectCategory = "product" | "research" | "design";
 export interface CategoryMeta {
   id: ProjectCategory;
   index: string;
+  tabLabel: Record<Lang, string>;
   label: Record<Lang, string>;
 }
 
@@ -12,6 +13,10 @@ export const PROJECT_CATEGORIES: readonly CategoryMeta[] = [
   {
     id: "product",
     index: "01",
+    tabLabel: {
+      en: "Interactive & AI",
+      zh: "交互与 AI 原型",
+    },
     label: {
       en: "Interactive & AI Prototypes",
       zh: "交互开发与 AI 原型",
@@ -20,6 +25,10 @@ export const PROJECT_CATEGORIES: readonly CategoryMeta[] = [
   {
     id: "research",
     index: "02",
+    tabLabel: {
+      en: "Papers & Analytics",
+      zh: "论文与空间分析",
+    },
     label: {
       en: "Papers & Spatial Analytics",
       zh: "论文与空间定量分析",
@@ -28,6 +37,10 @@ export const PROJECT_CATEGORIES: readonly CategoryMeta[] = [
   {
     id: "design",
     index: "03",
+    tabLabel: {
+      en: "Urban & Spatial Design",
+      zh: "城市与空间设计",
+    },
     label: {
       en: "Urban & Architectural Design",
       zh: "城市更新与空间设计",

@@ -229,7 +229,7 @@ export function WorkGallerySection({
                 }`}
               >
                 <span>
-                  {cat.index} · {cat.label[lang]}
+                  {cat.index} · {cat.tabLabel[lang]}
                 </span>
                 <span className={styles.filterCount}>
                   {String(count).padStart(2, "0")}
@@ -239,48 +239,42 @@ export function WorkGallerySection({
           })}
         </div>
 
-        {/* Projects Grouped by Track (or Filtered Single Track) */}
-        {selectedCategory === "all" ? (
-          <div className={styles.categoryGroups}>
-            {PROJECT_CATEGORIES.map((cat) => {
-              const items = PORTFOLIO_PROJECTS.filter(
-                (p) => p.category === cat.id,
-              );
-              return (
-                <div key={cat.id}>
-                  <div className={styles.categoryDivider}>
-                    <span className={styles.categoryIndex}>{cat.index}</span>
+        {/* Projects Grouped by Distinct Track Sections */}
+        <div className={styles.categoryGroups}>
+          {PROJECT_CATEGORIES.filter(
+            (cat) => selectedCategory === "all" || cat.id === selectedCategory,
+          ).map((cat) => {
+            const items = PORTFOLIO_PROJECTS.filter(
+              (p) => p.category === cat.id,
+            );
+            return (
+              <div key={cat.id} className={styles.categorySection}>
+                <div className={styles.categoryHeader}>
+                  <div className={styles.categoryHeaderLeft}>
+                    <span className={styles.categoryIndex}>
+                      {zh ? `板块 ${cat.index}` : `TRACK ${cat.index}`}
+                    </span>
                     <h3 className={styles.categoryLabel}>{cat.label[lang]}</h3>
-                    <span className={styles.categoryRule} aria-hidden="true" />
                   </div>
-                  <div className={styles.rows}>
-                    {items.map((project, idx) => (
-                      <GalleryProjectRow
-                        key={project.id}
-                        project={project}
-                        index={idx}
-                        lang={lang}
-                      />
-                    ))}
-                  </div>
+                  <span className={styles.categoryCount}>
+                    {String(items.length).padStart(2, "0")}{" "}
+                    {zh ? "项作品" : "WORKS"}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className={styles.rows}>
-            {PORTFOLIO_PROJECTS.filter(
-              (p) => p.category === selectedCategory,
-            ).map((project, idx) => (
-              <GalleryProjectRow
-                key={project.id}
-                project={project}
-                index={idx}
-                lang={lang}
-              />
-            ))}
-          </div>
-        )}
+                <div className={styles.rows}>
+                  {items.map((project, idx) => (
+                    <GalleryProjectRow
+                      key={project.id}
+                      project={project}
+                      index={idx}
+                      lang={lang}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
 
         {!embedded ? (
           <footer className={styles.bottomResumeBar}>
