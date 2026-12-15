@@ -94,14 +94,9 @@ export function OnlineCvModal({ open, onClose, lang }: OnlineCvModalProps) {
         onClick={(e) => e.stopPropagation()}
         className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3 rounded-t-xl border border-b-0 border-white/15 bg-[#121312] px-4 py-3 text-[#f5f3ef] sm:px-6"
       >
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="font-display text-base tracking-tight sm:text-lg">
-            {zh ? "在线简历预览" : "Curriculum Vitae"}
-          </span>
-          <span className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-stone-300">
-            {zh ? "仅限在线阅览 · 禁止下载" : "View Only · No Download"}
-          </span>
-        </div>
+        <span className="font-display text-base tracking-tight sm:text-lg">
+          {zh ? "在线简历预览" : "Curriculum Vitae"}
+        </span>
 
         <button
           type="button"
