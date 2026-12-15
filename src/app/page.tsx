@@ -4,27 +4,27 @@ import { OpticalExperience } from "@/components/optical/OpticalExperience";
 export const metadata: Metadata = {
   title: "Cassy Wu — Smart City, Spatial Intelligence & AI Solutions",
   description:
-    "Cassy Wu (Kaixin Wu) — Trained to design physical cities, wired to build digital solutions across smart city systems, spatial intelligence, and AI prototyping.",
+    "A curated archive of what Cassy Wu has researched, designed, and built — spanning AI product prototypes, interactive web tools, data analytics, and design work.",
   openGraph: {
     type: "website",
     url: "https://kxin.dev",
-    title: "Cassy Wu — Smart City, Spatial Intelligence & AI Solutions",
+    title: "Cassy Wu — Portfolio",
     description:
-      "Smart City · Spatial Intelligence · AI & Interactive Prototyping — turning complex urban challenges into testable tools.",
+      "A curated archive of what I've researched, designed, and built — spanning AI product prototypes, interactive web tools, data analytics, and design work.",
     images: [
       {
         url: "/images/og-cover.png",
         width: 1200,
         height: 630,
-        alt: "Cassy Wu Portfolio — Smart City, Spatial Intelligence & AI Prototyping",
+        alt: "Cassy Wu Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cassy Wu — Smart City, Spatial Intelligence & AI Solutions",
+    title: "Cassy Wu — Portfolio",
     description:
-      "Smart City · Spatial Intelligence · AI & Interactive Prototyping — turning complex urban challenges into testable tools.",
+      "A curated archive of what I've researched, designed, and built — spanning AI product prototypes, interactive web tools, data analytics, and design work.",
     images: ["/images/og-cover.png"],
   },
 };
