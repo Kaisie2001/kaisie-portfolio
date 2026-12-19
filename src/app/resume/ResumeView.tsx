@@ -8,109 +8,151 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 const EDUCATION_SUMMARY = {
   en: [
-    { school: "HKU", line: "Master of Digital Urban Management (2025 – 2026)" },
-    { school: "SCUT", line: "BEng in Urban & Rural Planning (2020 – 2025)" },
+    {
+      school: "HKU",
+      line: "Master of Digital Urban Management, Urban Technology and Analytics (Sep 2025 – Nov 2026)",
+    },
+    {
+      school: "SCUT",
+      line: "Bachelor of Engineering in Urban and Rural Planning (Sep 2020 – Jun 2025)",
+    },
   ],
   zh: [
-    { school: "香港大学", line: "数字城市管理硕士（2025 – 2026）" },
-    { school: "华南理工大学", line: "城乡规划工学学士（2020 – 2025）" },
+    { school: "香港大学", line: "数字城市管理硕士，城市技术与分析方向（2025.09 – 2026.11）" },
+    { school: "华南理工大学", line: "城乡规划工学学士（2020.09 – 2025.06）" },
   ],
 };
 
 const EXPERIENCE = [
   {
     company: {
-      en: "Beijing Velobotics Technology",
+      en: "Velobotics",
       zh: "智行者科技有限公司",
     },
     role: {
-      en: "Product Management Intern · Smart Mobility",
-      zh: "智能出行产品经理实习生",
+      en: "Product Management Intern · Onboard AI Guide",
+      zh: "产品经理实习生",
     },
     dates: "Sep – Dec 2026",
     bullets: {
       en: [
-        "Reframed low onboard AI guide adoption on autonomous sightseeing vehicles as a first-use interaction barrier.",
-        "Structured deterministic journey states and built Three.js/WebGL + TTS prototypes for engineering handover.",
+        "Visitor research · Operating data showed that few visitors used the AI guide on driverless sightseeing vehicles. I looked at what might stop them from trying it and what would draw them in. I designed a game where the guide would invite visitors to explore each point of interest as they approached it.",
+        "Character and voice design · Designed the guide’s appearance, personality and voice interactions. Created seven facial expressions for use during the tour and experimented with different voices and intonation in MiniMax TTS to see how well they conveyed each emotion.",
+        "Prototyping and testing · Built a ten-stop interactive tour of Yuanmingyuan in Three.js and WebGL. Defined what would trigger each interaction and how the guide’s voice and facial expressions would work together. The engineering team implemented the character and interactions I designed. I then joined the team for in-vehicle testing.",
       ],
       zh: [
-        "重构自动驾驶观光车 AI 导览首次交互门槛，输出确定性旅程状态机与异常规则。",
-        "独立搭建 Three.js/WebGL 与 TTS 交互原型，推动研发与设计工程对齐。",
-      ],
-    },
-  },
-  {
-    company: { en: "Changan Automobile", zh: "长安汽车" },
-    role: {
-      en: "Product Planning Intern · Autonomous Mobility",
-      zh: "自动驾驶出行产品规划实习生",
-    },
-    dates: "Jun – Sep 2026",
-    bullets: {
-      en: [
-        "Benchmarked Robotaxi/RoboVan ODD and business models; structured end-to-end PUDO, boarding, and exception service rules.",
-        "Rebuilt a 3-tier AI-assisted NPS taxonomy achieving ~90% validated accuracy across 280+ records.",
-      ],
-      zh: [
-        "对标国内外 Robotaxi/RoboVan ODD 与商业模式，梳理上下车与异常接管全流程规则。",
-        "重构三级 NPS AI 分类流，在 280+ 条用户反馈中实现约 90% 验证准确率。",
-      ],
-    },
-  },
-  {
-    company: { en: "Boolv Technology", zh: "Boolv Technology" },
-    role: {
-      en: "AI Product & Operations Intern",
-      zh: "AI 产品与运营实习生",
-    },
-    dates: "Dec 2025 – May 2026",
-    bullets: {
-      en: [
-        "Worked directly alongside the CEO at an early-stage B2C AI-video startup on competitor research and conversion flows.",
-        "Owned Message Notification product specifications and shipped an SEO landing-page prototype.",
-      ],
-      zh: [
-        "直接协同早期 B2C AI 视频初创公司 CEO 推进竞品分析与用户转化方案。",
-        "负责消息通知模块 PRD 规范编写，并落地 SEO 着陆页原型。",
-      ],
-    },
-  },
-  {
-    company: { en: "TEC-DO Technology", zh: "钛动科技 (TEC-DO)" },
-    role: {
-      en: "Media Operations Intern · Data & Issue Resolution",
-      zh: "海外媒体运营实习生（数据与问题闭环）",
-    },
-    dates: "Jun – Aug 2025",
-    bullets: {
-      en: [
-        "Monitored overseas B2B advertising performance and diagnosed delivery anomalies.",
-        "Partnered with operations, QA, and engineering teams across root-cause verification and issue closure.",
-      ],
-      zh: [
-        "持续监控海外 B2B 广告投放效果与异常波动，快速定位投放问题。",
-        "协同运营、QA 与研发团队完成根因排查、验证与闭环修复。",
+        "产品体验与需求分析： 基于无人观光车现场运营数据，分析 AI 导览使用率偏低的原因，围绕首次使用障碍与游客参与意愿，设计基于地理位置触发的探索式游戏化游览体验及主动交互策略。",
+        "多模态 AI 交互设计： 负责 AI 角色形象、人格及语音交互设计，基于巡游场景构建 7 类情绪表情体系，结合 MiniMax TTS 开展音色、语调及情绪表达实验。",
+        "产品原型与落地： 使用 Three.js / WebGL 搭建圆明园 10 站互动导览原型，设计场景触发与语音、表情联动逻辑。AI 角色及交互方案获研发团队采纳，完成开发并开展实车测试。",
       ],
     },
   },
   {
     company: {
-      en: "Guangzhou Urban Planning & Design Survey Research Institute (GZPI)",
-      zh: "广州市城市规划勘测设计研究院 (GZPI)",
+      en: "Changan Automobile",
+      zh: "长安汽车",
     },
     role: {
-      en: "Planning Intern",
-      zh: "城市规划实习生",
+      en: "Product Planning Intern · Experience Design",
+      zh: "产品部·体验设计室｜产品规划实习生",
+    },
+    dates: "Jun – Sep 2026",
+    bullets: {
+      en: [
+        "Product planning · Contributed to early planning for Robotaxi and RoboVan services. Compared competitors’ technology choices, operational design domains (ODDs), business models and partnerships to identify gaps in capabilities and potential uses for each service.",
+        "Product requirements · Defined how passengers would find, board and exit a Robotaxi, and what the cabin monitoring system needed to do. Researched hardware options for cabin monitoring, mapped vehicle functions in a swimlane diagram and wrote two product requirements documents for the team to review.",
+        "Driver feedback · Redesigned the three-level system used to categorise issues in NPS surveys about driver assistance features. Refined the AI prompts and classification process, then manually checked over 280 responses. The AI classified about 90% of the reviewed sample correctly.",
+      ],
+      zh: [
+        "产品规划与竞品研究： 参与 Robotaxi 与 RoboVan 早期产品规划，围绕技术路线、运行设计域（ODD）、商业模式及合作生态开展竞品研究，识别产品能力差距与潜在应用场景。",
+        "产品需求与功能设计： 负责 Robotaxi 寻车、上下车及座舱监控功能的需求设计，开展座舱监控硬件方案调研，绘制产品能力泳道图，独立撰写 PRD 并交付团队用于产品评审。",
+        "AI 应用与用户反馈分析： 针对原有智驾 NPS 分类体系的局限性，重新设计三级问题分类体系，优化 Prompt 及 AI 自动分类流程，人工复核 280+ 条用户反馈，分类准确率约 90%。",
+      ],
+    },
+  },
+  {
+    company: {
+      en: "Boolv",
+      zh: "布尔量科技（Boolv）",
+    },
+    role: {
+      en: "AI Product & Operations Intern · AI Video SaaS",
+      zh: "AI 产品与运营实习生 · AI 视频订阅服务",
+    },
+    dates: "Dec 2025 – May 2026",
+    bullets: {
+      en: [
+        "AI video creation · Evaluated Kling, Jimeng and Sora, comparing the videos they produced and how easy they were to use. For Temvideo, an AI video subscription service for overseas markets, I identified steps that slowed users down. The team adopted my suggestions to shorten the process and simplify the layout.",
+        "Product design and prototyping · Wrote the requirements for video generation notifications, specifying when to notify users, how to handle changes in status and what to do when something went wrong. Designed the interactions in Figma and built a working front-end demo with Cursor for the engineering team.",
+        "User acquisition · Compared how much traffic two products received and where it came from to understand why their customer acquisition results differed. Researched keywords, planned the content and designed an SEO landing page, then worked with the team to prepare it for launch.",
+        "Customer support · Answered emails in English from overseas users about subscriptions, refunds, account management and product features. Helped users troubleshoot failed video generation requests and guided them through the product.",
+      ],
+      zh: [
+        "AI 产品体验优化： 围绕海外 AI 视频生成 SaaS 产品 Temvideo，开展可灵、即梦、Sora 等竞品研究及生成效果评估，分析视频创作链路中的交互阻碍，提出操作路径优化及页面精简方案并获团队采纳。",
+        "产品设计与原型开发： 独立完成视频生成消息通知功能 PRD，设计消息触发机制、状态流转及异常处理逻辑；使用 Figma 进行交互设计，并借助 Cursor 实现前端交互 Demo，交付研发团队。",
+        "用户增长与数据分析： 独立分析公司两款产品的用户流量及渠道结构差异，探索获客表现差异的原因；负责 SEO 落地页关键词研究、内容架构及页面设计，协同团队推进上线。",
+        "海外用户运营： 通过英文邮件处理海外用户的订阅退款、账户管理、生成失败及功能咨询等问题，提供产品使用指导。",
+      ],
+    },
+  },
+  {
+    company: {
+      en: "TEC-DO",
+      zh: "钛动科技（TEC-DO）",
+    },
+    role: {
+      en: "Media Operations Intern · B2B Advertising",
+      zh: "泛 MTC 部 · 媒介运营实习生",
+    },
+    dates: "Jun – Aug 2025",
+    bullets: {
+      en: [
+        "Advertising operations · Worked with the business development team to process around 200 to 300 top-ups a day for overseas advertising accounts. Some transactions reached five figures in US dollars. Checked account details, top-up amounts and balances against payment records.",
+        "Usability and testing · Reported performance and usability issues in the internal advertising platform. Worked with QA and engineering to test the updated features and check whether the fixes resolved the issues.",
+      ],
+      zh: [
+        "广告业务运营： 对接内部 BD 团队，日均处理约 200–300 笔海外广告账户充值业务，单笔金额最高达万美元级，负责客户账户、充值金额、余额及付款凭证的核对。",
+        "系统体验与测试： 识别并反馈内部广告管理平台的性能及操作体验问题，协同 QA 与研发团队参与系统优化后的功能测试及问题复查。",
+      ],
+    },
+  },
+  {
+    company: {
+      en: "Guangzhou Urban Planning & Design Survey Research Institute",
+      zh: "广州市城市规划勘测设计研究院",
+    },
+    role: {
+      en: "Planning Intern · Yongning development plan",
+      zh: "城市规划实习生 · 规划一所 · 永宁街道总体规划",
     },
     dates: "Sep – Dec 2023",
     bullets: {
       en: [
-        "Led field surveys, spatial data collection, and heritage documentation for Yaohua Street and Huangpu District conservation projects.",
-        "Analysed resident questionnaires using Excel modelling to support planning review deliverables.",
+        "Industry research · Collected company records from Qichacha and used GIS to map the local mix of industries and the distribution of businesses. Traced the motorcycle supply chain from suppliers to retailers, identified gaps and compared Yongning with similar districts.",
+        "Local development strategy · Based on Yongning’s industrial strengths and local resources, I proposed a shift towards smart manufacturing, motorcycle tours for visitors and a new commercial hub. Helped write the research report and took part in a review of the proposals with local officials.",
       ],
       zh: [
-        "参与耀华大街与黄埔区历史保护项目实地调研、空间测绘与建库工作。",
-        "用 Excel 建模分析居民调研问卷数据，形成片区保护与规划汇报材料。",
+        "行业研究与数据分析： 通过企查查采集区域企业数据，结合GIS分析企业分布与产业结构，梳理摩托车产业上下游链条，识别产业链缺口并开展标杆区域对比研究。",
+        "产业发展策略： 结合区域资源与产业基础，提出传统制造业智能化转型、摩托车体验式文旅及商业集聚区建设方案，参与研究报告撰写及政府部门方案评审。",
+      ],
+    },
+  },
+  {
+    company: {
+      en: "Guangzhou Urban Planning & Design Survey Research Institute",
+      zh: "广州市城市规划勘测设计研究院",
+    },
+    role: {
+      en: "Planning Intern · Yaohua Street renewal",
+      zh: "城市规划实习生 · 历史文化名城所 · 耀华大街更新",
+    },
+    dates: "Jun – Aug 2023",
+    bullets: {
+      en: [
+        "Heritage conservation · Surveyed the historic district, photographed the buildings and recorded their basic features. Helped develop proposals to repair and improve the façades along Yaohua Street.",
+      ],
+      zh: [
+        "城市更新与建筑保护： 负责历史街区现场踏勘、建筑影像记录及基础信息采集，参与沿街建筑立面整饰与更新方案设计。",
       ],
     },
   },
