@@ -27,33 +27,33 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://kxin.dev"),
   title: {
     default:
-      "Cassy Wu (Kaixin Wu) — Smart City, Spatial Intelligence & AI Solutions",
-    template: "%s — Cassy Wu",
+      "Kathy Wu (Kaixin Wu) — Smart City, Spatial Intelligence & AI Solutions",
+    template: "%s — Kathy Wu",
   },
   description:
-    "Cassy Wu's portfolio of past work from study and internships, including AI prototypes, interactive web tools, data research, and design projects.",
+    "Kathy Wu's portfolio of past work from study and internships, including AI prototypes, interactive web tools, data research, and design projects.",
   openGraph: {
     type: "website",
     url: "https://kxin.dev",
-    siteName: "Cassy Wu Portfolio",
-    title: "Cassy Wu (Kaixin Wu) — Portfolio",
+    siteName: "Kathy Wu Portfolio",
+    title: "Kathy Wu (Kaixin Wu) — Portfolio",
     description:
       "My portfolio of past work from study and internships, including AI prototypes, interactive web tools, data research, and design projects.",
     images: [
       {
-        url: "/images/og-cover.png",
+        url: "/images/kathy-wu-portfolio.png",
         width: 1200,
         height: 630,
-        alt: "Cassy Wu Portfolio",
+        alt: "Kathy Wu Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cassy Wu (Kaixin Wu) — Portfolio",
+    title: "Kathy Wu (Kaixin Wu) — Portfolio",
     description:
       "My portfolio of past work from study and internships, including AI prototypes, interactive web tools, data research, and design projects.",
-    images: ["/images/og-cover.png"],
+    images: ["/images/kathy-wu-portfolio.png"],
   },
 };
 

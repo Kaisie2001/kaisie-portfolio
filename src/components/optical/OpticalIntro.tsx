@@ -94,7 +94,7 @@ export function OpticalIntro({forceReplay=false,onReveal,onComplete}:{forceRepla
     </svg>
     <div ref={stage} className={styles.scene} aria-hidden="true" />
     <div className={styles.editorial} aria-hidden="true">
-      <div className={styles.byline}><span>CASSY WU</span><span>OPTICAL STUDY</span></div>
+      <div className={styles.byline}><span>KATHY WU</span><span>OPTICAL STUDY</span></div>
       <span ref={caption} className={styles.caption}>01 / DETACH</span>
       <span className={styles.specification}>35 mm · f/2</span>
     </div>

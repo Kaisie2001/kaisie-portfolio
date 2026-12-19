@@ -66,7 +66,7 @@ export function SiteHeader() {
     navActive === "resume" ? 1 : navActive === "work" ? 2 : navActive === "contact" ? 3 : 0;
   const progressPct = ((slideIdx + 1) / 4) * 100;
 
-  const onCassyClick = (e: MouseEvent<HTMLAnchorElement>) => {
+  const onKathyClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (pathname !== "/") return;
     e.preventDefault();
     const h = window.location.hash;
@@ -113,14 +113,14 @@ export function SiteHeader() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
           <Link
             href="/"
-            onClick={onCassyClick}
+            onClick={onKathyClick}
             className={
               isDark
                 ? "font-display text-xl font-medium tracking-tight text-[#f5f3ef] transition hover:text-[#f23838]"
                 : "font-display text-xl font-medium tracking-tight text-stone-900 transition hover:text-stone-700"
             }
           >
-            Cassy Wu
+            Kathy Wu
           </Link>
           <nav
             className={

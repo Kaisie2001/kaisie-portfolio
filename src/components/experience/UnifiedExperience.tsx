@@ -236,7 +236,7 @@ export function UnifiedExperience({
               onClick={() => scrollToSection("hero")}
               className="cursor-pointer font-display text-lg font-medium tracking-tight text-[#f5f3ef] transition hover:text-[#f23838]"
             >
-              Cassy Wu
+              Kathy Wu
             </button>
             <span className="font-mono text-[10px] tracking-[0.2em] text-stone-400">
               {`0${activeIndex} / 04`}
@@ -370,7 +370,7 @@ export function UnifiedExperience({
           <ContactSection embedded />
         </div>
 
-        <footer className={styles.footer}>© {new Date().getFullYear()} Cassy Wu</footer>
+        <footer className={styles.footer}>© {new Date().getFullYear()} Kathy Wu</footer>
       </div>
     </div>
   );

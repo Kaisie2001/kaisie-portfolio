@@ -27,7 +27,7 @@ export function SiteFooter() {
               : "font-mono text-[10px] uppercase tracking-[0.2em] text-stone-400"
           }
         >
-          © {new Date().getFullYear()} Cassy Wu
+          © {new Date().getFullYear()} Kathy Wu
         </p>
       </div>
     </footer>

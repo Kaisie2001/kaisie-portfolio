@@ -287,8 +287,8 @@ export function WorkGallerySection({
           <footer className={styles.bottomResumeBar}>
             <p className={styles.bottomLabel}>
               {zh
-                ? "想了解更多经历、论文与简历详情？"
-                : "Want to see full education, internships, and downloadable CVs?"}
+                ? "想了解更多教育背景和实习经历？"
+                : "Want to explore my education and internships?"}
             </p>
             <div className={styles.actions} style={{ marginTop: 0 }}>
               <Link href="/resume" className={styles.primaryAction}>

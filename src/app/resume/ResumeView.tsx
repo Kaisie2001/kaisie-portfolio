@@ -1,12 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CONTACT_LINKS } from "@/lib/contactLinks";
 import { SocialIcons } from "@/components/SocialIcons";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import { OnlineCvModal } from "@/components/resume/OnlineCvModal";
 
 const EDUCATION_SUMMARY = {
   en: [
@@ -126,7 +124,6 @@ export function ResumeView({
   const { lang } = useLanguage();
   const zh = lang === "zh";
   const NameHeading = embedded ? "h2" : "h1";
-  const [cvOpen, setCvOpen] = useState(false);
 
   return (
     <div
@@ -149,8 +146,8 @@ export function ResumeView({
               src="/images/hero/cassy-fishing.jpg"
               alt={
                 zh
-                  ? "Cassy Wu（吴凯欣）出海生活照"
-                  : "Cassy Wu (Kaixin Wu)"
+                  ? "Kathy Wu（吴凯欣）出海生活照"
+                  : "Kathy Wu (Kaixin Wu)"
               }
               className="h-full w-full object-cover object-top"
             />
@@ -159,7 +156,7 @@ export function ResumeView({
           <div className="flex flex-col justify-between p-7 text-[#f5f3ef] sm:p-9">
             <div>
               <NameHeading className="font-display text-3xl font-normal tracking-tight text-[#f5f3ef] sm:text-4xl">
-                Cassy Wu (Kaixin Wu)
+                Kathy Wu (Kaixin Wu)
               </NameHeading>
 
               <div className="mt-3 space-y-1 text-xs leading-relaxed text-stone-300">
@@ -201,15 +198,8 @@ export function ResumeView({
               </dl>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+            <div className="mt-7 border-t border-white/10 pt-5">
               <SocialIcons variant="dark" />
-              <button
-                type="button"
-                onClick={() => setCvOpen(true)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#f5f3ef] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-stone-900 transition hover:bg-[#f23838] hover:text-white"
-              >
-                {zh ? "在线简历" : "View CV"} ↗
-              </button>
             </div>
           </div>
           </section>
@@ -380,8 +370,6 @@ export function ResumeView({
           </div>
         ) : null}
       </div>
-
-      <OnlineCvModal open={cvOpen} onClose={() => setCvOpen(false)} lang={lang} />
     </div>
   );
 }

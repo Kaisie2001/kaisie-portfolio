@@ -4,12 +4,8 @@ type IconVariant = "dark" | "light";
 
 export function SocialIcons({
   variant = "dark",
-  showResume = false,
-  resumeHref = "/resume",
 }: {
   variant?: IconVariant;
-  showResume?: boolean;
-  resumeHref?: string;
 }) {
   const linkClass =
     variant === "dark"
@@ -77,20 +73,6 @@ export function SocialIcons({
           {item.icon}
         </a>
       ))}
-      {showResume ? (
-        <a
-          href={resumeHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={
-            variant === "dark"
-              ? "inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#f5f3ef] transition hover:border-[#f23838] hover:text-[#f23838]"
-              : "inline-flex h-9 items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-800 transition hover:border-stone-900"
-          }
-        >
-          CV PDF <span aria-hidden="true">↗</span>
-        </a>
-      ) : null}
     </div>
   );
 }

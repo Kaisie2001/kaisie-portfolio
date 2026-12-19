@@ -179,8 +179,8 @@ export function LineArtPortrait({ label, language = 'en' }: { label: string; lan
   const busy = state === 'EXPANDING' || state === 'COLLAPSING';
   const expanded = state === 'REVEALED' || state === 'EXPANDING';
   const actionLabel = language === 'zh'
-    ? expanded ? '收起真实肖像，恢复线稿绘制' : '展开 Cassy Wu 的真实艺术肖像'
-    : expanded ? 'Collapse portrait and resume drawing' : 'Reveal Cassy Wu’s art portrait';
+    ? expanded ? '收起真实肖像，恢复线稿绘制' : '展开 Kathy Wu 的真实艺术肖像'
+    : expanded ? 'Collapse portrait and resume drawing' : 'Reveal Kathy Wu’s art portrait';
 
   return <>
     <button ref={rootRef} type="button" className={styles.root}
@@ -194,7 +194,7 @@ export function LineArtPortrait({ label, language = 'en' }: { label: string; lan
         <span ref={photoLayerRef} id={photoId} className={styles.photoLayer} aria-hidden={state !== 'REVEALED'}>
           <img ref={photoRef} className={styles.photo} src={photoSource}
             width={1254} height={1254} loading="eager" decoding="async"
-            alt={language === 'zh' ? 'Cassy Wu 的原始黑白艺术肖像，保留头部、肩膀及上半身' : 'Original black-and-white Cassy Wu portrait, showing head, shoulders and upper body'} />
+            alt={language === 'zh' ? 'Kathy Wu 的原始黑白艺术肖像，保留头部、肩膀及上半身' : 'Original black-and-white Kathy Wu portrait, showing head, shoulders and upper body'} />
         </span>
         <span ref={inkRef} className={styles.inkLayer} aria-hidden={state === 'REVEALED'}>
           <svg className={styles.drawing} viewBox="263.0 145.0 721.0 971.0" role="img" aria-label={label}>

@@ -279,13 +279,13 @@ export function HeroSection({
       <section
         id={embedded ? 'hero' : undefined}
         className={`${styles.hero} ${embedded ? styles.heroEmbedded : ''}`}
-        aria-label="Cassy Wu — About"
+        aria-label="Kathy Wu — About"
         data-hero-version="4-shutter"
         data-animation-complete={complete}
         lang={zh ? 'zh-CN' : 'en'}
       >
         <header className={styles.header}>
-          <span className={styles.name}>Cassy Wu</span>
+          <span className={styles.name}>Kathy Wu</span>
           <nav className={styles.topNav} aria-label="Primary">
             {onExploreResume ? (
               <button type="button" onClick={onExploreResume} className={styles.navAction}>
@@ -359,7 +359,7 @@ export function HeroSection({
                 {currentFrame.kind === 'lineart' ? (
                   <LineArtPortrait
                     language={zh ? 'zh' : 'en'}
-                    label={zh ? 'Cassy Wu 的短发侧脸线稿，持续绘制' : 'Cassy Wu — continuously drawn short-bob side profile'}
+                    label={zh ? 'Kathy Wu 的短发侧脸线稿，持续绘制' : 'Kathy Wu — continuously drawn short-bob side profile'}
                   />
                 ) : currentFrame.kind === 'video' && currentFrame.src ? (
                   <div className={styles.lensMediaClip}>

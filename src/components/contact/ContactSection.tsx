@@ -284,8 +284,8 @@ export function ContactSection({ embedded = false }: { embedded?: boolean }) {
                 className="border-l-2 border-emerald-500 pl-3 text-sm text-emerald-300"
               >
                 {zh
-                  ? "留言已成功发送至 Cassy 的邮箱，感谢你的来信！"
-                  : "Message sent straight to Cassy's inbox. Thank you for reaching out!"}
+                  ? "留言已成功发送至 Kathy 的邮箱，感谢你的来信！"
+                  : "Message sent straight to Kathy's inbox. Thank you for reaching out!"}
               </p>
             ) : null}
 
