@@ -265,6 +265,7 @@
 }
 .positioningText {
   margin: 0;
+  text-wrap: balance;
   font-size: 16.5px;
   font-weight: 500;
   line-height: 1.55;

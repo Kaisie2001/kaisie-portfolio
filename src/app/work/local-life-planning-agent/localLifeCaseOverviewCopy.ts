@@ -25,12 +25,12 @@ export const LOCAL_LIFE_CASE_OVERVIEW_TABS: Record<
       id: "snapshot",
       tabLabel: "Snapshot",
       eyebrow: "Snapshot",
-      title: "From search to executable local plans",
+      title: "From search results to a multi-stop itinerary",
       subtitle:
-        "A Meituan-inspired planning agent that converts one local-life goal into a route-based plan with POI choices, fallback options, and booking-ready actions.",
+        "The agent weighs your preferences and travel time when choosing stops and putting them in order. If the estimated wait is too long, you can compare alternatives.",
       items: [
-        "Input · Hands-free voice conversation",
-        "Clarify · AI asks only missing time/area",
+        "Input · Voice or text",
+        "Clarify · Missing time or area",
         "Output · Main plan + fallback plans",
         "Execution · Booking / ordering / sharing simulation",
       ],
@@ -41,12 +41,12 @@ export const LOCAL_LIFE_CASE_OVERVIEW_TABS: Record<
       eyebrow: "Product Flow",
       title: "How the product experience works",
       subtitle:
-        "The interface turns a vague request into a structured plan users can review, adjust, and execute.",
+        "Review the stops on a timeline, adjust your preferences and try a simulated booking.",
       items: [
         "Voice-first prompt",
-        "Missing-slot follow-up",
+        "Follow-up questions",
         "Route timeline",
-        "Confirm & execute",
+        "Simulate booking",
       ],
     },
     {
@@ -55,7 +55,7 @@ export const LOCAL_LIFE_CASE_OVERVIEW_TABS: Record<
       eyebrow: "Agent Logic",
       title: "How the agent builds the plan",
       subtitle:
-        "The agent uses a tool chain to parse constraints, score POIs, assemble a route, and prepare fallback actions.",
+        "Rules extract trip details, with help from GLM when available. The agent looks up places on OpenStreetMap and falls back to sample data if it finds too few. Local rules rank stops and build the itinerary.",
       items: [
         "Parse intent",
         "Score POIs",
@@ -69,11 +69,11 @@ export const LOCAL_LIFE_CASE_OVERVIEW_TABS: Record<
       id: "snapshot",
       tabLabel: "概览",
       eyebrow: "项目概览",
-      title: "从搜索推荐到可执行方案",
+      title: "从搜索地点到规划多站行程",
       subtitle:
-        "一个美团本地生活规划 Agent，将一句模糊目标转化为路线、POI 组合、备选方案和可执行动作。",
+        "Agent 根据出行偏好和路上耗时等因素筛选地点、安排先后顺序。遇到预计排队太久的餐厅，还可以对比备选方案。",
       items: [
-        "场景 · 免打字语音对话式出行规划",
+        "输入 · 语音或文字",
         "反问 · 仅追问缺失的时间/地点",
         "输出 · 主方案 + 备选方案",
         "执行 · 订位 / 下单 / 分享模拟",
@@ -84,8 +84,8 @@ export const LOCAL_LIFE_CASE_OVERVIEW_TABS: Record<
       tabLabel: "产品流程",
       eyebrow: "产品流程",
       title: "产品体验如何运转",
-      subtitle: "界面将模糊需求转化为用户可以查看、调整并确认执行的结构化方案。",
-      items: ["语音直接提需求", "AI 反问补缺信息", "路线时间轴", "确认并执行"],
+      subtitle: "在时间轴上查看每一站，调整出行偏好，再体验模拟订位。",
+      items: ["语音直接提需求", "补充时间或地点", "路线时间轴", "模拟订位"],
     },
     {
       id: "agentLogic",
@@ -93,7 +93,7 @@ export const LOCAL_LIFE_CASE_OVERVIEW_TABS: Record<
       eyebrow: "Agent 逻辑",
       title: "Agent 如何生成方案",
       subtitle:
-        "Agent 通过工具链解析约束、匹配 POI、组合路线，并准备执行与备选动作。",
+        "先用规则提取出行需求，智谱 GLM 可用时再补充解析。通过 OpenStreetMap 检索地点，结果不足时使用示例点位。地点打分和行程编排由本地规则完成。",
       items: ["解析意图", "POI 打分", "组合路线", "模拟执行"],
     },
   ],

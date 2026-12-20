@@ -593,7 +593,7 @@ function buildVoucherArtifact(params: {
     venueName: safeName(params.poi.name, "活动场地"),
     code: ticketId,
     qrPayload,
-    note: "到店/入场前出示二维码核销。",
+    note: "示例二维码，无法用于到店核销。",
   };
 }
 

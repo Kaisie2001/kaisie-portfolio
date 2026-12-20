@@ -1,16 +1,25 @@
 'use client';
 
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { opticalDuration, opticalFrame, opticalHeroWakeAt, opticalSessionKey } from './opticalMotion';
 import { mountLensAssembly } from './LensAssemblyScene';
 import styles from './optical.module.css';
 
+// Hide the server-rendered curtain before the first paint on a reload.
+const hideSeenIntro = `try{if(sessionStorage.getItem(${JSON.stringify(opticalSessionKey)})==='1')document.currentScript.parentElement.hidden=true}catch{}`;
+
 export function OpticalIntro({forceReplay=false,onReveal,onComplete}:{forceReplay?:boolean;onReveal:()=>void;onComplete:()=>void}){
+  const [seen] = useState(() => {
+    if (forceReplay || typeof window === 'undefined') return false;
+    try { return sessionStorage.getItem(opticalSessionKey) === '1'; }
+    catch { return false; }
+  });
   const root=useRef<HTMLDivElement>(null),stage=useRef<HTMLDivElement>(null);
   const veil=useRef<SVGSVGElement>(null),pupil=useRef<SVGPathElement>(null),caption=useRef<HTMLSpanElement>(null);
   const skipCurrent=useRef<()=>void>(()=>{});
   const id=`precision-pupil-${useId().replace(/:/g,'')}`;
   useEffect(()=>{
+    if (seen) { onComplete(); return; }
     const element=root.current,host=stage.current,curtain=veil.current,hole=pupil.current;
     if(!element||!host||!curtain||!hole){onReveal();onComplete();return;}
     const media=matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,10 +66,9 @@ export function OpticalIntro({forceReplay=false,onReveal,onComplete}:{forceRepla
       if(elapsed>=opticalDuration){finish();return;}
       frame=requestAnimationFrame(tick);
     }
-    let seen=false;try{seen=sessionStorage.getItem(opticalSessionKey)==='1';}catch{}
     if(getComputedStyle(element).visibility==='hidden'){finish();return;}
     element.dataset.state='running';
-    if(media.matches||(!forceReplay&&seen)||location.hash==='#gallery'||location.hash==='#work'||location.hash==='#resume'||location.hash==='#contact')skip();
+    if(media.matches||location.hash==='#gallery'||location.hash==='#work'||location.hash==='#resume'||location.hash==='#contact')skip();
     else{
       try{
         engine=mountLensAssembly(host);element.dataset.renderer='svg';
@@ -80,8 +88,9 @@ export function OpticalIntro({forceReplay=false,onReveal,onComplete}:{forceRepla
       media.removeEventListener('change',motion);document.removeEventListener('visibilitychange',visibility);
       window.removeEventListener('pagehide',leave);window.removeEventListener('popstate',leave);window.removeEventListener('pageshow',pageShow);
     };
-  },[forceReplay,onReveal,onComplete]);
-  return <div ref={root} className={styles.overlay} data-optical-intro data-state="pending" data-phase="detach" aria-label="Optical line opening animation">
+  },[seen,onReveal,onComplete]);
+  return <div ref={root} hidden={seen} className={styles.overlay} data-optical-intro data-state="pending" data-phase="detach" aria-label="Optical line opening animation">
+    {!forceReplay && <script dangerouslySetInnerHTML={{ __html: hideSeenIntro }} />}
     <svg ref={veil} className={styles.curtain} width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <filter id={`${id}-edge`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".65" /></filter>

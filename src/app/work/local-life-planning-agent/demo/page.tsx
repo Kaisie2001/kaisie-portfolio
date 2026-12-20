@@ -5,7 +5,7 @@ import { LocalLifeDemoApp } from "./LocalLifeDemoApp";
 export const metadata: Metadata = {
   title: "Local-life Planning Agent Demo",
   description:
-    "Interactive prototype for the Meituan local-life planning agent case study.",
+    "Try the local trip planner from a two-person Meituan AI Hackathon project. Bookings and orders are simulated.",
 };
 
 export default function LocalLifePlanningAgentDemoPage() {

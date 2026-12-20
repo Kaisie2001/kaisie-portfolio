@@ -1,11 +1,12 @@
 "use client";
 
-import { use } from "react";
+import { use, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PROJECT_CATEGORIES } from "@/lib/projectsCatalog";
 import { WorkGallerySection } from "@/components/gallery/WorkGallerySection";
+import { restoreGalleryScroll } from "@/components/gallery/GalleryNavigation";
 
 export default function ProjectsPage({
   searchParams,
@@ -17,9 +18,14 @@ export default function ProjectsPage({
   const router = useRouter();
   const selected = PROJECT_CATEGORIES.find((cat) => cat.id === category)?.id ?? "all";
   const title = lang === "zh" ? "项目" : "Projects";
+  const scroller = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (scroller.current) restoreGalleryScroll(scroller.current);
+  }, []);
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto bg-[#050505] text-[#f5f3ef]">
+    <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto bg-[#050505] text-[#f5f3ef]">
       <header className="mx-auto max-w-[1160px] px-[clamp(18px,4.5vw,56px)] pt-10">
         <Link href="/#gallery" className="text-sm text-stone-400 hover:text-white">
           ← {lang === "zh" ? "返回作品集" : "Back to Portfolio"}

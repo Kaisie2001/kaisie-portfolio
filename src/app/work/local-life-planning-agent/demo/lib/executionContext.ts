@@ -186,6 +186,7 @@ export function buildTraceFoldSummary(selectedPlanType: SelectedPlanType) {
 
 export function buildEnhancedShareText(params: {
   originalShareText: string;
+  tripDetails?: string;
   travelSettings: TravelSettings;
   currentPlanLabel: string;
   selectedPlanType: SelectedPlanType;
@@ -215,12 +216,11 @@ export function buildEnhancedShareText(params: {
     .filter(Boolean)
     .join("");
 
-  const original = params.originalShareText?.trim();
-  if (!original) return enhanced;
-  if (original.includes(params.travelSettings.startTime) && original.includes(durationLabel)) {
-    return original;
+  // The executor's draft can describe a different route from the one selected.
+  if (params.selectedPlanType === "main" && !slots.length) {
+    return params.originalShareText?.trim() || enhanced;
   }
-  return `${enhanced}\n\n${original}`;
+  return params.tripDetails ? `${enhanced}\n\n${params.tripDetails}` : enhanced;
 }
 
 export function buildExecutionUiContext(params: {

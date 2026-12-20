@@ -87,7 +87,7 @@ export function MockQrCode({ seed, size = 21, className }: MockQrCodeProps) {
         </svg>
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <span className="rounded-md bg-meituan-yellow px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-meituan-ink shadow-sm">
-            美团
+            示例
           </span>
         </div>
       </div>

@@ -207,7 +207,7 @@ export function BookingVoucherCard({ voucher }: BookingVoucherCardProps) {
 }
 
 export function appendVoucherShareLine(shareText: string) {
-  const line = "我这边已经生成预约凭证，到店出示二维码即可。";
+  const line = "这是模拟预约，二维码仅供演示，无法到店核销。";
   if (!shareText.trim()) return line;
   if (shareText.includes(line)) return shareText;
   return `${shareText.trim()} ${line}`;

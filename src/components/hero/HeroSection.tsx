@@ -484,9 +484,11 @@ export function HeroSection({
             {/* Clear Constant Positioning Statement directly below big headline */}
             <div className={`${styles.positioningWrap} ${complete ? styles.visible : ''}`}>
               <p className={styles.positioningText}>
-                {zh
-                  ? '智慧城市 · 空间智能 · AI 与交互原型 —— 把复杂的城市议题，做成可落地的空间分析与交互工具。'
-                  : 'Smart City · Spatial Intelligence · AI & Interactive Prototyping — turning complex urban challenges into testable tools.'}
+                {zh ? (
+                  <>我关注城市环境中的出行行为与人机交互，通过空间研究、<span className="whitespace-nowrap">产品设计</span>与 AI 交互原型，探索技术如何回应日常生活中的真实需求。</>
+                ) : (
+                  <>My work explores how people move through cities and interact with technology, drawing on spatial research, <span className="whitespace-nowrap">product design</span> and interactive AI prototyping.</>
+                )}
               </p>
             </div>
 

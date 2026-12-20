@@ -5,6 +5,7 @@ import Link from "next/link";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ResumeView } from "@/app/resume/ResumeView";
 import { ProjectLenses } from "@/components/gallery/ProjectLenses";
+import { restoreGalleryScroll } from "@/components/gallery/GalleryNavigation";
 import { PhotographyStrip } from "@/components/photography/PhotographyStrip";
 import { ContactSection } from "@/components/contact/ContactSection";
 import type { Lang } from "@/lib/portfolioCopy";
@@ -110,7 +111,7 @@ export function UnifiedExperience({
     const host = scrollerRef.current;
     if (!host || introPending) return;
 
-    if (location.hash) {
+    if (!restoreGalleryScroll(host) && location.hash) {
       const initialTarget = resolveHashTarget(location.hash);
       if (initialTarget !== "hero") {
         requestAnimationFrame(() => scrollToSection(initialTarget, false));

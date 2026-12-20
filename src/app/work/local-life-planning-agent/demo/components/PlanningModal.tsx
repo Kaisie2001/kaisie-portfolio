@@ -2,9 +2,9 @@
 
 const planningSteps = [
   "识别时间、人群、预算与偏好",
-  "解析导入地点",
-  "地点不足时补充附近可成行地点",
-  "检查排队、营业、路线衔接",
+  "匹配候选地点",
+  "按偏好和距离为地点打分",
+  "安排行程和备选方案",
 ];
 
 type PlanningModalProps = {
@@ -37,7 +37,7 @@ export function PlanningModal({ open, step }: PlanningModalProps) {
               <h2 id="planning-modal-title" className="text-base font-extrabold text-meituan-ink">
                 正在帮你排路线
               </h2>
-              <p className="mt-1 text-sm leading-5 text-black/55">按距离、排队、营业状态自动补齐，马上就好。</p>
+              <p className="mt-1 text-sm leading-5 text-black/55">排队时长、营业和可订状态均为模拟数据。</p>
             </div>
           </div>
 

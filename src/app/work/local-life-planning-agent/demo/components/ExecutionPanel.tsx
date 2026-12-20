@@ -47,7 +47,7 @@ type ExecutionStatus = "idle" | "running" | "done";
 
 const RUNNING_STEP_MS = 450;
 const DEMO_EXECUTION_NOTE =
-  "当前为 demo 模拟执行，真实产品可接入美团/点评预订、排队、购票与地图导航服务。";
+  "订位、取号和下单均为模拟。可复制行程自行分享，系统不会代发消息。";
 
 const ARTIFACT_DISPLAY_ORDER: Record<ExecutionArtifact["type"], number> = {
   scheduledQueue: 0,
@@ -110,7 +110,7 @@ function delay(ms: number) {
 }
 
 export function getExecutionModalTitle(status: ExecutionStatus) {
-  if (status === "done") return "已为你安排好";
+  if (status === "done") return "模拟执行完成";
   if (status === "running") return "正在安排";
   return "确认并模拟执行";
 }
@@ -279,7 +279,7 @@ export function ExecutionPanelBody({
             <div className="mb-3">
               {!isModal ? (
                 <h2 data-testid="execution-complete-title" className="text-base font-extrabold text-meituan-ink">
-                  已为你安排好
+                  模拟执行完成
                 </h2>
               ) : null}
               <p className={`text-[11px] leading-5 text-black/50 ${isModal ? "" : "mt-1"}`}>
@@ -373,9 +373,10 @@ export function useExecutionPanelState(props: ExecutionPanelProps) {
 
     const result = await executePromise;
     const shareStep = result.find((step) => step.toolName === "GenerateShareText" && step.status === "success");
-    const originalShareText = (shareStep?.response as { shareText?: string } | undefined)?.shareText ?? "";
+    const draft = shareStep?.response as { shareText?: string; tripDetails?: string } | undefined;
     let enhancedShareText = buildEnhancedShareText({
-      originalShareText,
+      originalShareText: draft?.shareText ?? "",
+      tripDetails: draft?.tripDetails,
       travelSettings,
       currentPlanLabel,
       selectedPlanType,

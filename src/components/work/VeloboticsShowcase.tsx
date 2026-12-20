@@ -105,8 +105,8 @@ export function VeloboticsShowcase() {
           </Link>
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#f23838]">
             {zh
-              ? "智能出行 · 智行者科技有限公司实习"
-              : "Smart Mobility · Beijing Velobotics"}
+              ? "智行者科技有限公司 · 产品经理实习生"
+              : "Beijing Velobotics · Product Management Intern"}
           </span>
         </div>
 
@@ -120,15 +120,15 @@ export function VeloboticsShowcase() {
             </h1>
             <p className="font-mono text-xs tracking-wide text-stone-400 sm:text-sm">
               {zh
-                ? "4 套可在线实操 Web 原型：车机 HMI、LUM 语音×发音纠正台、2.5D 角色动作台与圆明园 3D 游戏场景"
-                : "Four live interactive prototypes: Cockpit HMI, LUM Voice Lab, 2.5D Motion Rig & Yuanmingyuan Three.js World"}
+                ? "离线车机 HMI 模拟器 · LUM Voice Lab 语音试听、发音纠正与 P4.75 LED 表情预览 · 2.5D 角色动作测试台 · 圆明园大水法 Three.js 漫游原型"
+                : "Offline cockpit HMI simulator · LUM Voice Lab for voice comparison, pronunciation and P4.75 LED previews · 2.5D Motion Rig for testing character movements · Playable Three.js scene of the Dashuifa ruins"}
             </p>
           </div>
 
           <p className="max-w-3xl text-[15px] leading-relaxed text-[#c8c4bc] sm:text-[16px]">
             {zh
-              ? "在自动驾驶景区观光车场景中，游客很少主动开口与车载 AI 对话，瓶颈并不在于内容需求，而在于首次唤醒门槛与视听反馈脱节。实习期间，我独立搭建了离线可实操的车机 HMI 演示系统（BUDI-HMI-Demo）、带发音纠正与 P4.75 LED 模拟的语音工作台（LUM Voice Lab）、BUDI 3D/2.5D 角色与交互动作工程，以及基于 Three.js 的圆明园 3D 漫游游戏沙盘。"
-              : "On autonomous sightseeing shuttles, low AI engagement stemmed from a first-use onboarding barrier rather than lack of visitor interest. Across this internship, I built four interactive web systems—a 2048×1280 cockpit HMI simulator, the LUM Voice Lab with pronunciation overrides & P4.75 LED preview, a 2.5D character motion rig, and a playable Three.js Yuanmingyuan 3D exploration scene."}
+              ? "运营数据显示，很少有游客使用无人观光车上的 AI 导览。我设计了一个探索游戏，让 BUDI 在游客接近景点时主动开口。我负责角色形象、性格和语音交互设计，用 MiniMax TTS 测试音色、语调与表情的配合。我独立开发并验证了这里的四个网页 Demo。大水法是我用 Three.js 和 WebGL 搭建的圆明园 10 站导览原型中的一站。研发团队实现了我设计的角色和交互方案。我参与的实车测试涵盖车前柔性屏的表情显示、车载语音，以及 BUDI 在车机 HMI 上的呈现和交互效果。"
+              : "Few visitors used the AI guide on our driverless sightseeing shuttles, so I designed a game in which BUDI speaks up as visitors approach each stop. I designed BUDI’s appearance, personality and voice interactions, using MiniMax TTS to test how tone and intonation worked with each expression. I independently built and tested all four web demos. Dashuifa is one of ten stops in the Yuanmingyuan tour I prototyped in Three.js and WebGL. The engineering team implemented my character and interaction designs. During in-vehicle testing, I helped evaluate the facial expressions on the shuttle’s flexible front display, the onboard voice prompts and how BUDI looked and responded on the cockpit screen."}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -453,8 +453,8 @@ export function VeloboticsShowcase() {
                         : "Interactive 2.5D Motion Playground (V0.21120)."}
                     </span>{" "}
                     {zh
-                      ? "右侧就是车机内接入的 BUDI 2.5D 角色本体，可直接点击角色或下方控制按钮触发 Melt（融化）、Startled（惊吓）、Jump（跃起）以及 Start / Complete / Cancel / Fail Thinking 状态流转。"
-                      : "Interact directly with the shipped 2.5D BUDI character rig—click BUDI or trigger Melt, Startled, Jump, and Start / Complete / Cancel / Fail Thinking transitions live."}
+                      ? "在这个 2.5D 角色动作测试台中，点击 BUDI 或下方控制按钮，可触发 Melt（融化）、Startled（惊吓）、Jump（跃起）以及 Start / Complete / Cancel / Fail Thinking 状态流转。"
+                      : "Use the 2.5D Motion Rig to test BUDI’s movements. Click BUDI or use the controls to trigger Melt, Startled and Jump, or try the Start / Complete / Cancel / Fail Thinking transitions."}
                   </li>
                   <li className="relative pl-5 text-[15px] leading-relaxed text-[#bcb9b2]">
                     <span
@@ -573,10 +573,10 @@ export function VeloboticsShowcase() {
           <section className="space-y-8 border-t border-white/15 pt-16">
             <div className="text-center">
               <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#f23838]">
-                Outcome · Product & Engineering Handover
+                BUDI · Internship Project
               </p>
               <h2 className="mt-2 font-display text-3xl font-normal tracking-tight text-[#f5f3ef] sm:text-4xl">
-                {zh ? "完整交付清单与工程沉淀" : "Final Outcome & Shipped Artifacts"}
+                {zh ? "交互原型与设计工具" : "Interactive Prototypes & Design Tools"}
               </h2>
             </div>
 

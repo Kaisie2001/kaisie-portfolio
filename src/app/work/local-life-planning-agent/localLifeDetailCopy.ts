@@ -16,8 +16,8 @@ export const LOCAL_LIFE_INTERACTIVE_DEMO_TITLE: Record<Lang, string> = {
 };
 
 export const LOCAL_LIFE_INTERACTIVE_DEMO_COPY: Record<Lang, string> = {
-  en: "Voice-first AI right on launch — tap the mic to speak your plan. If time or location is missing, the AI follows up naturally so you can reply by voice and jump straight into the route map.",
-  zh: "打开即进入语音 AI 对话——无需手动填表，点击麦克风说出你想怎么安排；若漏掉时间或地点，AI 会语音反问，再次语音回复即可直出完整行程路线。",
+  en: "Try asking in Mandarin by voice or text, or tap “示例试说” for a sample. Leave out the time or area to see how the agent follows up.",
+  zh: "点击麦克风说出计划，也可以打字或点“示例试说”。试着先不说时间或地点，看看 Agent 会怎么追问。",
 };
 
 export const LOCAL_LIFE_INTERACTIVE_DEMO_CTA: Record<Lang, string> = {
@@ -28,51 +28,51 @@ export const LOCAL_LIFE_INTERACTIVE_DEMO_CTA: Record<Lang, string> = {
 export const LOCAL_LIFE_DEMO_STEPS: Record<Lang, DemoStep[]> = {
   en: [
     {
-      title: "Speak directly — zero form filling",
+      title: "Speak, type or try a sample",
       description:
-        "Launch straight into a voice-first AI stage. Describe where you want to go, preferences, or constraints in natural speech (with live Web Speech API or one-tap voice stream demos).",
+        "Supported browsers use the Web Speech API to recognize Mandarin. If the microphone is unavailable, type your request or try the sample transcript.",
     },
     {
-      title: "Conversational follow-up on missing slots",
+      title: "Fill in the missing details",
       description:
-        "If critical details like departure time or neighborhood are omitted, the AI asks a concise follow-up question instead of showing a form—answer by voice to merge constraints seamlessly.",
+        "If the departure time or area is missing, the agent asks for it. It combines your reply with the original request before planning.",
     },
     {
       title: "Review the generated route",
       description:
-        "See how the agent turns spoken constraints into a sequence of activity, dining, and follow-up stops plotted on the live street map.",
+        "Follow the stops on the map and check estimated travel times on the timeline. The lines show visit order only, without turn-by-turn directions.",
     },
     {
       title: "Open POI details & compare fallbacks",
       description:
-        "Inspect why each stop was selected and switch to backup plans if queues rise or reservations are tight.",
+        "See why each stop was chosen and compare alternatives. Ratings, prices, wait times, opening status and reservation availability are simulated, even for places found on OpenStreetMap.",
     },
     {
       title: "Simulate booking & execution",
       description:
-        "Preview reservation, ordering, ticketing, and sharing actions inside the itinerary flow.",
+        "Simulate a booking, joining a waitlist or placing an order. You can copy the itinerary to share it yourself. The demo sends nothing to merchants or friends.",
     },
   ],
   zh: [
     {
-      title: "打开即语音对话，告别繁琐输入",
-      description: "进入页面直接进入免表单语音 AI 助手，按住说话即可口述想法与忌口偏好，无需任何手动文字输入（支持浏览器实时语音识别或一键模拟语音流）。",
+      title: "语音、文字与示例输入",
+      description: "支持语音识别的浏览器通过 Web Speech API 识别普通话。麦克风不可用时，可以打字或用预设文本体验对话。",
     },
     {
-      title: "关键信息缺失时 AI 语音反问",
-      description: "如果未提及出发时间或活动地点/商圈，AI 会像对话伙伴一样自然反问关键缺口，再次通过语音简短补充即可自动融合上下文并开始规划。",
+      title: "补充时间或地点",
+      description: "如果缺少出发时间或活动区域，Agent 会追问，并结合你的回答和最初的需求安排行程。",
     },
     {
       title: "地图路线与时间轴生成",
-      description: "观察 Agent 如何将口述诉求转化为串联活动、餐饮与休息节点的沿街可成行路线。",
+      description: "对照地图和时间轴查看各站顺序与预计耗时。站点间的连线仅作示意，不提供逐路段导航。",
     },
     {
       title: "查看 POI 依据与备选兜底",
-      description: "点击地图点位或卡片了解入选理由，并可在排队较长或订位受限时一键切换备选方案。",
+      description: "查看各站的入选理由，切换备选方案。即使地点来自 OpenStreetMap，评分、价格、排队时长、营业和可订状态也都是模拟数据。",
     },
     {
       title: "模拟执行订位与分享",
-      description: "在行程流内预览订座、取号、优惠券核销与同行分享动作。",
+      description: "体验模拟订位、取号和下单，生成可复制的行程文案。原型不会向商家提交订单，也不会自动发消息给同行人。",
     },
   ],
 };

@@ -1,19 +1,19 @@
 import type { Lang } from "@/lib/portfolioCopy";
 
 export const LOCAL_LIFE_PROJECT_TITLE: Record<Lang, string> = {
-  en: "Meituan Local-life Planning Agent",
-  zh: "美团本地生活规划 Agent",
+  en: "Local-Life Multi-Stop Planning Agent",
+  zh: "本地生活多站点规划 Agent",
 };
 
 export const LOCAL_LIFE_PROJECT_SUBTITLE: Record<Lang, string> = {
-  en: "A voice-first local-life planning AI: press and speak your plan, answer a quick voice follow-up only if time or area is missing, and get an executable multi-stop route.",
-  zh: "打开即可语音对话的本地生活规划 AI：按住说话直接描述需求，若缺时间或地点则由 AI 语音反问补齐，随即自动规划完整行程。",
+  en: "A teammate and I built the first prototype for the Meituan AI Hackathon. We explored how to turn a request like “coffee, then dinner nearby” into a single itinerary.",
+  zh: "我和一位队友在美团 AI 黑客松期间完成了最初的原型。我们从本地生活场景出发，尝试把“先喝杯咖啡，再在附近吃晚饭”这样的需求串成一趟行程。",
 };
 
 export const LOCAL_LIFE_PROJECT_META = {
-  title: "Meituan Local-life Planning Agent",
+  title: "Local-Life Multi-Stop Planning Agent",
   description:
-    "Meituan-inspired hackathon prototype: turn one sentence into a Saturday route—photogenic spots, dinner, fallbacks, and simulated booking.",
+    "A two-person project for the Meituan AI Hackathon. Plan a multi-stop outing by voice or text, compare alternatives and simulate a booking.",
 } as const;
 
 export const LOCAL_LIFE_PROJECT_EYEBROW: Record<Lang, string> = {

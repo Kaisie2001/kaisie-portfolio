@@ -75,18 +75,18 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     number: "01",
     year: "2026",
     domain: {
-      en: "Smart Mobility · Beijing Velobotics Internship",
-      zh: "智能出行 · 智行者科技产品实习",
+      en: "Smart Mobility · Product Management Intern at Velobotics",
+      zh: "智能出行 · 智行者科技产品经理实习生",
     },
     title: {
       en: "BUDI Cockpit HMI, Voice Director & AI Companion Design",
       zh: "智驾观光车 HMI 交互、语音工作台与 AI 角色设计",
     },
     objective: {
-      en: "Diagnosed first-use interaction barriers on autonomous sightseeing shuttles and shipped a working 2048×1280 cockpit HMI demo (BUDI-HMI-Demo), an emotion-synced MiniMax TTS audition workbench (lum-voice-director), and 3D/2.5D BUDI companion IP styling.",
-      zh: "围绕景区智驾观光车降低首次开口门槛，独立交付离线可实操车机 HMI 演示系统（BUDI-HMI-Demo）、语音×灯语同步工作台（lum-voice-director）及 BUDI 角色造型与多态动效规范。",
+      en: "I designed how BUDI, the AI guide on a driverless sightseeing shuttle, looks, speaks and interacts with visitors. I independently built and tested four web demos covering the cockpit interface, voice and LED expressions, character motion and a 3D tour.",
+      zh: "我负责无人观光车 AI 导览助手 BUDI 的交互、角色和语音设计，独立开发并验证了四个网页 Demo，分别用于模拟车机交互、试听语音与预览灯语、测试角色动作和体验圆明园 3D 导览。",
     },
-    methods: "Cockpit HMI Demo · Voice Director & TTS · AI Character Styling · 2.5D/3D Rig",
+    methods: "BUDI-HMI-Demo (2048×1280) · lum-voice-director (MiniMax TTS) · 3D Character Design · 2.5D Motion Rig · Three.js / WebGL",
     coverImage: "/images/projects/budi-character-design.png",
     coverAlt: {
       en: "BUDI AI companion character design sheet with wheel-inspired crown rings and translucent visor",
@@ -101,18 +101,18 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     number: "02",
     year: "2026",
     domain: {
-      en: "AI Agent Workflow · Geospatial Routing & Live Demo",
-      zh: "AI Agent 工作流 · 空间路径规划与在线 Demo",
+      en: "Meituan AI Hackathon · Interactive prototype",
+      zh: "美团 AI 黑客松 · 交互原型",
     },
     title: {
       en: "Local-Life Multi-Stop Planning Agent",
-      zh: "本地生活多站点规划与执行 Agent",
+      zh: "本地生活多站点规划 Agent",
     },
     objective: {
-      en: "Voice-first planning AI: speak your intent hands-free, let the agent follow up by voice only if key details like time or location are missing, and generate multi-factor POI routes with fallback logic and booking simulation.",
-      zh: "打开即可语音对话的本地生活规划 AI：无需手动填表，用户直接口述需求，仅在缺时间或地点时由 AI 语音反问补齐，随即完成多因子 POI 评分、主备路径规划与执行模拟。",
+      en: "Describe an outing by voice or text. The agent asks for any missing time or location, ranks places and suggests a multi-stop itinerary with alternatives. You can also try a simulated booking.",
+      zh: "用语音或文字描述出行计划。Agent 会追问缺失的时间或地点，按偏好为候选地点打分，排出多站行程，并提供备选方案和模拟订位体验。",
     },
-    methods: "Next.js 15 · OpenStreetMap · GeoRouter · Constraint Parsing · Fallback Logic",
+    methods: "Next.js · Web Speech API · GLM · OpenStreetMap · Rule-based planning",
     coverImage: "/images/projects/local-life-cover.jpg",
     coverAlt: {
       en: "Isometric dark obsidian urban model with a golden acoustic voice core radiating a multi-stop primary and backup route across three lit destinations",

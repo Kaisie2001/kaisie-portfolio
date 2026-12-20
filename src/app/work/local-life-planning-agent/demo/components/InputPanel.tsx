@@ -487,7 +487,7 @@ export function InputPanel({
         <div className="mt-3 min-h-[3rem] px-2 text-center">
           {loading ? (
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-black/60">
-              GLM-4 正在理解并检索实景地点…
+              正在解析出行需求…
             </p>
           ) : liveTranscript ? (
             <p

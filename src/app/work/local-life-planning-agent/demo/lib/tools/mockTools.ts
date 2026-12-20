@@ -77,17 +77,20 @@ export async function generateShareText(params: {
   restaurantName?: string;
   fallbackHint?: string;
   profileHint?: string;
-}): Promise<{ shareText: string }> {
+}): Promise<{ shareText: string; tripDetails: string }> {
   await sleep(60);
+  const tripDetails = [
+    `通勤尽量控制在 ${params.maxCommuteMinutes} 分钟内，人数 ${params.partySize}。`,
+    params.profileHint ? `偏好：${params.profileHint}` : "",
+  ].join("");
   const parts = [
     `搞定了！${params.startTime} 出发，计划玩 ${Math.round(params.durationMinutes / 60)} 小时左右。`,
     params.activityName ? `先去 ${params.activityName}。` : "先去一个就近活动点。",
     params.restaurantName ? `然后去 ${params.restaurantName} 吃饭。` : "然后安排一顿就近用餐。",
-    `通勤尽量控制在 ${params.maxCommuteMinutes} 分钟内，人数 ${params.partySize}。`,
-    params.profileHint ? `偏好：${params.profileHint}` : "",
+    tripDetails,
     params.fallbackHint ? `备选：${params.fallbackHint}` : "",
   ].filter(Boolean);
-  return { shareText: parts.join("") };
+  return { shareText: parts.join(""), tripDetails };
 }
 
 export async function reserveTable(params: { poi: ScoredPoi; partySize: number; time: string }): Promise<{ reservationId: string }> {

@@ -407,7 +407,7 @@ export function LocalLifeDemoApp({ mode }: LocalLifeDemoAppProps) {
               <h1 className="min-w-0 flex-1 truncate text-sm font-extrabold text-meituan-ink">你的路线已就绪</h1>
               {parserSource === "llm" || poiSource === "osm" ? (
                 <span className="shrink-0 rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] font-semibold text-black/55">
-                  {parserSource === "llm" ? "GLM-4" : "Rule"} · {poiSource === "osm" ? "OSM 实景点位" : "示范点位"}
+                  {parserSource === "llm" ? "GLM + 规则" : "规则"} · {poiSource === "osm" ? "OSM 点位" : "示范点位"}
                 </span>
               ) : null}
             </header>
