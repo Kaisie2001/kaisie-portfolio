@@ -1,0 +1,71 @@
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: min(100%, 910px);
+  margin: clamp(28px, 2.8vw, 44px) auto 26px;
+}
+.entry {
+  --angle: -10deg;
+  --lift: -16px;
+  position: relative;
+  display: block;
+  width: clamp(100px, 22vw, 196px);
+  justify-self: center;
+  isolation: isolate;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.entry[data-medium=animation] { --angle: 7deg; top: -4px; width: clamp(100px, 22vw, 192px); }
+.entry::before {
+  content: "";
+  position: absolute;
+  inset: 7% 0 0 5%;
+  background: black;
+  border-radius: 6%;
+  transform: translate(4%, 2%) rotate(var(--angle));
+  filter: blur(calc(9px + var(--selected, 0) * 9px));
+  opacity: calc(.97 - var(--selected, 0) * .21);
+  transition: transform 350ms, opacity 350ms, filter 350ms;
+  z-index: -1;
+}
+.card {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transition: transform 420ms cubic-bezier(.2,.8,.25,1.16), filter 320ms;
+}
+.entry:focus-visible { outline: none; }
+.entry:focus-visible .card { outline: 2px solid #ffdaab; outline-offset: 8px; border-radius: 6%; }
+.focus { transform-origin: 0 0; }
+@media (hover:hover) and (pointer:fine) {
+  .entry:hover { --selected: 1; }
+}
+.entry:focus-visible, .entry:active, .entry[data-pressed=true] { --selected: 1; }
+.entry .card {
+  transform: translateY(calc(var(--selected, 0) * var(--lift)))
+    rotate(calc(var(--angle) * (1 - .48 * var(--selected, 0))))
+    scale(calc(1 + .052 * var(--selected, 0)));
+  filter: brightness(calc(1 + .08 * var(--selected, 0)));
+}
+.entry:is(:active,[data-pressed=true]) .card { transition-duration: 70ms; }
+@keyframes focus {
+  0% { transform: scale(1.15); } 60% { transform: scale(.72); } 100% { transform: scale(.84); }
+}
+@keyframes bounce {
+  0% { transform: translate(-120px,0); } 50% { transform: translate(-60px,-31px); }
+  85% { transform: translate(0,0); } 93% { transform: translate(0,-5px); } 100% { transform: translate(0,0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entry:is(:hover,:focus-visible,:active,[data-pressed=true]) .focus { animation: focus 400ms ease-out both; }
+  .entry:is(:hover,:focus-visible,:active,[data-pressed=true]) .ball { animation: bounce 640ms ease-in-out both; }
+}
+@media (max-width: 640px) {
+  .entry, .entry[data-medium=animation] { width: min(33vw, 163px); --lift: -10px; }
+  .pair { margin: 32px auto 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry .card { transform: rotate(var(--angle)); transition: none; }
+  .entry::before { transition: none; filter: blur(9px); }
+}

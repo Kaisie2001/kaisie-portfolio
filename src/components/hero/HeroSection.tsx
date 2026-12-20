@@ -1,5 +1,7 @@
 'use client';
+import { SoundToggle, useSelectionSound } from "@/components/SelectionSound";
 import { useEffect, useRef, useState } from 'react';
+import { playground } from "@/lib/playground";
 import Link from 'next/link';
 import styles from './HeroSection.module.css';
 import { LineArtPortrait } from './LineArtPortrait';
@@ -181,6 +183,7 @@ export function HeroSection({
   onExploreWorks?: () => void;
   onExploreContact?: () => void;
 } = {}) {
+  const { enabled: soundEnabled } = useSelectionSound();
   const [internalLang, setInternalLang] = useState<'en' | 'zh'>('en');
   const lang = externalLang ?? internalLang;
   const [revealed, setRevealed] = useState(letterCount);
@@ -253,7 +256,7 @@ export function HeroSection({
   const triggerShutter = (targetIndex?: number) => {
     if (shutterTimer.current !== undefined) clearTimeout(shutterTimer.current);
     if (shutterResetTimer.current !== undefined) clearTimeout(shutterResetTimer.current);
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (soundEnabled && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       playMechanicalShutter();
     }
     setShutterCount((c) => c + 1);
@@ -286,7 +289,7 @@ export function HeroSection({
       >
         <header className={styles.header}>
           <span className={styles.name}>Kathy Wu</span>
-          <nav className={styles.topNav} aria-label="Primary">
+          <nav data-selection-sound className={styles.topNav} aria-label="Primary">
             {onExploreResume ? (
               <button type="button" onClick={onExploreResume} className={styles.navAction}>
                 {zh ? '履历' : 'Resume'}
@@ -305,8 +308,8 @@ export function HeroSection({
                 {zh ? '项目' : 'Projects'}
               </Link>
             )}
-            <Link href="/photography" className={styles.navAction}>
-              {zh ? '摄影' : 'Photos'}
+            <Link href={playground.href} className={styles.navAction}>
+              {zh ? playground.zh : playground.en}
             </Link>
             {onExploreContact ? (
               <button type="button" onClick={onExploreContact} className={styles.navAction}>
@@ -318,7 +321,8 @@ export function HeroSection({
               </Link>
             )}
           </nav>
-          <div className={styles.languages} aria-label="Language">
+          <div className={styles.languages}>
+            <SoundToggle />
             <button type="button" aria-pressed={!zh} onClick={() => setLang('en')}>EN</button>
             <span>/</span>
             <button type="button" aria-pressed={zh} onClick={() => setLang('zh')}>中文</button>

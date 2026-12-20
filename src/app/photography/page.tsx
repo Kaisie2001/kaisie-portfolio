@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import { PhotographyAlbum } from "@/components/photography/PhotographyAlbum";
-
-export const metadata: Metadata = {
-  title: "Photography",
-  description: "Online photography album by Kathy Wu.",
-};
+import { redirect } from "next/navigation";
 
 export default function PhotographyPage() {
-  return <PhotographyAlbum />;
+  redirect("/playground?view=photography");
 }

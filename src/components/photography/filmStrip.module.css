@@ -1,7 +1,8 @@
 .stack {
   container-type: inline-size;
   max-width: 980px;
-  margin: 54px auto 32px;
+  width: 100%;
+  margin: 0 auto;
   padding-inline: 2%;
   isolation: isolate;
 }
@@ -69,7 +70,6 @@
   border-radius: 2px;
 }
 @media (max-width: 600px) {
-  .stack { margin-block: 32px 12px; }
   .strip { width: 90%; --pitch: 2.6cqw; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .frame:last-child { display: none; }
   .strip + .strip { margin-top: 0; }

@@ -57,7 +57,7 @@ export function GalleryNavigation() {
     }
 
     const home = pathname === "/";
-    if (!home && pathname !== "/projects" && !isCase(pathname)) return;
+    if (!home && pathname !== "/projects" && pathname !== "/playground" && !isCase(pathname)) return;
     // Filtering replaces the URL but stays on the same history entry.
     const origin: ReturnPath | undefined = history.state?.galleryReturn;
 
@@ -73,8 +73,8 @@ export function GalleryNavigation() {
       }
 
       if (pathname !== "/" && pathname !== "/projects") return;
-      const gallery = link.closest<HTMLElement>("#gallery");
-      if (!gallery || (home ? link.pathname !== "/projects" : !isCase(link.pathname))) return;
+      const gallery = link.closest<HTMLElement>("#gallery, #playground");
+      if (!gallery || (home ? !["/projects", "/playground"].includes(link.pathname) : !isCase(link.pathname))) return;
       const host = home ? document.getElementById("cassy-unified-experience") : gallery.parentElement;
       if (!host) return;
       history.replaceState({

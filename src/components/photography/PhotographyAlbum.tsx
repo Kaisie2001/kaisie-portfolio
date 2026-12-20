@@ -1,11 +1,74 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import { PhotographyStrip } from "./PhotographyStrip";
+import { playground, sesame } from "@/lib/playground";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PHOTOGRAPHY_COLLECTION as photos } from "@/lib/photographyCatalog";
 
-export function PhotographyAlbum() {
+const views = [
+  { id: "all", en: "All", zh: "全部" },
+  { id: "photography", en: "Photography", zh: "摄影" },
+  { id: "animation", en: "Animation", zh: "动画" },
+] as const;
+
+type View = (typeof views)[number]["id"];
+
+function MediumEntries({ lang }: { lang: "zh" | "en" }) {
+  return (
+    <div className="grid grid-cols-1 gap-8">
+      {views.slice(1).map(item => (
+        <Link key={item.id} href={`${playground.href}?view=${item.id}`} replace scroll={false}
+          className="group block border-white/15 focus-visible:outline-2 focus-visible:outline-amber-400 not-first:border-t not-first:pt-8">
+          <h2 className="flex items-center justify-between font-display text-3xl group-hover:text-amber-200">
+            {item[lang]} <span aria-hidden="true" className="font-sans text-lg">↗</span>
+          </h2>
+          <div className="mx-auto grid w-full max-w-3xl items-center py-8 sm:py-10">
+            {item.id === "photography" ? <PhotographyStrip /> : (
+              <div className="mx-auto grid w-[84%] max-w-xl grid-cols-3 gap-1.5 sm:gap-3">
+                {["snowfall", "crack", "winding"].map((frame, index) => (
+                  <Image key={frame} unoptimized src={`/sesame/${frame}.webp`} alt="" width={400} height={500}
+                    className="w-full shadow-lg motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-2"
+                    style={{ transitionDelay: `${index * 75}ms` }} />
+                ))}
+              </div>
+            )}
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function FilmEntry({ lang }: { lang: "zh" | "en" }) {
+  const zh = lang === "zh";
+  return (
+    <Link href={sesame.href} className="group mb-6 block focus-visible:outline-2 focus-visible:outline-amber-400 sm:mb-8 sm:grid sm:grid-cols-[minmax(0,36%)_1fr] sm:items-center sm:gap-14">
+      <div className="relative overflow-hidden">
+        <Image unoptimized src="/sesame/cover.webp" alt="" width={600} height={750}
+          className="block h-auto w-full" />
+        <Image unoptimized src="/sesame/winding.webp" alt="" width={400} height={500}
+          className="absolute inset-0 hidden w-full opacity-0 motion-safe:transition-opacity motion-safe:duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:hover)]:block" />
+        <span className="absolute bottom-2 left-2 flex items-center gap-2 rounded-full bg-black/80 px-2.5 py-1 font-mono text-[11px] text-white sm:bottom-4 sm:left-4">
+          <svg aria-hidden="true" width="9" height="10" viewBox="0 0 9 10"><path fill="currentColor" d="M0 0 9 5 0 10Z" /></svg>
+          01:05
+        </span>
+      </div>
+      <div className="mt-5 max-w-md sm:mt-0">
+        <p className="font-mono text-[11px] uppercase tracking-wider text-amber-200">{zh ? "动画短片" : "Animated short"} · 2026</p>
+        <h2 className="mt-1 text-balance font-display text-3xl group-hover:text-amber-200 sm:mt-4 sm:text-4xl">{sesame[lang]} ↗</h2>
+        <p className="mt-5 leading-relaxed text-stone-300">
+          {zh ? "我把早餐剥下来的蛋壳变成一场圣诞雪。雪滚成了一颗汤圆，壳一裂，黑芝麻馅长腿跑了。"
+            : "I turned the eggshells from my breakfast into Christmas snow. A snowball cracks open like a tangyuan, and the sesame filling makes a run for it."}
+        </p>
+      </div>
+    </Link>
+  );
+}
+
+export function PhotographyAlbum({ view }: { view: View }) {
   const { lang } = useLanguage();
   const zh = lang === "zh";
 
@@ -56,24 +119,39 @@ export function PhotographyAlbum() {
 
   return (
     <div
+      key={view}
+      data-selection-sound
       lang={zh ? "zh-CN" : "en"}
       className="min-h-0 flex-1 overflow-y-auto bg-[#050505] text-[#f5f3ef]"
     >
-      <div className="mx-auto max-w-6xl px-6 py-12 sm:py-20">
-        <header className="border-b border-white/10 pb-8">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 sm:py-12">
+        <header className="border-b border-white/15 pb-5">
           <Link
             href="/#gallery"
             className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400 transition hover:text-[#f23838]"
           >
             ← {zh ? "返回作品集" : "Back to Portfolio"}
           </Link>
-          <h1 className="mt-4 font-display text-4xl font-normal tracking-tight text-[#f5f3ef] sm:text-5xl">
-            {zh ? "摄影作品" : "Photography"}
-          </h1>
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-5">
+            <h1 className="font-display text-4xl font-normal tracking-tight sm:text-5xl">
+              {playground[lang]}
+            </h1>
+            <nav aria-label={zh ? "筛选创作" : "Filter by medium"} className="flex gap-6 text-sm">
+              {views.map((item) => (
+                <Link key={item.id} href={item.id === "all" ? playground.href : `/playground?view=${item.id}`}
+                  replace scroll={false} aria-current={view === item.id ? "page" : undefined}
+                  className={view === item.id ? "underline decoration-[#f23838] underline-offset-8" : "text-stone-400 hover:text-white"}>
+                  {item[lang]}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </header>
 
-        <div className="mt-8 columns-2 gap-3 sm:gap-5 md:columns-3">
-          {photos.map((photo, index) => (
+        <div className={view !== "photography" ? "mt-8" : "mt-8 columns-2 gap-3 sm:gap-5 md:columns-3"}>
+          {view === "all" && <MediumEntries lang={lang} />}
+          {view === "animation" && <FilmEntry lang={lang} />}
+          {view === "photography" && photos.map((photo, index) => (
             <figure key={photo.id} className="mb-6 break-inside-avoid sm:mb-8">
               <button
                 type="button"

@@ -2,7 +2,7 @@
 
 import { use, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PROJECT_CATEGORIES } from "@/lib/projectsCatalog";
 import { WorkGallerySection } from "@/components/gallery/WorkGallerySection";
@@ -23,6 +23,8 @@ export default function ProjectsPage({
   useLayoutEffect(() => {
     if (scroller.current) restoreGalleryScroll(scroller.current);
   }, []);
+
+  if (category === "motion") redirect("/playground?view=animation");
 
   return (
     <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto bg-[#050505] text-[#f5f3ef]">

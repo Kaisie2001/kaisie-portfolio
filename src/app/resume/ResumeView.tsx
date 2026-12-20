@@ -262,7 +262,7 @@ export function ResumeView({
                 <>
                   我在内地长大，本科在广州读了五年书，后来来到香港念研究生，开启了全新的城市和生活体验。工作与学习之外，我的日常很有活力：喜欢
                   <Link
-                    href="/photography"
+                    href="/playground?view=photography"
                     className="text-[#f5f3ef] underline decoration-white/25 underline-offset-4 transition hover:text-[#f23838] hover:decoration-[#f23838]"
                   >
                     摄影
@@ -273,7 +273,7 @@ export function ResumeView({
                 <>
                   Originally from Mainland China, I spent five years in Guangzhou for my undergrad before moving to Hong Kong for graduate school! Outside of work and study, I keep life upbeat and hands-on:{" "}
                   <Link
-                    href="/photography"
+                    href="/playground?view=photography"
                     className="text-[#f5f3ef] underline decoration-white/25 underline-offset-4 transition hover:text-[#f23838] hover:decoration-[#f23838]"
                   >
                     taking photos

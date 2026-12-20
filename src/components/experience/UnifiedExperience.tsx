@@ -1,14 +1,15 @@
 "use client";
 
+import { SoundToggle } from "@/components/SelectionSound";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playground } from "@/lib/playground";
 import Link from "next/link";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ResumeView } from "@/app/resume/ResumeView";
 import { ProjectLenses } from "@/components/gallery/ProjectLenses";
 import { restoreGalleryScroll } from "@/components/gallery/GalleryNavigation";
-import { PhotographyStrip } from "@/components/photography/PhotographyStrip";
+import { PlaygroundCards } from "@/components/photography/PlaygroundCards";
 import { ContactSection } from "@/components/contact/ContactSection";
-import type { Lang } from "@/lib/portfolioCopy";
 import { useLanguage } from "@/contexts/LanguageContext";
 import styles from "./experience.module.css";
 
@@ -230,7 +231,7 @@ export function UnifiedExperience({
         aria-hidden={!stickyVisible}
         inert={!stickyVisible}
       >
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-3.5">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 md:px-6 md:py-3">
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -244,12 +245,12 @@ export function UnifiedExperience({
             </span>
           </div>
 
-          <nav
-            className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em]"
+          <nav data-selection-sound
+            className="order-last flex w-full flex-wrap items-center justify-between gap-y-1 font-mono text-[10px] uppercase tracking-[0.06em] md:order-none md:w-auto md:gap-x-2 md:text-[11px] md:tracking-[0.18em]"
             aria-label="Section navigation"
           >
             {navItems.map((item, idx) => (
-              <span key={item.id} className="flex items-center gap-x-2">
+              <span key={item.id} className="flex items-center gap-x-1 md:gap-x-2">
                 {idx > 0 ? (
                   <span className="text-stone-700" aria-hidden>
                     /
@@ -258,10 +259,10 @@ export function UnifiedExperience({
                 {item.id === "contact" ? (
                   <>
                     <Link
-                      href="/photography"
+                      href={playground.href}
                       className="cursor-pointer text-stone-400 transition hover:text-[#f5f3ef]"
                     >
-                      {zh ? "摄影" : "Photos"}
+                      {playground[lang]}
                     </Link>
                     <span className="text-stone-700" aria-hidden>
                       /
@@ -284,6 +285,7 @@ export function UnifiedExperience({
           </nav>
 
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
+            <SoundToggle />
             <button
               type="button"
               onClick={() => onLanguageChange("en")}
@@ -351,10 +353,10 @@ export function UnifiedExperience({
           <span className={styles.bridgeRule} />
         </div>
 
-        {/* 3. Projects + Compact Photography Strip */}
+        {/* 3. Projects + Playground */}
         <div className={styles.sectionBand} data-band-visible={visibleBands.gallery}>
           <ProjectLenses lang={lang} />
-          <PhotographyStrip lang={lang} />
+          <PlaygroundCards lang={lang} />
         </div>
 
         {/* Gradient transition bridge -> 04 Contact */}

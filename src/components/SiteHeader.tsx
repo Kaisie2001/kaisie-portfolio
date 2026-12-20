@@ -1,18 +1,20 @@
 "use client";
 
+import { SoundToggle } from "@/components/SelectionSound";
+import { playground, sesame } from "@/lib/playground";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
 import { dispatchSplashReplay } from "@/components/SplashIntro";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-type NavId = "home" | "work" | "resume" | "photos" | "contact";
+type NavId = "home" | "work" | "resume" | "playground" | "contact";
 
 const mainNav = [
   { id: "home" as const, href: "/", label: "About", zh: "关于我" },
   { id: "resume" as const, href: "/resume", label: "Resume", zh: "履历" },
   { id: "work" as const, href: "/#gallery", label: "Projects", zh: "项目" },
-  { id: "photos" as const, href: "/photography", label: "Photos", zh: "摄影" },
+  { id: "playground" as const, href: playground.href, label: playground.en, zh: playground.zh },
   { id: "contact" as const, href: "/contact", label: "Contact", zh: "联系" },
 ];
 
@@ -35,7 +37,7 @@ export function SiteHeader() {
   const isDark =
     pathname.startsWith("/work") ||
     pathname.startsWith("/projects") ||
-    pathname.startsWith("/photography") ||
+    pathname === playground.href ||
     pathname === "/resume" ||
     pathname === "/contact";
 
@@ -53,8 +55,8 @@ export function SiteHeader() {
   const navActive: NavId =
     pathname === "/resume"
       ? "resume"
-      : pathname.startsWith("/photography")
-        ? "photos"
+      : pathname === playground.href || pathname === sesame.href
+        ? "playground"
         : pathname === "/contact"
           ? "contact"
           : pathname.startsWith("/work") || pathname.startsWith("/projects") || pathname.startsWith("/lab")
@@ -79,7 +81,7 @@ export function SiteHeader() {
   };
 
   const onDeckNavClick = (id: NavId) => (e: MouseEvent<HTMLAnchorElement>) => {
-    if (pathname !== "/" || id === "photos") return;
+    if (pathname !== "/" || id === "playground") return;
     e.preventDefault();
     window.location.hash = id;
   };
@@ -109,8 +111,8 @@ export function SiteHeader() {
           style={{ width: pathname === "/" ? `${progressPct}%` : "0%" }}
         />
       </div>
-      <div className="relative mx-auto flex max-w-4xl flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
+      <div className="relative mx-auto flex max-w-4xl flex-col gap-4 px-5 py-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
           <Link
             href="/"
             onClick={onKathyClick}
@@ -122,11 +124,11 @@ export function SiteHeader() {
           >
             Kathy Wu
           </Link>
-          <nav
+          <nav data-selection-sound
             className={
               isDark
-                ? "flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400"
-                : "flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-stone-500"
+                ? "flex flex-wrap items-center justify-between gap-x-1 gap-y-1 font-mono text-[10px] uppercase tracking-[0.08em] md:gap-x-2 md:text-[11px] md:tracking-[0.18em] text-stone-400"
+                : "flex flex-wrap items-center justify-between gap-x-1 gap-y-1 font-mono text-[10px] uppercase tracking-[0.08em] md:gap-x-2 md:text-[11px] md:tracking-[0.18em] text-stone-500"
             }
             aria-label="Primary"
           >
@@ -134,7 +136,7 @@ export function SiteHeader() {
               <span key={item.id} className="flex items-center gap-x-2">
                 {i > 0 ? (
                   <span
-                    className={isDark ? "text-stone-700" : "text-stone-300"}
+                    className={isDark ? "hidden text-stone-700 md:inline" : "hidden text-stone-300 md:inline"}
                     aria-hidden
                   >
                     /
@@ -143,11 +145,8 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   onClick={onDeckNavClick(item.id)}
-                  className={navLinkClass(
-                    (pathname === "/" && navActive === item.id) ||
-                      (pathname !== "/" && navActive === item.id),
-                    isDark,
-                  )}
+                  aria-current={navActive === item.id ? "page" : undefined}
+                  className={navLinkClass(navActive === item.id, isDark)}
                 >
                   {lang === "zh" ? item.zh : item.label}
                 </Link>
@@ -156,7 +155,7 @@ export function SiteHeader() {
           </nav>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="absolute top-5 right-5 flex flex-wrap items-center gap-x-4 gap-y-2 md:static">
           {pathname === "/" ? (
             <p
               className="font-mono text-[10px] uppercase tracking-[0.22em] text-stone-400"
@@ -166,6 +165,7 @@ export function SiteHeader() {
             </p>
           ) : null}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em]">
+            <SoundToggle />
             <button
               type="button"
               onClick={() => setLang("en")}

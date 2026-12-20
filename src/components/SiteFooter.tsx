@@ -7,7 +7,7 @@ export function SiteFooter() {
   const isDark =
     pathname.startsWith("/work") ||
     pathname.startsWith("/projects") ||
-    pathname.startsWith("/photography") ||
+    pathname.startsWith("/playground") ||
     pathname === "/resume" ||
     pathname === "/contact";
 
