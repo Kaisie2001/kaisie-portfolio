@@ -8,19 +8,18 @@ import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PHOTOGRAPHY_COLLECTION as photos } from "@/lib/photographyCatalog";
 
-const views = [
-  { id: "all", en: "All", zh: "全部" },
+const media = [
   { id: "photography", en: "Photography", zh: "摄影" },
   { id: "animation", en: "Animation", zh: "动画" },
 ] as const;
 
-type View = (typeof views)[number]["id"];
+type View = "all" | (typeof media)[number]["id"];
 
 function MediumEntries({ lang }: { lang: "zh" | "en" }) {
   return (
     <div className="grid grid-cols-1 gap-8">
-      {views.slice(1).map(item => (
-        <Link key={item.id} href={`${playground.href}?view=${item.id}`} replace scroll={false}
+      {media.map(item => (
+        <Link key={item.id} href={`${playground.href}?view=${item.id}`} scroll={false}
           className="group block border-white/15 focus-visible:outline-2 focus-visible:outline-amber-400 not-first:border-t not-first:pt-8">
           <h2 className="flex items-center justify-between font-display text-3xl group-hover:text-amber-200">
             {item[lang]} <span aria-hidden="true" className="font-sans text-lg">↗</span>
@@ -72,6 +71,10 @@ function FilmEntry({ lang }: { lang: "zh" | "en" }) {
 export function PhotographyAlbum({ view }: { view: View }) {
   const { lang } = useLanguage();
   const zh = lang === "zh";
+  const medium = media.find(item => item.id === view);
+  const backLabel = medium
+    ? (zh ? "返回创作游乐场" : "Back to Playground")
+    : (zh ? "返回作品集" : "Back to Portfolio");
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -128,25 +131,14 @@ export function PhotographyAlbum({ view }: { view: View }) {
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 sm:py-12">
         <header className="border-b border-white/15 pb-5">
           <Link
-            href="/#gallery"
+            href={medium ? playground.href : "/#gallery"}
             className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400 transition hover:text-[#f23838]"
           >
-            ← {zh ? "返回作品集" : "Back to Portfolio"}
+            ← {backLabel}
           </Link>
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-5">
-            <h1 className="font-display text-4xl font-normal tracking-tight sm:text-5xl">
-              {playground[lang]}
-            </h1>
-            <nav aria-label={zh ? "筛选创作" : "Filter by medium"} className="flex gap-6 text-sm">
-              {views.map((item) => (
-                <Link key={item.id} href={item.id === "all" ? playground.href : `/playground?view=${item.id}`}
-                  replace scroll={false} aria-current={view === item.id ? "page" : undefined}
-                  className={view === item.id ? "underline decoration-[#f23838] underline-offset-8" : "text-stone-400 hover:text-white"}>
-                  {item[lang]}
-                </Link>
-              ))}
-            </nav>
-          </div>
+          <h1 className="mt-5 font-display text-4xl font-normal tracking-tight sm:text-5xl">
+            {(medium ?? playground)[lang]}
+          </h1>
         </header>
 
         <div className={view !== "photography" ? "mt-8" : "mt-8 columns-2 gap-3 sm:gap-5 md:columns-3"}>
