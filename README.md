@@ -35,3 +35,11 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # kaisie-portfolio
+
+## Playground 动画海报
+
+在 `src/lib/playground.ts` 的 `animations` 数组开头加入新作品，填写详情页路径、中英文标题和简介、年份、片长，以及 4:5 竖版的海报、栏目封面和悬停预览。图片放在 `public` 下，`stills` 可选，按希望露出的顺序放角色稿或分镜。作品详情页需对应 `href`。
+
+- Playground 保持黑底，摄影用胶片，动画用一小叠错位的纸张。最新海报居前，其他作品的海报依次放到右、左、下方。最多四张，空位由过程图补齐，按图片路径去重。
+- 悬停时纸张略微散开，指向的那一张浮到前面。整叠共用一个动画栏目入口，手机轻点即可进入。动画栏目按同一份清单列出所有作品。
+- 纸张位置、角度和动效在 `src/components/photography/animationStack.module.css` 中维护。增加作品时无需调整布局。

@@ -1,7 +1,7 @@
 "use client";
 
 import { SoundToggle } from "@/components/SelectionSound";
-import { playground, sesame } from "@/lib/playground";
+import { animations, playground } from "@/lib/playground";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
@@ -55,7 +55,7 @@ export function SiteHeader() {
   const navActive: NavId =
     pathname === "/resume"
       ? "resume"
-      : pathname === playground.href || pathname === sesame.href
+      : pathname === playground.href || animations.some(film => film.href === pathname)
         ? "playground"
         : pathname === "/contact"
           ? "contact"

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { PhotographyStrip } from "./PhotographyStrip";
-import { playground, sesame } from "@/lib/playground";
+import { AnimationStack } from "./AnimationStack";
+import { animations, playground, type AnimationWork } from "@/lib/playground";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PHOTOGRAPHY_COLLECTION as photos } from "@/lib/photographyCatalog";
@@ -25,16 +26,7 @@ function MediumEntries({ lang }: { lang: "zh" | "en" }) {
             {item[lang]} <span aria-hidden="true" className="font-sans text-lg">↗</span>
           </h2>
           <div className="mx-auto grid w-full max-w-3xl items-center py-8 sm:py-10">
-            {item.id === "photography" ? <PhotographyStrip /> : (
-              <Image
-                unoptimized
-                src="/sesame/poster.webp"
-                alt={lang === "zh" ? "小芝麻的蛋壳圣诞海报" : "Little Sesame’s eggshell Christmas poster"}
-                width={1440}
-                height={1800}
-                className="mx-auto h-auto w-[64%] max-w-76 -rotate-3 shadow-xl motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:-translate-y-2 motion-safe:group-focus-visible:rotate-0"
-              />
-            )}
+            {item.id === "photography" ? <PhotographyStrip /> : <AnimationStack />}
           </div>
         </Link>
       ))}
@@ -42,26 +34,25 @@ function MediumEntries({ lang }: { lang: "zh" | "en" }) {
   );
 }
 
-function FilmEntry({ lang }: { lang: "zh" | "en" }) {
+function FilmEntry({ film, lang }: { film: AnimationWork; lang: "zh" | "en" }) {
   const zh = lang === "zh";
   return (
-    <Link href={sesame.href} className="group mb-6 block focus-visible:outline-2 focus-visible:outline-amber-400 sm:mb-8 sm:grid sm:grid-cols-[minmax(0,36%)_1fr] sm:items-center sm:gap-14">
+    <Link href={film.href} className="group mb-6 block focus-visible:outline-2 focus-visible:outline-amber-400 sm:mb-8 sm:grid sm:grid-cols-[minmax(0,36%)_1fr] sm:items-center sm:gap-14">
       <div className="relative overflow-hidden">
-        <Image unoptimized src="/sesame/cover.webp" alt="" width={600} height={750}
+        <Image unoptimized src={film.cover} alt="" width={600} height={750}
           className="block h-auto w-full" />
-        <Image unoptimized src="/sesame/winding.webp" alt="" width={400} height={500}
+        <Image unoptimized src={film.preview} alt="" width={400} height={500}
           className="absolute inset-0 hidden w-full opacity-0 motion-safe:transition-opacity motion-safe:duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:hover)]:block" />
         <span className="absolute bottom-2 left-2 flex items-center gap-2 rounded-full bg-black/80 px-2.5 py-1 font-mono text-[11px] text-white sm:bottom-4 sm:left-4">
           <svg aria-hidden="true" width="9" height="10" viewBox="0 0 9 10"><path fill="currentColor" d="M0 0 9 5 0 10Z" /></svg>
-          01:05
+          {film.duration}
         </span>
       </div>
       <div className="mt-5 max-w-md sm:mt-0">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-amber-200">{zh ? "动画短片" : "Animated short"} · 2026</p>
-        <h2 className="mt-1 text-balance font-display text-3xl group-hover:text-amber-200 sm:mt-4 sm:text-4xl">{sesame[lang]} ↗</h2>
+        <p className="font-mono text-[11px] uppercase tracking-wider text-amber-200">{zh ? "动画短片" : "Animated short"} · {film.year}</p>
+        <h2 className="mt-1 text-balance font-display text-3xl group-hover:text-amber-200 sm:mt-4 sm:text-4xl">{film[lang]} ↗</h2>
         <p className="mt-5 leading-relaxed text-stone-300">
-          {zh ? "我把早餐剥下来的蛋壳变成一场圣诞雪。雪滚成了一颗汤圆，壳一裂，黑芝麻馅长腿跑了。"
-            : "I turned the eggshells from my breakfast into Christmas snow. A snowball cracks open like a tangyuan, and the sesame filling makes a run for it."}
+          {film.description[lang]}
         </p>
       </div>
     </Link>
@@ -143,7 +134,9 @@ export function PhotographyAlbum({ view }: { view: View }) {
 
         <div className={view !== "photography" ? "mt-8" : "mt-8 columns-2 gap-3 sm:gap-5 md:columns-3"}>
           {view === "all" && <MediumEntries lang={lang} />}
-          {view === "animation" && <FilmEntry lang={lang} />}
+          {view === "animation" && animations.map(film => (
+            <FilmEntry key={film.href} film={film} lang={lang} />
+          ))}
           {view === "photography" && photos.map((photo, index) => (
             <figure key={photo.id} className="mb-6 break-inside-avoid sm:mb-8">
               <button
