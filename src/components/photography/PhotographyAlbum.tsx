@@ -27,13 +27,14 @@ function MediumEntries({ lang }: { lang: "zh" | "en" }) {
           </h2>
           <div className="mx-auto grid w-full max-w-3xl items-center py-8 sm:py-10">
             {item.id === "photography" ? <PhotographyStrip /> : (
-              <div className="mx-auto grid w-[84%] max-w-xl grid-cols-3 gap-1.5 sm:gap-3">
-                {["snowfall", "crack", "winding"].map((frame, index) => (
-                  <Image key={frame} unoptimized src={`/sesame/${frame}.webp`} alt="" width={400} height={500}
-                    className="w-full shadow-lg motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-2"
-                    style={{ transitionDelay: `${index * 75}ms` }} />
-                ))}
-              </div>
+              <Image
+                unoptimized
+                src="/sesame/poster.webp"
+                alt={lang === "zh" ? "小芝麻的蛋壳圣诞海报" : "Little Sesame’s eggshell Christmas poster"}
+                width={1440}
+                height={1800}
+                className="mx-auto h-auto w-[64%] max-w-76 -rotate-3 shadow-xl motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:-translate-y-2 motion-safe:group-focus-visible:rotate-0"
+              />
             )}
           </div>
         </Link>
